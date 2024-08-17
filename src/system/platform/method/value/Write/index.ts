@@ -5,12 +5,12 @@ import { V } from '../../../../../types/interface/V'
 import { ID_WRITE } from '../../../../_ids'
 
 export interface I<T> {
-  value: V
+  value: V<T>
   data: T
 }
 
 export interface O<T> {
-  data: any
+  data: T
 }
 
 export default class Write<T> extends Functional<I<T>, O<T>> {
