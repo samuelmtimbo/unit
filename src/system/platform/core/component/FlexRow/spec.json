@@ -6,8 +6,8 @@
       "input": {},
       "metadata": {
         "component": {
-          "width": 210,
-          "height": 120
+          "width": 180,
+          "height": 270
         }
       }
     },
@@ -17,7 +17,7 @@
         "a": {},
         "default": {
           "constant": true,
-          "data": "{display:'flex',flexDirection:'row',height:'100%',width:\"100%\"}"
+          "data": "{display:'flex',flexDirection:'row',overflow:'auto'}"
         }
       },
       "output": {
@@ -53,7 +53,7 @@
   "outputs": {},
   "metadata": {
     "icon": "square",
-    "description": "row flexbox",
+    "description": "flex row div",
     "complexity": 53,
     "tags": ["platform", "core", "component"]
   },
@@ -68,8 +68,8 @@
     },
     "children": ["div"]
   },
-  "id": "ad5a2fcc-fdee-11ea-a34f-77e9c48dbe57",
-  "type": "`U`&`C`&`V`&`J`",
+  "id": "7d6383c6-9791-4f2a-8f9a-e80415551f15",
+  "type": "`U`&`G`&`C`",
   "system": true,
   "render": true
 }
