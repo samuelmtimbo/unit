@@ -43,13 +43,16 @@ export default class AddUnit0<T> extends Functional<I<T>, O<T>> {
     try {
       const { __bundle } = Class
       const { unit: __unit } = __bundle
-      const { id: __id, input: __inputs = {} } = __unit
+      const { id: __id } = __unit
 
-      const specs = weakMerge(__bundle.specs ?? {}, this.__system.specs)
+      const specs = weakMerge(
+        graph.__bundle.specs ?? {},
+        weakMerge(__bundle.specs ?? {}, this.__system.specs)
+      )
 
-      const unitSpec: GraphUnitSpec = { id: __id, input: {}, output: {} }
+      const unit: GraphUnitSpec = clone(__unit)
 
-      applyUnitDefaultIgnored(unitSpec, specs)
+      applyUnitDefaultIgnored(unit, specs)
 
       const new_spec_id = newSpecId(specs)
       const spec = getSpec(specs, graph.__bundle.unit.id) as GraphSpec
@@ -58,11 +61,15 @@ export default class AddUnit0<T> extends Functional<I<T>, O<T>> {
 
       new_spec.id = new_spec_id
 
-      addUnit({ unitId: id, unit: unitSpec }, new_spec)
+      delete new_spec.system
 
-      const new_bundle = bundleSpec(new_spec, specs)
+      addUnit({ unitId: id, unit }, new_spec)
 
-      new_graph = fromBundle(new_bundle, specs, this.__system.classes)
+      const specs_ = weakMerge(specs, { [new_spec.id]: new_spec })
+
+      const new_bundle = bundleSpec(new_spec, specs_)
+
+      new_graph = fromBundle(new_bundle, specs_, this.__system.classes)
     } catch (err) {
       done(undefined, err.message)
 
