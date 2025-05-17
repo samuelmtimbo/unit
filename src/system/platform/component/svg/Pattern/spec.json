@@ -1,0 +1,28 @@
+{
+  "name": "pattern",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "id": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG filter element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "de8e7f1a-3064-4e04-b47e-eb06386ac794",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

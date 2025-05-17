@@ -1,0 +1,37 @@
+{
+  "name": "polygon",
+  "inputs": {
+    "style": {
+      "type": "object",
+      "optional": true,
+      "metadata": {
+        "examples": [
+          "{fill:'transparent',stroke:'currentColor',strokeWidth:'3px'}"
+        ]
+      }
+    },
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "points": {
+      "type": "object",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG polygon element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "e4f85559-b661-49a6-aa90-9191c00e59cd",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

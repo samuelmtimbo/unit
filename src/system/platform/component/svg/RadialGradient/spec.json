@@ -1,0 +1,28 @@
+{
+  "name": "radial gradient",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "id": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG radialGradient element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "d1c76124-8869-4145-ba30-e3604e928527",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

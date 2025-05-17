@@ -1,0 +1,24 @@
+{
+  "name": "filter effect image",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG feImage element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "bc9e9f08-877a-4814-a33f-ee80c013fca3",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

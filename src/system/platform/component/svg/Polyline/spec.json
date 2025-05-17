@@ -1,0 +1,37 @@
+{
+  "name": "polyline",
+  "inputs": {
+    "style": {
+      "type": "object",
+      "optional": true,
+      "metadata": {
+        "examples": [
+          "{fill:'transparent',stroke:'currentColor',strokeWidth:'3px'}"
+        ]
+      }
+    },
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "points": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG polyline element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "4a06405b-29d6-483e-9ab4-5f659e139e4c",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

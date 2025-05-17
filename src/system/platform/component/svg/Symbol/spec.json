@@ -1,0 +1,33 @@
+{
+  "name": "symbol",
+  "inputs": {
+    "id": {
+      "type": "string",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "style": {
+      "type": "object",
+      "optional": true
+    },
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG symbol element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "3c629fa2-6cc6-4ebc-b265-80444b446d2b",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

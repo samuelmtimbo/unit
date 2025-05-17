@@ -1,7 +1,7 @@
 import { Element_ } from '../../../../../Class/Element'
 import { System } from '../../../../../system'
 import { Dict } from '../../../../../types/Dict'
-import { ID_G } from '../../../../_ids'
+import { ID_GROUP } from '../../../../_ids'
 
 export interface I {
   style: object
@@ -10,7 +10,7 @@ export interface I {
 
 export interface O {}
 
-export default class SVGG extends Element_<I, O> {
+export default class SVGGroup extends Element_<I, O> {
   constructor(system: System) {
     super(
       {
@@ -19,7 +19,7 @@ export default class SVGG extends Element_<I, O> {
       },
       {},
       system,
-      ID_G
+      ID_GROUP
     )
   }
 }

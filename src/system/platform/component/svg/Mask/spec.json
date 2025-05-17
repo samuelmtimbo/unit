@@ -1,0 +1,28 @@
+{
+  "name": "mask",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "id": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG mask element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "a9d998f8-4e62-40b0-8c4d-440e39d28ca3",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

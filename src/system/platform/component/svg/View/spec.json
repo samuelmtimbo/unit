@@ -1,0 +1,31 @@
+{
+  "name": "view",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "viewBox": {
+      "type": "string",
+      "optional": true,
+      "metadata": {
+        "examples": ["'0 0 100 100'"]
+      }
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG view element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "4e555154-695c-471a-8a91-47bda70f8110",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

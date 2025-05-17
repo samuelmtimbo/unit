@@ -1,0 +1,27 @@
+{
+  "name": "mpath",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true
+    },
+    "href": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG tspan element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "a95746c4-013d-4dd4-8488-fdca75c4757b",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

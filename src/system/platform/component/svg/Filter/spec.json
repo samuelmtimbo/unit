@@ -1,0 +1,28 @@
+{
+  "name": "filter",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    },
+    "id": {
+      "type": "string",
+      "optional": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG filter element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "7bc94934-0b91-46ca-bf45-7b5d2918dd6a",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}

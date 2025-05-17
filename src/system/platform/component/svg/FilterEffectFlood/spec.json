@@ -1,0 +1,24 @@
+{
+  "name": "filter effect flood",
+  "inputs": {
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG feMergeNode element",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "d94b1e9d-0445-4e54-a549-b79e47a3c7a0",
+  "base": true,
+  "component": {
+    "defaultWidth": 200,
+    "defaultHeight": 200
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}
