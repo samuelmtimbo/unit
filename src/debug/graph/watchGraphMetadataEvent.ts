@@ -1,24 +1,26 @@
 import { Graph } from '../../Class/Graph'
+import { GraphSetMetadataData } from '../../Class/Graph/interface'
 import { Moment } from '../Moment'
 
-export interface GraphMetadataMomentData {
-  data: { path: string[]; data: any }
+export interface GraphSetMetadataMomentData extends GraphSetMetadataData {
   path: string[]
 }
 
-export interface GraphMetadataMoment extends Moment<GraphMetadataMomentData> {}
+export interface GraphMetadataMoment
+  extends Moment<GraphSetMetadataMomentData> {}
 
 export function watchGraphSetMetadataEvent(
   event: 'set_metadata',
   graph: Graph,
   callback: (moment) => void
 ): () => void {
-  const listener = (data: { path: string[]; data: any }, path: string[]) => {
+  const listener = (path_: string[], value: any, path: string[]) => {
     callback({
       type: 'graph',
       event,
       data: {
-        data,
+        path_,
+        value,
         path,
       },
     })
