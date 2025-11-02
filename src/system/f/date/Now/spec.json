@@ -2,7 +2,7 @@
   "name": "now",
   "inputs": {
     "any": {
-      "type": "<A>"
+      "type": "any"
     }
   },
   "outputs": {
@@ -11,8 +11,8 @@
     }
   },
   "metadata": {
-    "icon": "circle",
-    "description": "identity operator",
+    "icon": "calendar",
+    "description": "get current date time",
     "tags": ["f", "date"]
   },
   "id": "939ed573-82b8-4385-ac62-88934e5b76c9",

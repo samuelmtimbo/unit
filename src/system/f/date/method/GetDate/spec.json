@@ -1,0 +1,25 @@
+{
+  "name": "get date",
+  "inputs": {
+    "any": {
+      "type": "any"
+    },
+    "date": {
+      "type": "`D`",
+      "ref": true
+    }
+  },
+  "outputs": {
+    "day": {
+      "type": "number"
+    }
+  },
+  "metadata": {
+    "icon": "calendar",
+    "description": "get current date time",
+    "tags": ["f", "date"]
+  },
+  "id": "7b5d35ac-b11e-40cd-a3df-77979409da07",
+  "base": true,
+  "type": "`U`"
+}
