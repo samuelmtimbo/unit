@@ -54117,6 +54117,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       this._spec_add_unit(unit_id, unit, specs, register)
       this._sim_add_unit_core(unit_id, unit, p)
 
+      const unit_spec_id = unit.id
+
+      this._register_unit(unit_spec_id, specs, true)
+
       if (this._is_unit_component(unit_id)) {
         component_unit_ids.push(unit_id)
       }
