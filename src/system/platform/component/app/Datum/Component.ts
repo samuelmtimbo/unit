@@ -218,7 +218,7 @@ export class Datum extends Element<HTMLDivElement, Props> {
       relatedTarget === null ||
       (relatedTarget &&
         relatedTarget instanceof Node &&
-        !this._data_tree.$element.contains(relatedTarget))
+        !this._data_tree?.$element.contains(relatedTarget))
     ) {
       this.dispatchEvent('datumfocus', { data: this._root, path })
     }
@@ -254,7 +254,7 @@ export class Datum extends Element<HTMLDivElement, Props> {
       relatedTarget === null ||
       (relatedTarget &&
         relatedTarget instanceof Node &&
-        !this._data_tree.$element.contains(relatedTarget))
+        !this._data_tree?.$element.contains(relatedTarget))
     ) {
       this.dispatchEvent('datumblur', { data: this._root, path, event: _event })
     }
