@@ -31,12 +31,12 @@ export function stringifySetUnitPinConstantEventData(
 ) {
   let data_: string
 
-  if (data instanceof $) {
-    data = null
+  if (data.data instanceof $) {
+    data_ = null
   }
 
-  if (data !== undefined) {
-    data_ = stringify(data)
+  if (data.data !== undefined) {
+    data_ = stringify(data.data)
   }
 
   return {
