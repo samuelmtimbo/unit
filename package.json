@@ -39,7 +39,7 @@
     "lib": "run-s rm tsc",
     "tsc": "tsc",
     "rm": "rm -rf lib",
-    "test": "ts-node -T  -P src/test/tsconfig.json src/test/index.ts",
+    "test": "ts-node -T -P src/test/tsconfig.json src/test/index.ts",
     "uuid": "ts-node -T src/script/uuid.ts",
     "build": "run-s build:system build:client build:web",
     "build:bundle": "ts-node -T src/script/build/client.ts",
