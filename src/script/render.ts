@@ -1,21 +1,26 @@
-import { readdirSync, readFileSync, writeFileSync } from 'fs'
-import { basename, join } from 'path'
+import { writeFileSync } from 'fs'
+import { readJSONSync } from 'fs-extra'
+import * as glob from 'glob'
 import { PATH_BUILD_SYSTEM_PLATFORM_CORE_COMPONENT } from '../path'
+import { removeLastSegment } from '../util/removeLastSegment'
 
 // const cwd = PATH_BUILD_SYSTEM_PLATFORM_COMPONENT
 const cwd = PATH_BUILD_SYSTEM_PLATFORM_CORE_COMPONENT
 
-const files = readdirSync(cwd, { recursive: true, encoding: 'utf8' })
+glob
+  .sync(`**/**/spec.json`, {
+    cwd,
+  })
+  .map((path) => removeLastSegment(path))
+  .forEach((_) => {
+    const spec_file_path = `${cwd}/${_}/spec.json`
+    const spec = readJSONSync(spec_file_path)
+    const segments = _.split('/')
+    const { id, name, inputs = {}, outputs = {} } = spec
 
-for (const file of files) {
-  if (basename(file) !== 'spec.json') continue
+    console.log(name)
 
-  const specFilePath = join(cwd, file)
-  const spec = JSON.parse(readFileSync(specFilePath, 'utf8'))
+    spec.render = true
 
-  console.log(spec.name)
-
-  spec.render = true
-
-  writeFileSync(specFilePath, JSON.stringify(spec, null, 2))
-}
+    writeFileSync(spec_file_path, JSON.stringify(spec, null, 2))
+  })
