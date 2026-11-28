@@ -45260,7 +45260,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         }
       }
 
-      if (!this._resize_pointer_count) {
+      if (
+        !this._resize_pointer_count &&
+        !this._search_unit_id &&
+        !this._search_unit_datum_id
+      ) {
         this._graph.focus()
       }
     }
