@@ -47815,11 +47815,27 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
-  private _tick_closest_compatible_selection = (pressed_node_id: string) => {
-    const { node_id: closest_compatible_node_id } =
-      this._get_closest_compatible(pressed_node_id)
+  private _tick_closest_compatible_selection = (
+    pressed_node_id: string,
+    anchor_node_id: string = pressed_node_id
+  ): string | null => {
+    let { node_id: closest_compatible_node_id } =
+      this._get_closest_compatible(anchor_node_id)
 
-    const current_closest_compatible_node_id =
+    if (this._is_ext_node_id(anchor_node_id)) {
+      if (!closest_compatible_node_id) {
+        const { type, pinId, subPinId } = segmentPlugNodeId(anchor_node_id)
+
+        const int_node_id = getIntNodeId(type, pinId, subPinId)
+
+        if (this._has_node(int_node_id)) {
+          ;({ node_id: closest_compatible_node_id } =
+            this._get_closest_compatible(int_node_id))
+        }
+      }
+    }
+
+    let current_closest_compatible_node_id =
       this._drag_node_closest_compatible_node_id[pressed_node_id]
 
     if (closest_compatible_node_id) {
@@ -47845,6 +47861,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         this._remove_pressed_node_closest_compatible(pressed_node_id)
       }
     }
+
+    return closest_compatible_node_id
   }
 
   private _on_pointer_move = (
