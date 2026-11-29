@@ -27732,10 +27732,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     const exp_pin_type_tree = this.__get_ext_pin_type(type, pin_id)
     const unit_type_tree = this._get_unit_type(unit_id)
 
-    if (unit_type_tree.value === '`U`' || unit_type_tree.value === '`G`') {
-      return false
-    }
-
     const is_type_match = _isTypeMatch__cached(
       specs,
       unit_type_tree,
