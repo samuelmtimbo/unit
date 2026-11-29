@@ -44591,6 +44591,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   ): void => {
     // console.log('Graph', '_spec_unplug_sub_pin', type, pinId, subPinId)
 
+    const { specs } = this.$props
+
+    const pin_spec = this._get_pin_spec(type, pinId)
     const sub_pin_spec = this._get_sub_pin_spec(type, pinId, subPinId)
 
     unplugPin({ type, pinId, subPinId }, this._spec)
@@ -44615,6 +44618,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         }
       }
     }
+
+    const ref = isPinSpecRef(specs, this._spec, type, pin_spec, new Set())
+
+    setPinSetRef({ type, pinId, ref }, this._spec)
   }
 
   private _state_unplug_exposed_pin = (
