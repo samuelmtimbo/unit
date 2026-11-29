@@ -40408,6 +40408,12 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     // console.log('Graph', '_refresh_pin_color', pin_node_id)
     if (this._is_link_pin_node_id(pin_node_id)) {
       this._refresh_link_pin_color(pin_node_id)
+
+      const merge_node_id = this._get_pin_merge_node_id(pin_node_id)
+
+      if (merge_node_id && this._has_node(merge_node_id)) {
+        this._refresh_merge_pin_color(merge_node_id)
+      }
     } else {
       this._refresh_merge_pin_pin_color(pin_node_id, 'input')
       this._refresh_merge_pin_pin_color(pin_node_id, 'output')
