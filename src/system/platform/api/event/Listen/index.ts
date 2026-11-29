@@ -1,4 +1,6 @@
 import { $ } from '../../../../../Class/$'
+import { Done } from '../../../../../Class/Functional/Done'
+import { Fail } from '../../../../../Class/Functional/Fail'
 import { Holder } from '../../../../../Class/Holder'
 import { System } from '../../../../../system'
 import { $EE } from '../../../../../types/interface/async/$EE'
@@ -40,7 +42,13 @@ export default class Listen<T> extends Holder<I<T>, O<T>> {
     )
   }
 
-  f({ emitter, event }: I<T>) {
+  f({ emitter, event }: I<T>, done: Done<O<T>>, fail: Fail) {
+    if (!(emitter instanceof $)) {
+      fail('not an event emitter')
+
+      return
+    }
+
     emitter = Async(emitter, ['EE'], this.__system.async)
 
     const listener = (data: any) => {
