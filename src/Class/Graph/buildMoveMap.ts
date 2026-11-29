@@ -61,6 +61,7 @@ import {
   hasPinId,
   isMergeRef,
   isPinRef,
+  isSelfPin,
   isUnitPinConstant,
   isUnitPinIgnored,
   isUnitPinRef,
@@ -345,6 +346,10 @@ export function buildMoveMap(
   }
 
   const isLinkSelected = (unitId: string, type: IO, pinId: string): boolean => {
+    if (isSelfPin(type, pinId)) {
+      return isUnitSelected(unitId)
+    }
+
     return deepGetOrDefault(linkSelectionMap, [unitId, type, pinId], false)
   }
 
