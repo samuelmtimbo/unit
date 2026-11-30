@@ -8484,14 +8484,13 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     )
 
     if (add_to_parent) {
+      this._mem_add_unit_component_parent(unit_id)
       this._sim_add_sub_component_to_parent(unit_id)
     }
   }
 
   private _sim_add_sub_component_to_parent = (unit_id: string): void => {
     // console.log('Graph', '_sim_add_sub_component_to_parent', unit_id)
-
-    this._mem_add_unit_component_parent(unit_id)
 
     if (this._in_component_control) {
       this._place_sub_component(unit_id)
@@ -43642,6 +43641,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       pull(this._fullwindow_component_ids, unit_id)
     }
 
+    if (parent_id) {
+      this._layout_mem_move_sub_component_child(parent_id, unit_id, null)
+    }
+
     this._sim_move_out_sub_component_layout_children(unit_id, parent_id)
 
     if (displace) {
@@ -54366,6 +54369,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     if (mount) {
       for (const unit_id of ordered_sub_component_ids) {
+        this._mem_add_unit_component_parent(unit_id)
         this._sim_add_sub_component_to_parent(unit_id)
       }
     }
