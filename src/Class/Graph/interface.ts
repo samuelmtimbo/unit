@@ -285,6 +285,7 @@ export type GraphMoveSubComponentRootData = {
 export type GraphReorderSubComponentData = {
   parentId: string | null
   childId: string
+  from: number
   to: number
 } & Flags
 

@@ -324,6 +324,7 @@ import {
 import { PIN_RADIUS } from '../../../../../constant/PIN_RADIUS'
 import { SELF } from '../../../../../constant/SELF'
 import { UNTITLED } from '../../../../../constant/STRING'
+import { ComponentSetSlotMoment } from '../../../../../debug/ComponentSetSlotMoment'
 import { GraphMergePinDataMoment } from '../../../../../debug/GraphMergePinDataMoment'
 import { GraphMoment } from '../../../../../debug/GraphMoment'
 import { GraphUnitErrMoment } from '../../../../../debug/GraphUnitErrMoment'
@@ -531,6 +532,7 @@ import {
   setPinSetFunctional,
   setPinSetId,
   setPinSetRef,
+  setSlot,
   setSubComponentSize,
   setUnitId,
   setUnitMetadata,
@@ -6117,6 +6119,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     for (const unit_id in units) {
       if (this._is_unit_component(unit_id)) {
         this._mem_add_unit_component_parent(unit_id)
+        this._mem_layout_add_unit_component_parent(unit_id)
 
         if (this._is_fullwindow) {
           this._fullwindow_component_ids.push(unit_id)
@@ -8485,6 +8488,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     if (add_to_parent) {
       this._mem_add_unit_component_parent(unit_id)
+      this._mem_layout_add_unit_component_parent(unit_id)
       this._sim_add_sub_component_to_parent(unit_id)
     }
   }
@@ -8507,7 +8511,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     //   'Graph',
     //   '_mem_add_unit_component',
     //   unit_id,
-    //   component,
+    //   sub_component,
     //   element
     // )
 
@@ -8569,7 +8573,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     sub_component.setControlled(controlled)
   }
 
-  private _mem_add_unit_component_parent = (unit_id: string): void => {
+  private _mem_add_unit_component_parent = (
+    unit_id: string,
+    layout_insert: boolean = true
+  ): void => {
     const sub_component = this._get_sub_component(unit_id)
 
     const parent_id = this._spec_get_sub_component_parent_id(unit_id)
@@ -8588,6 +8595,22 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       if (!this._component.$root.includes(sub_component)) {
         this._component.placeRootAt(sub_component, index)
       }
+    }
+  }
+
+  private _mem_layout_add_unit_component_parent = (
+    unit_id: string,
+    layout_insert: boolean = true
+  ): void => {
+    const parent_id = this._spec_get_sub_component_parent_id(unit_id)
+
+    const index = this._spec_get_sub_component_index(unit_id)
+    const slot_name = this._spec_get_sub_component_slot_name(unit_id)
+
+    if (parent_id) {
+      this._mem_layout_insert_parent_root(parent_id, unit_id, slot_name, index)
+    } else {
+      //
     }
   }
 
@@ -33711,6 +33734,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     slot_name: string = 'default',
     index: number
   ) => {
+    // console.log('move_sub_component_root', { parent_id, children, slot_name })
+
     const prev_slot_map = this._get_sub_components_slot_map(children)
     const prev_parent_map = this._get_sub_components_parent_map(children)
 
@@ -35623,6 +35648,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   private _mem_place_root = (child_id: string, at: number) => {
+    // console.log('_mem_place_root', child_id, at)
+
     const child_component = this._get_sub_component(child_id)
 
     this._component.placeRootAt(child_component, at)
@@ -37165,6 +37192,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (render) {
       this._mem_add_unit_component(new_unit_id)
       this._mem_add_unit_component_parent(new_unit_id)
+      this._mem_layout_add_unit_component_parent(new_unit_id)
 
       this._enter_sub_component_frame(new_unit_id)
     }
@@ -43641,7 +43669,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       pull(this._fullwindow_component_ids, unit_id)
     }
 
-    if (parent_id) {
+    if (parent_id && unit_id !== this._search_unit_id) {
       this._layout_mem_move_sub_component_child(parent_id, unit_id, null)
     }
 
@@ -45347,16 +45375,18 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
   private _reorder_sub_component = (
     unit_id: string,
-    i: number,
+    to: number,
     emit: boolean
   ): void => {
     // console.log('Graph', '_reorder_sub_component', unit_id, i)
 
-    this._state_reorder_sub_component(unit_id, i)
+    const from = this._get_sub_component_parent_index(unit_id)
+
+    this._state_reorder_sub_component(unit_id, to)
 
     const parent_id = this._spec_get_sub_component_parent_id(unit_id)
 
-    emit && this._pod_reorder_sub_component(parent_id, unit_id, i)
+    emit && this._pod_reorder_sub_component(parent_id, unit_id, from, to)
   }
 
   private _spec_reorder_sub_component = (unit_id: string, i: number): void => {
@@ -45412,13 +45442,21 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _pod_reorder_sub_component = (
     parentId: string | null,
     childId: string,
+    from: number,
     to: number
   ): void => {
     // console.log('Graph', '_pod_reorder_sub_component', parentId, childId)
 
     const { fork, bubble } = this.$props
 
-    this._pod.$reorderSubComponent({ parentId, childId, to, fork, bubble })
+    this._pod.$reorderSubComponent({
+      parentId,
+      childId,
+      to,
+      from,
+      fork,
+      bubble,
+    })
   }
 
   private _on_layout_component_drag_start = (
@@ -45749,14 +45787,14 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _commit_reorder_sub_component = (
     parent_id: string,
     unit_id: string,
-    init_index: number,
-    final_index: number
+    from: number,
+    to: number
   ) => {
     this._dispatch_action(
-      makeReorderSubComponentAction(parent_id, unit_id, init_index, final_index)
+      makeReorderSubComponentAction(parent_id, unit_id, from, to)
     )
 
-    this._pod_reorder_sub_component(parent_id, unit_id, final_index)
+    this._pod_reorder_sub_component(parent_id, unit_id, from, to)
   }
 
   private _drag_start = (node_id: string, event: UnitPointerEvent): void => {
@@ -50508,7 +50546,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       )
 
       if (there_is_selected_sub_component) {
-        this._sim_add_sub_component(new_unit_id)
+        this._mem_add_unit_component(new_unit_id)
+        this._mem_add_unit_component_parent(new_unit_id)
+        this._sim_add_sub_component_to_parent(new_unit_id)
       }
 
       this._force_pointer_drag_node(new_unit_id, pointer_id, clientX, clientY)
@@ -54370,6 +54410,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (mount) {
       for (const unit_id of ordered_sub_component_ids) {
         this._mem_add_unit_component_parent(unit_id)
+        this._mem_layout_add_unit_component_parent(unit_id)
         this._sim_add_sub_component_to_parent(unit_id)
       }
     }
@@ -56028,6 +56069,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     //   '_mem_insert_sub_component_child',
     //   parent_id,
     //   child_id,
+    //   slot_name,
     //   at
     // )
 
@@ -57376,6 +57418,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
             'append_child',
             'remove_child',
             'insert_child',
+            'set_slot',
             'input',
             'output',
             'err',
@@ -58093,6 +58136,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._mem_add_unit_component(unit_id, undefined, sub_component_map)
     this._mem_add_unit_component_parent(unit_id)
+    this._mem_layout_add_unit_component_parent(unit_id)
 
     if (this._subgraph_unit_id === unit_id) {
       //
@@ -59451,6 +59495,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
+  private _on_set_slot = (data: ComponentSetSlotMoment['data']) => {
+    // console.log('Graph', '_on_set_slot', data)
+  }
+
   private _on_move_sub_component_root = (
     data: GraphMoveSubComponentRootData,
     emit: boolean = true,
@@ -60266,6 +60314,34 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     moment: GraphMoment
   ): void => {
     // console.log('Graph', '_on_graph_unit_insert_child_at_moment', moment)
+  }
+
+  private _on_graph_unit_set_slot_moment = (
+    data: ComponentSetSlotMoment['data'] & { path: string[] }
+  ): void => {
+    // console.log('Graph', '_on_graph_unit_set_slot_moment', data)
+
+    const { setSpec, specs } = this.$props
+
+    const { subComponentId, slotName, path } = data
+
+    if (this._is_spec_updater(path)) {
+      const next_spec = clone(findSpecAtPath(specs, this._spec, path))
+
+      setSlot({ subComponentId, slotName }, next_spec)
+
+      setSpec(next_spec.id, next_spec)
+
+      if (path.length === 1) {
+        const unitId = path[0]
+
+        const sub_component = this._component.getSubComponent(unitId)
+
+        const sub_sub_component = sub_component.getSubComponent(subComponentId)
+
+        sub_component.setSlot(slotName, subComponentId, sub_sub_component)
+      }
+    }
   }
 
   private _for_each_plug = (
@@ -61114,6 +61190,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           setUnitPinData: (data) => {
             this._on_graph_unit_set_unit_pin_data({ ...data, path })
           },
+          setSlot: (data) => {
+            this._on_graph_unit_set_slot_moment({ ...data, path })
+          },
           setPlugData: (data) => {
             //
           },
@@ -61221,6 +61300,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       append_child: this._on_graph_unit_append_child_moment,
       remove_child: this._on_graph_unit_remove_child_at_moment,
       insert_child: this._on_graph_unit_insert_child_at_moment,
+      set_slot: this._on_graph_unit_set_slot_moment,
     },
   }
 
@@ -61325,6 +61405,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       set_pin_set_functional: this._on_set_pin_set_functional,
       set_pin_set_default_ignored: this._on_set_pin_set_default_ignored,
       reorder_sub_component: this._on_reorder_sub_component,
+      set_slot: this._on_set_slot,
       move_sub_component_root: this._on_move_sub_component_root,
       set_unit_pin_constant: this._on_set_unit_pin_constant,
       set_unit_pin_ignored: this._on_set_unit_pin_ignored,

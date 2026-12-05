@@ -1,3 +1,9 @@
+export type MetaTag = {
+  name: string
+  content: string
+  attribute?: 'property' | 'name'
+}
+
 export type WebTemplate = {
   pathname?: string
   hostname?: string
@@ -14,4 +20,5 @@ export type WebTemplate = {
   script?: boolean
   manifest?: string
   sw?: string
+  meta?: MetaTag[]
 }

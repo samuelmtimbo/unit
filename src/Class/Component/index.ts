@@ -21,11 +21,11 @@ import {
   removeParentChild,
   reorderParentRoot,
   reorderRoot,
+  setSlot,
   stopPropagation,
   unregisterParentRoot,
   unregisterRoot,
 } from '../../component/method'
-import { MethodNotImplementedError } from '../../exception/MethodNotImplementedError'
 import { Primitive, PrimitiveEvents } from '../../Primitive'
 import { SharedRef } from '../../SharefRef'
 import { fromUnitBundle } from '../../spec/fromUnitBundle'
@@ -71,6 +71,7 @@ export class Component__<
   }
   public _attachDropTarget: [][] = []
   public _attachText: [string, string][] = []
+  public _slot_id: Dict<string> = {}
 
   constructor(
     { i = [], o = [] }: ION<I, O>,
@@ -123,7 +124,6 @@ export class Component__<
 
   reorderRoot(
     component: Component_<ComponentEvents>,
-
     to: number,
     emit: boolean = true
   ): void {
@@ -205,7 +205,28 @@ export class Component__<
   }
 
   pullChild(at: number): Component_ {
-    throw pullChild(this, this._children, at)
+    return pullChild(this, this._children, at)
+  }
+
+  getSlotId(slotName: string): string {
+    return this._slot_id[slotName]
+  }
+
+  setSlot(
+    subComponent: Component_,
+    subComponentId: string,
+    slotName: string,
+    emit: boolean = true
+  ): void {
+    return setSlot(
+      this,
+      subComponent,
+      subComponentId,
+      slotName,
+      this._slot,
+      this._slot_id,
+      emit
+    )
   }
 
   refRoot(at: number): Component_ {
@@ -226,12 +247,10 @@ export class Component__<
     if (slot) {
       return slot
     }
-
-    throw new MethodNotImplementedError()
   }
 
   getAnimations(): AnimationSpec[] {
-    return this._animations
+    return this._animations ?? []
   }
 
   animate(

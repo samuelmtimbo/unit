@@ -3,7 +3,10 @@ import { getExtNodeId, getMergeNodeId } from '../../client/id'
 import { DataRef } from '../../DataRef'
 import { deepDefault_ } from '../../deepDefault'
 import { deepSet_ } from '../../deepSet'
-import { makeMoveSubComponentRootAction } from '../../spec/actions/C'
+import {
+  makeMoveSubComponentRootAction,
+  makeSetSlotAction,
+} from '../../spec/actions/C'
 import {
   makeAddMergeAction,
   makeAddPinToMergeAction,
@@ -475,12 +478,16 @@ export function buildMoveMap(
     return { nextPinId, nextSubPinId }
   }
 
-  for (const unitId of selection.unit ?? []) {
+  const units = selection.unit ?? []
+
+  const unitCount = units.length
+
+  for (const unitId of units) {
     const unit = source.units[unitId]
 
-    const spec = getSpec(specs, unit.id)
+    const unitSpec = getSpec(specs, unit.id)
 
-    if (isComponentSpec(spec)) {
+    if (isComponentSpec(unitSpec)) {
       components.push(unitId)
     }
 
@@ -500,7 +507,9 @@ export function buildMoveMap(
     let children = []
     let childrenSlot = {}
 
-    if (isComponentSpec(spec)) {
+    const isComponent = isComponentSpec(unitSpec)
+
+    if (isComponent) {
       parentId = getSubComponentParentId(source, unitId)
       parentSlot = getSubComponentParentSlotName(source, unitId)
       parentIndex = getSubComponentParentIndex(source, unitId)
@@ -609,7 +618,17 @@ export function buildMoveMap(
 
     targetAddUnitTasks[unitId] = addUnitTask
 
-    forEachSpecPin(spec, (type, pinId) => {
+    if (unitCount === 1) {
+      if (isComponent) {
+        const setSlotTask = newTask([
+          { in: true, action: makeSetSlotAction(nextUnitId, 'default', []) },
+        ])
+
+        addDependency(setSlotTask, addUnitTask)
+      }
+    }
+
+    forEachSpecPin(unitSpec, (type, pinId) => {
       if (isUnitPinIgnored(source, unitId, type, pinId)) {
         return
       }
@@ -808,7 +827,7 @@ export function buildMoveMap(
             if (
               !(unit?.[type]?.[pinId].ignored === true) ||
               (unit?.[type]?.[pinId].ignored === undefined &&
-                !spec?.[`${type}s`]?.[pinId].defaultIgnored)
+                !unitSpec?.[`${type}s`]?.[pinId].defaultIgnored)
             ) {
               const pinData = deepGetOrDefault(
                 data,

@@ -50,8 +50,6 @@ export default class Storage_ extends Primitive<I, O> {
       id
     )
 
-    const self = this
-
     this._output.obj.push(
       new (class Storage__ extends $ implements V, J {
         private _prefix = prefix

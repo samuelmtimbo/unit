@@ -25,6 +25,10 @@ export type C_EE = {
   ]
   reorder_root: [{ from: number; to: number }, string[]]
   reorder_parent_root: [{ from: number; to: number }, string[]]
+  set_slot: [
+    { subComponent: Component_; subComponentId: string; slotName: string },
+    string[],
+  ]
   call: [{ method: string; data: any[] }]
 }
 
@@ -84,6 +88,12 @@ export interface C {
   hasChild(at: number): boolean
   refChild(at: number): Component_
   refChildren(): Component_[]
+  setSlot(
+    subComponent: Component_,
+    subComponentId: string,
+    slotName: string
+  ): void
+  getSlotId(slotName: string): string
   refSlot(slotName: string): Component_
   refRoot(at: number): Component_
   animate(keyframes: Keyframe[], opt: KeyframeAnimationOptions): void

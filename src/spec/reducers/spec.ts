@@ -797,6 +797,51 @@ export const setSubComponentSize = (
   })
 }
 
+export const setSlot = (
+  { subComponentId, slotName }: { subComponentId: string; slotName: string },
+  spec: GraphSpec
+): void => {
+  const slots = spec.component?.slots ?? []
+
+  let i: number = slots.findIndex(([subComponentId_, slotName_]) => {
+    return slotName_ === slotName
+  })
+
+  if (slotName === 'default' || slotName === '0') {
+    i = 0
+  }
+
+  if (i === -1) {
+    i = slots.length
+  }
+
+  slots.splice(i, 1, [subComponentId, slotName])
+
+  deepDeepMerge(spec, ['component'], { slots })
+}
+
+export const removeSlot = (
+  { slotName }: { slotName: string },
+  spec: GraphSpec
+): void => {
+  const slots = spec.component?.slots ?? []
+
+  let i: number
+
+  if (slotName === 'default' || slotName === '0') {
+    i = 0
+  }
+
+  i =
+    slots.findIndex(([subComponentId_, slotName_]) => {
+      return slotName_ === slotName
+    }) ?? slots.length
+
+  slots.splice(i, 1)
+
+  deepDeepMerge(spec, ['component', 'slots'], slots)
+}
+
 export const renameUnitPin = (
   {
     unitId,

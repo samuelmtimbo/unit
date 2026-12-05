@@ -2018,12 +2018,14 @@ export class Component<
 
   public getLeafSlot(slotName: string) {
     let slot = this.$slot[slotName]
+    let slotTarget = this.$slotTarget[slotName] ?? 'default'
 
-    while (slot.$slot[slotName] && slot.$slot[slotName] !== slot) {
-      slot = slot.$slot[slotName]
+    while (slot.$slot[slotTarget] && slot.$slot[slotTarget] !== slot) {
+      slot = slot.$slot[slotTarget]
+      slotTarget = slot.$slotTarget[slotTarget] ?? 'default'
     }
 
-    return slot
+    return slot ?? this
   }
 
   protected setSlotParent(slotParent: Component, slotName: string, at: number) {
@@ -2324,6 +2326,7 @@ export class Component<
       'append_child',
       'append_children',
       'remove_child',
+      'set_slot',
       'register',
       'unregister',
       'play',
@@ -2588,6 +2591,9 @@ export class Component<
           }
         }
       },
+      set_slot([{ subComponentId, slotName }, path = []]) {
+        // console.log('set_slot', { subComponentId, slotName }, path)
+      },
     }
 
     return callAll(
@@ -2595,6 +2601,16 @@ export class Component<
         $emitter.$addListener({ event }, handler)
       )
     )
+  }
+
+  public setSlot(
+    slotName: string,
+    subComponentId: string,
+    subComponent: Component
+  ) {
+    this.$slot[slotName] = subComponent
+    this.$slotId[slotName] = subComponentId
+    this.$slotTarget[slotName] = slotName
   }
 
   public reorderSubComponent(parentId: string, childId: string, to: number) {
@@ -3326,7 +3342,7 @@ export class Component<
     slotName: string,
     i: number
   ): void {
-    const slot = get(this.$slot, slotName)
+    const slot = this.getLeafSlot(slotName)
 
     let at = i
 
@@ -3483,13 +3499,13 @@ export class Component<
     if (!component.$primitive) {
       let i = 0
 
-      for (const root of component.$mountRoot) {
+      for (const root of component.$root) {
         this._domInsertParentChildAt(root, slotName, at + i)
 
         i++
       }
 
-      for (const parentRoot of component.$mountParentChildren) {
+      for (const parentRoot of component.$parentChildren) {
         this._domInsertParentChildAt(parentRoot, slotName, at + i)
 
         i++
@@ -3525,11 +3541,11 @@ export class Component<
     }
 
     if (!component.$primitive) {
-      for (const root of component.$mountRoot) {
+      for (const root of component.$root) {
         this._domInsertParentChildAt(root, slotName, at)
       }
 
-      for (const parentRoot of component.$mountParentChildren) {
+      for (const parentRoot of component.$parentChildren) {
         this._domInsertParentChildAt(parentRoot, slotName, at)
       }
 
@@ -3732,7 +3748,7 @@ export class Component<
     i: number,
     slotName: string
   ): void {
-    const slot = get(this.$slot, slotName)
+    const slot = this.getLeafSlot(slotName)
 
     let at = i
 
@@ -3797,7 +3813,7 @@ export class Component<
     slotName: string,
     at: number
   ): void {
-    const slot = this.$slot[slotName]
+    const slot = this.getLeafSlot(slotName)
 
     const slotName_ = this.$slotTarget[slotName] ?? 'default'
 

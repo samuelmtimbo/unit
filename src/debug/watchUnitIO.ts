@@ -17,6 +17,7 @@ import {
   watchComponentAppendChildrenEvent,
   watchComponentAppendEvent,
   watchComponentRemoveChildEvent,
+  watchComponentSetSlotEvent,
   watchUnitRenamePinEvent,
 } from './watchUnitEvent'
 import { watchUnitIOSpec } from './watchUnitIOSpec'
@@ -173,6 +174,11 @@ export function watchUnitIO<T extends Unit>(
     if (events.includes('remove_child')) {
       // @ts-ignore
       all.push(watchComponentRemoveChildEvent('remove_child', unit, callback))
+    }
+
+    if (events.includes('set_slot')) {
+      // @ts-ignore
+      all.push(watchComponentSetSlotEvent('set_slot', unit, callback))
     }
   }
 
