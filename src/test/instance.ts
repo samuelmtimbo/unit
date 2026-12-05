@@ -4,8 +4,8 @@ import { unitFromId } from '../spec/fromId'
 import _classes from '../system/_classes'
 import _components from '../system/_components'
 import _specs from '../system/_specs'
-import { keys } from '../system/f/object/Keys/f'
 import { clone } from '../util/clone'
+import { keys } from '../util/object'
 
 const [system] = boot(
   clone({

@@ -1,9 +1,21 @@
-import { WebTemplate } from './WebTemplate'
+import { MetaTag, WebTemplate } from './WebTemplate'
 import { ROOT_STYLE } from './client/render/attachStyle'
 import { FONT_DATA_URI } from './client/static/font/dataURI'
 
 export const DEFAULT_CONTENT_SECURITY_POLICY = `connect-src 'self' ws: https: http: blob: ipfs: ipns: hyper: data: unit:`
 export const ALLOW_ALL_CONTENT_SECURITY_POLICY = `${DEFAULT_CONTENT_SECURITY_POLICY} *`
+
+function escapeAttr(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+}
+
+function renderMetaTags(meta: MetaTag[]): string {
+  return meta
+    .map(({ name, content, attribute = 'name' }) => {
+      return `<meta ${attribute}="${escapeAttr(name)}" content="${escapeAttr(content)}" />`
+    })
+    .join('\n    ')
+}
 
 export async function html(opt: WebTemplate): Promise<string> {
   let {
@@ -18,7 +30,10 @@ export async function html(opt: WebTemplate): Promise<string> {
     script = true,
     manifest = '/manifest.json',
     sw = '/sw.js',
+    meta = [],
   } = opt
+
+  const metaTags = renderMetaTags(meta)
 
   /* html */
   const html = `
@@ -53,6 +68,7 @@ export async function html(opt: WebTemplate): Promise<string> {
     />
     <meta name="theme-color" content="#ffffff" />
     ${pwa ? `<link rel="manifest" href="${manifest}" />` : ''}
+    ${metaTags}
     <link rel="shortcut icon" href="${pathname && !pathname.endsWith('/') ? `${pathname}/` : ''}favicon.svg" />
 
     <style>

@@ -10,11 +10,12 @@ export interface GraphReorderSubComponentMoment
   extends GraphMoment<GraphReorderSubComponentMomentData> {}
 
 export function extractReorderSubComponentEventData(
-  ...[{ parentId, childId, to }, path]: G_EE['reorder_sub_component']
+  ...[{ parentId, childId, from, to }, path]: G_EE['reorder_sub_component']
 ): GraphReorderSubComponentMoment['data'] {
   return {
     parentId,
     childId,
+    from,
     to,
     path,
   }

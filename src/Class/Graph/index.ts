@@ -6,8 +6,8 @@ import { PinOpt } from '../../PinOpt'
 import { Pins } from '../../Pins'
 import { bundleSpec, unitBundleSpec } from '../../bundle'
 import { snakeToCamel } from '../../client/id'
-import { refSlot, reorderParentRoot, reorderRoot } from '../../component/method'
 import { SELF } from '../../constant/SELF'
+import { ComponentSetSlotMoment } from '../../debug/ComponentSetSlotMoment'
 import { GRAPH_EVENT_TO_EXTRACT } from '../../debug/graph/watchGraphInternal'
 import { deepSet_ } from '../../deepSet'
 import { CodePathNotImplementedError } from '../../exception/CodePathNotImplemented'
@@ -32,6 +32,7 @@ import {
   plugPin,
   removeMerge,
   removePinFromMerge,
+  removeSlot,
   removeUnitPinData,
   renameUnitInMerges,
   renameUnitPin,
@@ -39,6 +40,7 @@ import {
   setPinSetDefaultIgnored,
   setPinSetFunctional,
   setPinSetId,
+  setSlot,
   setSubComponentSize,
   setUnitPinConstant,
   setUnitPinData,
@@ -102,8 +104,8 @@ import { IOOf, forIOObjKV } from '../../types/IOOf'
 import { UnitBundle } from '../../types/UnitBundle'
 import { UnitBundleSpec } from '../../types/UnitBundleSpec'
 import { Unlisten } from '../../types/Unlisten'
-import { AnimationSpec, C, C_EE } from '../../types/interface/C'
-import { ComponentEvents, Component_ } from '../../types/interface/Component'
+import { C, C_EE } from '../../types/interface/C'
+import { Component_ } from '../../types/interface/Component'
 import {
   G,
   G_EE,
@@ -6157,11 +6159,13 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     for (let i = 0; i < slots.length; i++) {
       const slot = slots[i]
 
-      const [unitId, slotName] = slot
+      const [subComponentId, slotName] = slot
 
-      const _slotName = i === 0 ? 'default' : `${i}`
+      const slotName_ = i === 0 ? 'default' : `${i}`
 
-      this._slot_name[_slotName] = unitId
+      const subComponent = this.getUnit(subComponentId) as Component_
+
+      super.setSlot(subComponent, subComponentId, slotName_, false)
     }
   }
 
@@ -6176,40 +6180,6 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
       this._simSubComponentAppendChild(subComponentId, childId, slot)
     }
-  }
-
-  private _slot_name: Dict<string> = {}
-
-  reorderRoot(
-    component: Component_<ComponentEvents>,
-    to: number,
-    emit: boolean = true
-  ): void {
-    return reorderRoot(this, this._root, component, to, emit)
-  }
-
-  reorderParentRoot(
-    component: Component_<ComponentEvents>,
-    to: number,
-    emit: boolean = true
-  ): void {
-    return reorderParentRoot(this, this._parent_root, component, to, emit)
-  }
-
-  refSlot(slotName: string): Component_ {
-    return refSlot(this, slotName, this._slot_name)
-  }
-
-  setSlot(slotName: string, subComponentId: string): void {
-    this._slot_name[slotName] = subComponentId
-  }
-
-  getSlot(slotName: string): string {
-    return this._slot_name[slotName]
-  }
-
-  getAnimations(): AnimationSpec[] {
-    return this._animations ?? []
   }
 
   bulkEdit(
@@ -6490,6 +6460,13 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
           this._setPinMetadata(type, pinId, path_, value)
         },
+        setSlot: function (data: ComponentSetSlotMoment['data']) {
+          const { subComponentId, slotName } = data
+
+          const subComponent = this.getSubComponent(subComponentId)
+
+          this.setSlot(subComponent, subComponentId, slotName, false)
+        },
       },
       () => {}
     )
@@ -6552,6 +6529,38 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     height: number
   ) {
     setSubComponentSize({ unitId, width, height }, this._spec)
+  }
+
+  setSlot(
+    subComponent: Component_,
+    subComponentId: string,
+    slotName: string,
+    emit: boolean = true,
+    fork: boolean = true,
+    bubble: boolean = true
+  ) {
+    this._setSlot(subComponentId, slotName, fork, bubble)
+
+    super.setSlot(subComponent, subComponentId, slotName, emit)
+  }
+
+  private _setSlot(
+    subComponentId: string,
+    slotName: string,
+    fork: boolean,
+    bubble: boolean
+  ) {
+    fork && this._fork(undefined, true, bubble)
+
+    this._specSetSlot(subComponentId, slotName)
+  }
+
+  private _specSetSlot(unitId: string, slotName: string) {
+    setSlot({ subComponentId: unitId, slotName }, this._spec)
+  }
+
+  private _specRemoveSlot(slotName: string) {
+    removeSlot({ slotName }, this._spec)
   }
 
   private _setComponentSize(

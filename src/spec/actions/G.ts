@@ -55,6 +55,7 @@ import { GraphUnitPlugs } from '../../types/GraphUnitPlugs'
 import { IO } from '../../types/IO'
 import { IOOf } from '../../types/IOOf'
 import { UnitBundleSpec } from '../../types/UnitBundleSpec'
+import { C } from '../../types/interface/C'
 import { G, GraphSelection } from '../../types/interface/G'
 import { U } from '../../types/interface/U'
 import { clone } from '../../util/clone'
@@ -913,7 +914,7 @@ export const makeBulkEditAction = (actions: Action[]): Action => {
 export const processAction = (
   self: any,
   action: Action,
-  method: Partial<AllKeys<G & U, Function>>,
+  method: Partial<AllKeys<G & U & C, Function>>,
   fallback?: (data: any) => void
 ): void => {
   const { type, data } = action

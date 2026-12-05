@@ -613,14 +613,24 @@ export function lazyFromSpec(
       return this.__graph.refSlot(slotName)
     }
 
-    public setSlot(slotName: string, subComponentId: string): void {
+    public setSlot(
+      subComponent: Component_,
+      subComponentId: string,
+      slotName: string,
+      ...extra: any[]
+    ): void {
       this._ensure()
-      return this.__graph.setSlot(slotName, subComponentId)
+      return this.__graph.setSlot(
+        subComponent,
+        subComponentId,
+        slotName,
+        ...extra
+      )
     }
 
-    public getSlot(slotName: string): string {
+    public getSlotId(slotName: string): string {
       this._ensure()
-      return this.__graph.getSlot(slotName)
+      return this.__graph.getSlotId(slotName)
     }
 
     public animate(

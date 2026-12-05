@@ -118,7 +118,7 @@ export function insertChild(
 }
 
 export function hasChild(
-  element: Component_,
+  component: Component_,
   children: Component_[],
   at: number
 ): boolean {
@@ -127,11 +127,11 @@ export function hasChild(
 }
 
 export function pullChild(
-  element: Component_,
+  component: Component_,
   children: Component_[],
   at: number
 ): Component_ {
-  const has = hasChild(element, children, at)
+  const has = hasChild(component, children, at)
 
   if (!has) {
     throw new ChildOutOfBound()
@@ -143,21 +143,21 @@ export function pullChild(
 }
 
 export function removeChild(
-  element: Component_,
+  component: Component_,
   children: Component_[],
   at: number,
   emit: boolean = true
 ): Component_ {
-  const child = pullChild(element, children, at)
+  const child = pullChild(component, children, at)
 
-  emit && element.emit('remove_child', { at }, [])
-  emit && element.emit(`remove_child_at_${at}`, { at }, [])
+  emit && component.emit('remove_child', { at }, [])
+  emit && component.emit(`remove_child_at_${at}`, { at }, [])
 
   return child
 }
 
 export function refRoot(
-  element: Component_,
+  component: Component_,
   root: Component_[],
   at: number
 ): Component_ {
@@ -165,7 +165,7 @@ export function refRoot(
 }
 
 export function refChild(
-  element: Component_,
+  component: Component_,
   children: Component_[],
   at: number
 ): Component_ {
@@ -173,23 +173,39 @@ export function refChild(
 }
 
 export function refChildren(
-  element: Component_,
+  component: Component_,
   children: Component_[]
 ): Component_[] {
   return children
 }
 
-export function refSlot(
-  element: Graph,
+export function setSlot(
+  component: Component_,
+  subComponent: Component_,
+  subComponentId: string,
   slotName: string,
-  slot: Dict<string>
+  slots: Dict<Component_>,
+  slotIds: Dict<string>,
+  emit: boolean
+): void {
+  slots[slotName] = subComponent
+  slotIds[slotName] = subComponentId
+
+  emit &&
+    component.emit('set_slot', { subComponent, subComponentId, slotName }, [])
+}
+
+export function refSlot(
+  component: Graph,
+  slotName: string,
+  slots: Dict<string>
 ): Component_ {
-  const subComponentId = slot[slotName]
+  const subComponentId = slots[slotName]
 
   if (subComponentId) {
-    return element.getSubComponent(subComponentId)
+    return component.getSubComponent(subComponentId)
   } else {
-    return element
+    return component
   }
 }
 

@@ -10,6 +10,7 @@ import { UnitBundleSpec } from '../types/UnitBundleSpec'
 import { ComponentAppendChildMoment } from './ComponentAppendChildMoment'
 import { ComponentAppendChildrenMoment } from './ComponentAppendChildrenMoment'
 import { ComponentRemoveChildMoment } from './ComponentRemoveChildAtMoment'
+import { ComponentSetSlotMoment } from './ComponentSetSlotMoment'
 import { UnitMoment } from './UnitMoment'
 import { UnitRenamePinMoment } from './UnitRenamePinMoment'
 
@@ -177,6 +178,35 @@ export function watchComponentRemoveChildEvent(
       type: 'component',
       event,
       data: { at },
+    })
+  }
+
+  // @ts-ignore
+  unit.addListener(event, listener)
+
+  return () => {
+    // @ts-ignore
+    unit.removeListener(event, listener)
+  }
+}
+
+export function watchComponentSetSlotEvent(
+  event: 'set_slot',
+  unit: Graph | Element_,
+  callback: (moment: ComponentSetSlotMoment) => void
+): () => void {
+  const listener = (
+    { subComponentId, slotName }: { subComponentId: string; slotName: string },
+    path: string[] = []
+  ) => {
+    if (path.length > 0) {
+      return
+    }
+
+    callback({
+      type: 'component',
+      event,
+      data: { subComponentId, slotName, path },
     })
   }
 

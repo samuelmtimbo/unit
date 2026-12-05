@@ -98,7 +98,6 @@ export interface G<
   getMerge(mergeId: string): U_
   getUnitPinData(unitId: string, type: IO, pinId: string): any
   getExposedPinSpecs(): IOOf<GraphPinsSpec>
-  getSlot(slotName: string): string
   isElement(): boolean
   isUnitPinRef(unitId: string, type: IO, pinId: string): boolean
   isUnitPinConstant(unitId: string, type: IO, pinId: string): boolean
@@ -237,7 +236,6 @@ export interface G<
 
   setPlugData(type: IO, pinId: string, subPinId: string, data: any): void
   setName(name: string): void
-  setSlot(slotName: string, subComponentId: string): void
   bulkEdit(actions: Action[]): void
   setFork(fork: boolean): void
   fork(): void
@@ -284,7 +282,7 @@ export type G_EE = {
     string[],
   ]
   reorder_sub_component: [
-    { parentId: string | null; childId: string; to: number },
+    { parentId: string | null; childId: string; from: number; to: number },
     string[],
   ]
   move_subgraph_into: [...G_MoveSubgraphIntoArgs, string[]]
