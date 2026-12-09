@@ -158,7 +158,7 @@
           "constant": true,
           "data": {
             "ref": [],
-            "data": "xxx"
+            "data": ""
           }
         }
       },
@@ -226,7 +226,7 @@
           "constant": true,
           "data": {
             "ref": [],
-            "data": "xxx"
+            "data": ""
           },
           "metadata": {
             "position": {
