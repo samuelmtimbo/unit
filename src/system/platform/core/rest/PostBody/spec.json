@@ -1,0 +1,184 @@
+{
+  "type": "`U`&`G`",
+  "name": "post body",
+  "units": {
+    "set": {
+      "id": "c4784b05-1f50-44ad-b812-545b3ed77614",
+      "input": {
+        "obj": {
+          "constant": false
+        },
+        "key": {
+          "constant": true,
+          "data": {
+            "ref": [],
+            "data": "body"
+          },
+          "metadata": {
+            "position": {
+              "x": 52,
+              "y": 26
+            }
+          }
+        },
+        "value": {
+          "metadata": {
+            "position": {
+              "x": 124,
+              "y": 26
+            }
+          }
+        }
+      },
+      "output": {
+        "obj": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 88,
+          "y": -2
+        }
+      }
+    },
+    "fetch": {
+      "id": "c5856fdc-5154-46ab-a414-47f37af39da1",
+      "input": {
+        "url": {
+          "constant": false,
+          "metadata": {
+            "position": {
+              "x": 241,
+              "y": -43
+            }
+          }
+        },
+        "opt": {}
+      },
+      "output": {
+        "res": {
+          "metadata": {
+            "position": {
+              "x": 244,
+              "y": -8
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 196,
+          "y": -23
+        }
+      }
+    },
+    "deepmerge": {
+      "id": "2af12780-698c-40ca-baa9-5f3260377e0f",
+      "input": {
+        "a": {
+          "constant": true,
+          "data": {
+            "ref": [],
+            "data": {
+              "method": "POST"
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": -66,
+              "y": -8
+            }
+          }
+        },
+        "b": {
+          "metadata": {
+            "position": {
+              "x": -63,
+              "y": -44
+            }
+          }
+        }
+      },
+      "output": {
+        "ab": {}
+      },
+      "metadata": {
+        "position": {
+          "x": -19,
+          "y": -23
+        }
+      }
+    }
+  },
+  "merges": {
+    "0": {
+      "fetch": {
+        "input": {
+          "opt": true
+        }
+      },
+      "set": {
+        "output": {
+          "obj": true
+        }
+      }
+    },
+    "1": {
+      "set": {
+        "input": {
+          "obj": true
+        }
+      },
+      "deepmerge": {
+        "output": {
+          "ab": true
+        }
+      }
+    }
+  },
+  "inputs": {
+    "body": {
+      "plug": {
+        "0": {
+          "unitId": "set",
+          "pinId": "value",
+          "kind": "input"
+        }
+      }
+    },
+    "url": {
+      "plug": {
+        "0": {
+          "unitId": "fetch",
+          "pinId": "url",
+          "kind": "input"
+        }
+      }
+    },
+    "opt": {
+      "plug": {
+        "0": {
+          "unitId": "deepmerge",
+          "pinId": "b",
+          "kind": "input"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "res": {
+      "plug": {
+        "0": {
+          "unitId": "fetch",
+          "pinId": "res",
+          "kind": "output"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "icon": "send",
+    "description": "POST body"
+  },
+  "id": "264b183f-7ffe-49b0-873c-6f9998119ee8",
+  "component": {}
+}
