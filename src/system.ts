@@ -24,12 +24,14 @@ import { Dict } from './types/Dict'
 import { Unlisten } from './types/Unlisten'
 import { KeyboardState } from './types/global/KeyboardState'
 import { PointerState } from './types/global/PointerState'
+import { CH } from './types/interface/CH'
 import { S } from './types/interface/S'
 
 export interface System extends S, Registry {
   parent: System | null
   path: string
   emitter: EventEmitter_
+  channel: CH
   root: HTMLElement | null
   customEvent: Set<string>
   context: Context[]

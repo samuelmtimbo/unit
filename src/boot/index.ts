@@ -19,6 +19,7 @@ import { Listener } from '../types/Listener'
 import { Unlisten } from '../types/Unlisten'
 import { KeyboardState } from '../types/global/KeyboardState'
 import { PointerState } from '../types/global/PointerState'
+import { CH } from '../types/interface/CH'
 import { ASYNC } from '../types/interface/async/wrapper'
 import { remove } from '../util/array'
 import { clone } from '../util/clone'
@@ -106,10 +107,17 @@ export function boot(
   const theme = 'dark'
   const color = themeColor(theme)
 
+  const channel: CH = {
+    send: async function (data: any): Promise<void> {
+      emitter.emit('message', data)
+    },
+  }
+
   const system: System = {
     path,
     parent,
     emitter,
+    channel,
     root: (parent && parent.root) || null,
     color,
     theme,
