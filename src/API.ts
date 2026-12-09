@@ -131,7 +131,7 @@ export type API = {
     requestAnimationFrame: (callback: FrameRequestCallback) => number
     cancelAnimationFrame: (frame: number) => void
   }
-  db: IDBFactory
+  db: IDBFactory | null
   http: {
     fetch: (
       url: string,
@@ -145,7 +145,7 @@ export type API = {
       ws: Dict<WebSocketShape>,
       wss: Dict<ServerSocket>
     ) => Promise<ServerSocket>
-    EventSource: typeof EventSource
+    EventSource: typeof EventSource | null
   }
   crypto: {
     generateKey: (
@@ -235,13 +235,13 @@ export type API = {
     ): void
   }
   speech: {
-    SpeechGrammarList: { new (opt: SpeechGrammarListOpt): SpeechGrammarList }
-    SpeechRecognition: { new (opt: SpeechRecognitionOpt): SpeechRecognition }
-    SpeechSynthesis: SpeechSynthesis
-    SpeechSynthesisUtterance: { new (text?: string): SpeechSynthesisUtterance }
+    SpeechGrammarList: { new (opt: SpeechGrammarListOpt): SpeechGrammarList } | null
+    SpeechRecognition: { new (opt: SpeechRecognitionOpt): SpeechRecognition } | null
+    SpeechSynthesis: SpeechSynthesis | null
+    SpeechSynthesisUtterance: { new (text?: string): SpeechSynthesisUtterance } | null
   }
   file: {
-    FileReader: { new (): FileReader }
+    FileReader: { new (): FileReader } | null
     isSaveFilePickerSupported: () => boolean
     isOpenFilePickerSupported: () => boolean
     showSaveFilePicker: (opt: IFilePickerOpt) => Promise<FileSystemFileHandle>
@@ -294,33 +294,33 @@ export type API = {
     removeSelection: () => void
   }
   window: {
-    localStorage: Storage
-    sessionStorage: Storage
-    documentPictureInPicture: any
-    HTMLElement: typeof HTMLElement
-    SVGElement: typeof SVGElement
-    SVGSVGElement: typeof SVGSVGElement
-    Text: typeof Text
-    Notification: typeof Notification
-    AudioContext: typeof AudioContext
-    OscillatorNode: typeof OscillatorNode
-    MediaStreamAudioSourceNode: typeof MediaStreamAudioSourceNode
-    RTCPeerConnection: typeof RTCPeerConnection
-    AnalyserNode: typeof AnalyserNode
-    GainNode: typeof GainNode
-    DelayNode: typeof DelayNode
-    ImageCapture: ImageCapture
-    Audio: { new (): HTMLAudioElement }
-    Image: { new (): HTMLImageElement }
-    CompressionStream: { new (format: CompressionFormat): CompressionStream }
+    localStorage: Storage | null
+    sessionStorage: Storage | null
+    documentPictureInPicture: any | null
+    HTMLElement: typeof HTMLElement | null
+    SVGElement: typeof SVGElement | null
+    SVGSVGElement: typeof SVGSVGElement | null
+    Text: typeof Text | null
+    Notification: typeof Notification | null
+    AudioContext: typeof AudioContext | null
+    OscillatorNode: typeof OscillatorNode | null
+    MediaStreamAudioSourceNode: typeof MediaStreamAudioSourceNode | null
+    RTCPeerConnection: typeof RTCPeerConnection | null
+    AnalyserNode: typeof AnalyserNode | null
+    GainNode: typeof GainNode | null
+    DelayNode: typeof DelayNode | null
+    ImageCapture: ImageCapture | null
+    Audio: { new (): HTMLAudioElement } | null
+    Image: { new (): HTMLImageElement } | null
+    CompressionStream: { new (format: CompressionFormat): CompressionStream } | null
     DecompressionStream: {
       new (format: CompressionFormat): DecompressionStream
-    }
-    ReadableStream: typeof ReadableStream
-    OffscreenCanvas: typeof OffscreenCanvas
-    BroadcastChannel: typeof BroadcastChannel
-    WebSocket: typeof WebSocket
-    DOMParser: typeof DOMParser
+    } | null
+    ReadableStream: typeof ReadableStream | null
+    OffscreenCanvas: typeof OffscreenCanvas | null
+    BroadcastChannel: typeof BroadcastChannel | null
+    WebSocket: typeof WebSocket | null
+    DOMParser: typeof DOMParser | null
     open: (url: string, target: string, features: string) => Window
     getComputedStyle: (element: Element) => CSSStyleDeclaration
     setTimeout(callback: () => any, ms: number): any
@@ -346,31 +346,30 @@ export type API = {
     canSelectShadowDom(): boolean
     getSelection(): Selection
     createRange(): Range
-    exitPictureInPicture(): Promise<void>
     addEventListener: Window['document']['addEventListener']
     removeEventListener: Window['document']['removeEventListener']
     exitFullscreen: Document['exitFullscreen']
     visibilityState: Document['visibilityState']
-    pictureInPictureElement: Document['pictureInPictureElement']
-    fullscreenElement: Document['fullscreenElement']
-    documentElement: Document['documentElement']
-    MutationObserver: { new (callback: MutationCallback): MutationObserver }
-    PositionObserver: PositionObserverConstructor
-    ResizeObserver: { new (callback: ResizeObserverCallback): ResizeObserver }
+    pictureInPictureElement: Document['pictureInPictureElement'] | null
+    fullscreenElement: Document['fullscreenElement'] | null
+    documentElement: Document['documentElement'] | null
+    MutationObserver: { new (callback: MutationCallback): MutationObserver } | null
+    PositionObserver: PositionObserverConstructor | null
+    ResizeObserver: { new (callback: ResizeObserverCallback): ResizeObserver } | null
     IntersectionObserver: {
       new (
         callback: IntersectionObserverCallback,
         options?: IntersectionObserverInit
       ): IntersectionObserver
-    }
+    } | null
   }
   querystring: {
     stringify: (obj: Dict<any>) => string
     parse: (str: string) => Dict<any>
   }
   text: {
-    TextEncoder: typeof TextEncoder
-    TextDecoder: typeof TextDecoder
+    TextEncoder: typeof TextEncoder | null
+    TextDecoder: typeof TextDecoder | null
     measureText: MeasureTextFunction
   }
   worker: {
