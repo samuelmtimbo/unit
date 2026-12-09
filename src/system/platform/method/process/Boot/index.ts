@@ -1,5 +1,6 @@
 import { Done } from '../../../../../Class/Functional/Done'
 import { Holder } from '../../../../../Class/Holder'
+import { destroy } from '../../../../../destroy'
 import { BootOpt, System } from '../../../../../system'
 import { $S } from '../../../../../types/interface/async/$S'
 import { Async } from '../../../../../types/interface/async/Async'
@@ -57,6 +58,8 @@ export default class Boot extends Holder<I, O> {
 
   d() {
     if (this._system) {
+      destroy(this._system)
+
       this._system = undefined
     }
   }
