@@ -1,6 +1,6 @@
 export const INHERITANCE = {
   CA: ['IM'],
-  S: ['EE'],
+  S: ['EE', 'CH'],
   U: ['EE', 'J'],
   G: ['U', 'C'],
   C: ['U'],
