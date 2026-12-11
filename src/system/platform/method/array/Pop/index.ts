@@ -3,7 +3,7 @@ import { Fail } from '../../../../../Class/Functional/Fail'
 import { Semifunctional } from '../../../../../Class/Semifunctional'
 import { System } from '../../../../../system'
 import { A } from '../../../../../types/interface/A'
-import { ID_POP_0 } from '../../../../_ids'
+import { ID_POP, ID_POP_0 } from '../../../../_ids'
 
 export interface I<T> {
   a: A<T>
@@ -32,7 +32,7 @@ export default class Pop<T> extends Semifunctional<I<T>, O<T>> {
         },
       },
       system,
-      ID_POP_0
+      ID_POP
     )
   }
 
