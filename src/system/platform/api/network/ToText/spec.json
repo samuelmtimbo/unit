@@ -12,6 +12,9 @@
   "outputs": {
     "text": {
       "type": "string"
+    },
+    "done": {
+      "type": "any"
     }
   },
   "metadata": {

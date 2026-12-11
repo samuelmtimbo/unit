@@ -31,6 +31,10 @@
     "done": {
       "type": "any",
       "defaultIgnored": true
+    },
+    "meta": {
+      "type": "object",
+      "defaultIgnored": true
     }
   },
   "metadata": {

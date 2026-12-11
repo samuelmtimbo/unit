@@ -1,7 +1,7 @@
 import { $ } from '../../../../../Class/$'
-import { Functional } from '../../../../../Class/Functional'
 import { Done } from '../../../../../Class/Functional/Done'
 import { Fail } from '../../../../../Class/Functional/Fail'
+import { Semifunctional } from '../../../../../Class/Semifunctional'
 import { System } from '../../../../../system'
 import { BO } from '../../../../../types/interface/BO'
 import { ID_TO_TEXT } from '../../../../_ids'
@@ -13,14 +13,16 @@ export type I = {
 
 export type O = {
   text: string
+  done: any
 }
 
-export default class ToText extends Functional<I, O> {
+export default class ToText extends Semifunctional<I, O> {
   constructor(system: System) {
     super(
       {
-        i: ['body', 'any'],
-        o: ['text'],
+        fi: ['body', 'any'],
+        fo: ['text'],
+        o: ['done'],
       },
       {
         input: {
@@ -46,5 +48,9 @@ export default class ToText extends Functional<I, O> {
     }
 
     done({ text })
+  }
+
+  b() {
+    this._output.done.push(true)
   }
 }

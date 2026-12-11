@@ -8,41 +8,56 @@
         "url": {
           "metadata": {
             "position": {
-              "x": 17,
-              "y": 103
+              "x": -16,
+              "y": 54
             }
           }
         },
         "opt": {
           "metadata": {
             "position": {
-              "x": -31,
-              "y": 95
+              "x": -21,
+              "y": -20
             }
           }
         },
         "body": {},
         "done": {
-          "ignored": false
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 0,
+              "y": 74
+            }
+          }
         }
       },
       "output": {
         "res": {
           "metadata": {
             "position": {
-              "x": 55,
-              "y": 31
+              "x": 88,
+              "y": 18
             }
           }
         },
         "done": {
           "ignored": false
+        },
+        "meta": {
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 163,
+              "y": 22
+            }
+          }
         }
       },
       "metadata": {
         "position": {
-          "x": -1,
-          "y": 60
+          "x": 12,
+          "y": 15
         }
       }
     },
@@ -58,16 +73,16 @@
         "data": {
           "metadata": {
             "position": {
-              "x": -59,
-              "y": 65
+              "x": -49,
+              "y": 3
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": -107,
-          "y": 42
+          "x": -99,
+          "y": 23
         }
       }
     },
@@ -82,8 +97,8 @@
           },
           "metadata": {
             "position": {
-              "x": -261,
-              "y": 40
+              "x": -255,
+              "y": 57
             },
             "data": {
               "position": {
@@ -96,8 +111,8 @@
         "obj": {
           "metadata": {
             "position": {
-              "x": -262,
-              "y": 5
+              "x": -254,
+              "y": 22
             }
           }
         },
@@ -109,8 +124,8 @@
           },
           "metadata": {
             "position": {
-              "x": -182,
-              "y": -10
+              "x": -175,
+              "y": 73
             },
             "data": {
               "position": {
@@ -126,8 +141,8 @@
       },
       "metadata": {
         "position": {
-          "x": -215,
-          "y": 21
+          "x": -208,
+          "y": 41
         }
       }
     },
@@ -145,8 +160,8 @@
         "any": {
           "metadata": {
             "position": {
-              "x": 141,
-              "y": 90
+              "x": 167,
+              "y": -63
             },
             "data": {
               "position": {
@@ -155,11 +170,7 @@
               }
             }
           },
-          "constant": true,
-          "data": {
-            "ref": [],
-            "data": ""
-          }
+          "constant": false
         }
       },
       "output": {
@@ -172,13 +183,19 @@
           }
         },
         "done": {
-          "ignored": false
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 181,
+              "y": -163
+            }
+          }
         }
       },
       "metadata": {
         "position": {
-          "x": 106,
-          "y": 58
+          "x": 153,
+          "y": 36
         }
       }
     },
@@ -194,8 +211,8 @@
           },
           "metadata": {
             "position": {
-              "x": 248,
-              "y": 21
+              "x": 303,
+              "y": -6
             }
           }
         },
@@ -205,16 +222,16 @@
         "obj": {
           "metadata": {
             "position": {
-              "x": 244,
-              "y": -13
+              "x": 303,
+              "y": 29
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": 200,
-          "y": 8
+          "x": 257,
+          "y": 12
         }
       }
     },
@@ -223,26 +240,98 @@
       "input": {
         "body": {},
         "any": {
-          "constant": true,
-          "data": {
-            "ref": [],
-            "data": ""
-          },
+          "constant": false,
           "metadata": {
             "position": {
-              "x": 60,
-              "y": -43
+              "x": 217,
+              "y": 33
             }
           }
         }
       },
       "output": {
-        "text": {}
+        "text": {},
+        "done": {
+          "metadata": {
+            "position": {
+              "x": 243,
+              "y": -39
+            }
+          },
+          "ignored": false
+        }
       },
       "metadata": {
         "position": {
-          "x": 96,
-          "y": -12
+          "x": 149,
+          "y": -7
+        }
+      }
+    },
+    "wait": {
+      "id": "ba38b0af-80c0-49e4-9e39-864396964ccc",
+      "input": {
+        "a": {},
+        "b": {}
+      },
+      "output": {
+        "a": {
+          "metadata": {
+            "position": {
+              "x": 285,
+              "y": 98
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 87,
+          "y": 76
+        }
+      }
+    },
+    "emptystring": {
+      "id": "7c8e8a47-2225-4716-986e-1cb2af3ed3b3",
+      "input": {
+        "any": {
+          "metadata": {
+            "position": {
+              "x": 33,
+              "y": -145
+            }
+          }
+        }
+      },
+      "output": {
+        "\"\"": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 79,
+          "y": -29
+        }
+      }
+    },
+    "emptystring0": {
+      "id": "7c8e8a47-2225-4716-986e-1cb2af3ed3b3",
+      "input": {
+        "any": {
+          "metadata": {
+            "position": {
+              "x": -28.794871794871796,
+              "y": -124.1025641025641
+            }
+          }
+        }
+      },
+      "output": {
+        "\"\"": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 75,
+          "y": -72
         }
       }
     }
@@ -290,13 +379,13 @@
       }
     },
     "3": {
-      "read": {
-        "output": {
-          "done": true
+      "wait": {
+        "input": {
+          "b": true
         }
       },
-      "fetch": {
-        "input": {
+      "read": {
+        "output": {
           "done": true
         }
       }
@@ -336,10 +425,76 @@
           "data": true
         }
       }
+    },
+    "7": {
+      "emptystring": {
+        "output": {
+          "\"\"": true
+        }
+      },
+      "read": {
+        "input": {
+          "any": true
+        }
+      }
+    },
+    "8": {
+      "emptystring": {
+        "input": {
+          "any": true
+        }
+      },
+      "emptystring0": {
+        "input": {
+          "any": true
+        }
+      },
+      "fetch": {
+        "output": {
+          "meta": true
+        }
+      }
+    },
+    "9": {
+      "wait": {
+        "input": {
+          "a": true
+        }
+      },
+      "totext": {
+        "output": {
+          "done": true
+        }
+      }
+    },
+    "10": {
+      "wait": {
+        "output": {
+          "a": true
+        }
+      },
+      "fetch": {
+        "input": {
+          "done": true
+        }
+      }
+    },
+    "11": {
+      "totext": {
+        "input": {
+          "any": true
+        }
+      },
+      "emptystring0": {
+        "output": {
+          "\"\"": true
+        }
+      }
     }
   },
   "inputs": {
     "url": {
+      "functional": true,
       "plug": {
         "0": {
           "unitId": "fetch",
@@ -352,14 +507,15 @@
         "position": {
           "0": {
             "ext": {
-              "x": 20,
-              "y": 128
+              "x": -22,
+              "y": 79
             }
           }
         }
       }
     },
     "opt": {
+      "functional": true,
       "plug": {
         "0": {
           "unitId": "fetch",
@@ -377,14 +533,14 @@
         "position": {
           "0": {
             "ext": {
-              "x": -39,
-              "y": 119
+              "x": -30,
+              "y": -44
             }
           },
           "1": {
             "ext": {
-              "x": -282,
-              "y": -9
+              "x": -271,
+              "y": 6
             }
           }
         }
@@ -405,8 +561,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 261,
-              "y": -29
+              "x": 322,
+              "y": 44
             }
           }
         }
@@ -423,28 +579,56 @@
           "y": 16
         },
         "1": {
-          "x": -161,
-          "y": 34
+          "x": -154,
+          "y": 29
         },
         "2": {
           "x": 66,
           "y": -18
         },
         "3": {
-          "x": 53,
-          "y": 68
+          "x": 135,
+          "y": 80
         },
         "4": {
-          "x": 150,
-          "y": -11
+          "x": 207,
+          "y": -6
         },
         "5": {
-          "x": -52,
-          "y": 38
+          "x": -45,
+          "y": 30
         },
         "6": {
-          "x": 157,
-          "y": 38
+          "x": 210,
+          "y": 33
+        },
+        "7": {
+          "x": 119,
+          "y": -1
+        },
+        "8": {
+          "x": 34,
+          "y": -36
+        },
+        "9": {
+          "x": 121,
+          "y": 40
+        },
+        "10": {
+          "x": 39,
+          "y": 59
+        },
+        "11": {
+          "x": 127,
+          "y": -56
+        },
+        "12": {
+          "x": 328,
+          "y": -20
+        },
+        "13": {
+          "x": 208,
+          "y": -8
         }
       }
     },

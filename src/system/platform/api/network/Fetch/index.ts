@@ -19,6 +19,7 @@ export type I = {
 
 export type O = {
   res: RES & $
+  meta: {}
   done: any
 }
 
@@ -27,7 +28,7 @@ export default class Fetch extends Holder<I, O> {
     super(
       {
         fi: ['url', 'opt', 'body'],
-        fo: ['res'],
+        fo: ['res', 'meta'],
         i: [],
         o: ['done'],
       },
@@ -89,7 +90,7 @@ export default class Fetch extends Holder<I, O> {
         .then((response) => {
           const res = wrapResponse(response, this.__system)
 
-          done({ res })
+          done({ res, meta: {} })
         })
         .catch((err) => {
           if (err.message === 'Failed to fetch') {
