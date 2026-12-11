@@ -13148,7 +13148,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         unit: { id, input },
       } = bundle
 
-      this._register_spec(id, specs, true)
+      this._register_spec(id, weakMerge(bundle.specs ?? {}, specs), true)
 
       for (const inputId in input) {
         const _input = input[inputId] ?? {}
