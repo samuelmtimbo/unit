@@ -33,7 +33,6 @@ export class Holder<
       this.d()
 
       this._forward_empty_f()
-      this._backward_f()
 
       this._backward(this._done_name)
     }
