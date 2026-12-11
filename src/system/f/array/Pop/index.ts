@@ -2,7 +2,7 @@ import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
 import { System } from '../../../../system'
-import { ID_POP } from '../../../_ids'
+import { ID_POP_0 } from '../../../_ids'
 
 export interface I<T> {
   a: T[]
@@ -22,7 +22,7 @@ export default class Pop<T> extends Functional<I<T>, O<T>> {
       },
       {},
       system,
-      ID_POP
+      ID_POP_0
     )
   }
 
