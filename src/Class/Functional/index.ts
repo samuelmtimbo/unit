@@ -65,6 +65,9 @@ export class Functional<
     if (this._i_active.size === this._i_count - 1) {
       if (!this._backwarding && !this._forwarding_empty) {
         this._looping = false
+
+        this._signal = Symbol()
+
         this.takeErr()
         this.d()
         this._forward_all_empty()
