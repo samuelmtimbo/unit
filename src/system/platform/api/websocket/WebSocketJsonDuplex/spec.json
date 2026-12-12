@@ -18,16 +18,16 @@
         "json": {
           "metadata": {
             "position": {
-              "x": 90,
-              "y": 71
+              "x": 92,
+              "y": 81
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": 43,
-          "y": 58
+          "x": 44,
+          "y": 70
         }
       }
     },
@@ -37,8 +37,8 @@
         "a": {
           "metadata": {
             "position": {
-              "x": 90,
-              "y": -71
+              "x": 92,
+              "y": -81
             }
           }
         }
@@ -55,8 +55,8 @@
       },
       "metadata": {
         "position": {
-          "x": 43,
-          "y": -58
+          "x": 44,
+          "y": -70
         }
       }
     },
@@ -66,7 +66,7 @@
         "close": {
           "metadata": {
             "position": {
-              "x": -90,
+              "x": -81,
               "y": 17
             }
           }
@@ -75,7 +75,7 @@
           "constant": false,
           "metadata": {
             "position": {
-              "x": -90,
+              "x": -81,
               "y": -17
             }
           }
@@ -83,11 +83,20 @@
         "message": {}
       },
       "output": {
-        "message": {}
+        "message": {},
+        "channel": {
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 23,
+              "y": 0
+            }
+          }
+        }
       },
       "metadata": {
         "position": {
-          "x": -42,
+          "x": -33,
           "y": 0
         }
       }
@@ -134,8 +143,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": -110,
-              "y": 30
+              "x": -103,
+              "y": 28
             }
           }
         }
@@ -155,8 +164,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": -110,
-              "y": -30
+              "x": -103,
+              "y": -28
             }
           }
         }
@@ -176,8 +185,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 110,
-              "y": -82
+              "x": 113,
+              "y": -91
             }
           }
         }
@@ -199,8 +208,29 @@
         "position": {
           "0": {
             "ext": {
-              "x": 110,
-              "y": 82
+              "x": 113,
+              "y": 91
+            }
+          }
+        }
+      }
+    },
+    "channel": {
+      "plug": {
+        "0": {
+          "unitId": "websocketduplex",
+          "pinId": "channel",
+          "kind": "output"
+        }
+      },
+      "ref": true,
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 52,
+              "y": 0
             }
           }
         }
@@ -213,15 +243,16 @@
     "position": {
       "merge": {
         "0": {
-          "x": -2,
-          "y": -34
+          "x": 0,
+          "y": -43
         },
         "1": {
-          "x": -2,
-          "y": 34
+          "x": 0,
+          "y": 43
         }
       }
-    }
+    },
+    "tags": ["platform", "api", "websocket"]
   },
   "id": "625e9caa-fefc-4675-a490-b9a199f25bee"
 }

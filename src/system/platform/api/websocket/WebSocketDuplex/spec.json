@@ -11,7 +11,7 @@
         "message": {
           "metadata": {
             "position": {
-              "x": 100,
+              "x": 103,
               "y": -44
             }
           }
@@ -19,8 +19,8 @@
       },
       "metadata": {
         "position": {
-          "x": 53,
-          "y": -30
+          "x": 55,
+          "y": -31
         }
       }
     },
@@ -30,8 +30,8 @@
         "url": {
           "metadata": {
             "position": {
-              "x": -101,
-              "y": 18
+              "x": -99,
+              "y": 16
             }
           }
         },
@@ -39,8 +39,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": -101,
-              "y": -18
+              "x": -99,
+              "y": -19
             }
           }
         }
@@ -49,16 +49,16 @@
         "channel": {
           "metadata": {
             "position": {
-              "x": 4,
-              "y": 0
+              "x": 6,
+              "y": -1
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": -56,
-          "y": 0
+          "x": -54,
+          "y": -1
         }
       }
     },
@@ -69,7 +69,7 @@
         "data": {
           "metadata": {
             "position": {
-              "x": 98,
+              "x": 100,
               "y": 43
             }
           }
@@ -78,8 +78,8 @@
       "output": {},
       "metadata": {
         "position": {
-          "x": 52,
-          "y": 30
+          "x": 53,
+          "y": 29
         }
       }
     }
@@ -117,8 +117,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": -118,
-              "y": -34
+              "x": -115,
+              "y": -36
             }
           }
         }
@@ -137,8 +137,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": -117,
-              "y": 35
+              "x": -115,
+              "y": 33
             }
           }
         }
@@ -157,8 +157,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 115,
-              "y": 60
+              "x": 116,
+              "y": 59
             }
           }
         }
@@ -179,8 +179,27 @@
         "position": {
           "0": {
             "ext": {
-              "x": 118,
+              "x": 120,
               "y": -60
+            }
+          }
+        }
+      }
+    },
+    "channel": {
+      "plug": {
+        "0": {
+          "mergeId": "0"
+        }
+      },
+      "ref": true,
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": -4,
+              "y": -29
             }
           }
         }
@@ -189,7 +208,8 @@
   },
   "metadata": {
     "icon": "network",
-    "description": "web socket send and receive"
+    "description": "web socket send and receive",
+    "tags": ["platform", "api", "websocket"]
   },
   "id": "acfb72f1-d215-4c8c-ac8b-a2efcc64677d"
 }
