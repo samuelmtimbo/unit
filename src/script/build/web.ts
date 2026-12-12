@@ -17,7 +17,6 @@ const build_ = async (source: string, target: string, minify: boolean) => {
     metafile: true,
   })
 
-  
   await ensureDir(path.join(PATH_PUBLIC, 'dist'))
   
   const publicPath = path.join(PATH_PUBLIC, outfile)

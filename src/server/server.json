@@ -1,0 +1,1727 @@
+{
+  "spec": {
+    "type": "`U`&`G`",
+    "name": "untitled",
+    "units": {
+      "websocketremotegraph": {
+        "id": "f91983d2-be26-4487-afa7-dc5eb6f22b6c",
+        "input": {
+          "opt": {
+            "constant": true,
+            "data": {
+              "ref": [],
+              "data": {}
+            },
+            "metadata": {
+              "position": {
+                "x": -304,
+                "y": -51
+              }
+            }
+          },
+          "close": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": -291,
+                "y": -31
+              }
+            }
+          },
+          "url": {
+            "constant": true,
+            "data": {
+              "ref": [],
+              "data": "http://localhost:4000/"
+            },
+            "metadata": {
+              "position": {
+                "x": -300,
+                "y": -87
+              }
+            }
+          }
+        },
+        "output": {
+          "graph": {
+            "metadata": {
+              "position": {
+                "x": -198,
+                "y": -59
+              }
+            }
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": -256,
+            "y": -66
+          }
+        }
+      },
+      "root": {
+        "id": "40cbaecc-accc-4e8f-b396-da5b868fe5c8",
+        "input": {
+          "disabled": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": -186,
+                "y": 48
+              }
+            }
+          },
+          "fullwindow": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": -185,
+                "y": 82
+              }
+            }
+          },
+          "style": {
+            "metadata": {
+              "position": {
+                "x": -186,
+                "y": 17
+              }
+            }
+          },
+          "graph": {},
+          "config": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": -184,
+                "y": -18
+              }
+            }
+          },
+          "value": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": -183,
+                "y": -99
+              }
+            }
+          },
+          "d": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": -183,
+                "y": -138
+              }
+            }
+          }
+        },
+        "output": {
+          "graph": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": 305,
+                "y": -26
+              }
+            }
+          },
+          "state": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": 304,
+                "y": 29
+              }
+            }
+          },
+          "value": {
+            "ignored": true,
+            "metadata": {
+              "position": {
+                "x": 297,
+                "y": -75
+              }
+            }
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 55,
+            "y": -24
+          }
+        }
+      }
+    },
+    "merges": {
+      "0": {
+        "websocketremotegraph": {
+          "output": {
+            "graph": true
+          }
+        },
+        "root": {
+          "input": {
+            "graph": true
+          }
+        }
+      }
+    },
+    "inputs": {},
+    "outputs": {},
+    "metadata": {
+      "icon": null,
+      "description": "",
+      "position": {
+        "merge": {
+          "0": {
+            "x": -195,
+            "y": -35
+          }
+        }
+      }
+    },
+    "id": "3e5f9333-6031-4c31-aeb8-bc1c90ca49a9",
+    "component": {
+      "children": ["root"],
+      "subComponents": {
+        "root": {}
+      }
+    },
+    "render": true
+  },
+  "specs": {
+    "40cbaecc-accc-4e8f-b396-da5b868fe5c8": {
+      "name": "root",
+      "inputs": {
+        "disabled": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "disabled"
+            }
+          },
+          "metadata": {
+            "position": {
+              "0": {
+                "x": -208,
+                "y": 27,
+                "ext": {
+                  "x": -354,
+                  "y": 48
+                }
+              }
+            }
+          },
+          "defaultIgnored": true
+        },
+        "fullwindow": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "fullwindow"
+            }
+          },
+          "metadata": {
+            "position": {
+              "0": {
+                "x": -234,
+                "y": -81,
+                "ext": {
+                  "x": -350,
+                  "y": -23
+                }
+              }
+            }
+          },
+          "defaultIgnored": true
+        },
+        "style": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "style"
+            }
+          },
+          "metadata": {
+            "position": {
+              "0": {
+                "x": -250,
+                "y": -35,
+                "ext": {
+                  "x": -353,
+                  "y": 13
+                }
+              }
+            }
+          }
+        },
+        "graph": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "graph",
+              "kind": "input"
+            }
+          },
+          "type": "`G`",
+          "metadata": {
+            "position": {
+              "0": {
+                "x": -310,
+                "y": 67,
+                "ext": {
+                  "x": -353,
+                  "y": 83
+                }
+              }
+            }
+          },
+          "ref": true
+        },
+        "config": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "config",
+              "kind": "input"
+            }
+          },
+          "ref": false,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": -350,
+                  "y": 119
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "value"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": -337,
+                  "y": -69
+                }
+              }
+            }
+          }
+        },
+        "d": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "d"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": -337,
+                  "y": 165
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {
+        "graph": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "graph"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 181,
+                  "y": -28
+                }
+              }
+            }
+          }
+        },
+        "state": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "state"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 193,
+                  "y": 52
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "plug": {
+            "0": {
+              "unitId": "io",
+              "pinId": "value"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 170,
+                  "y": 117
+                }
+              }
+            }
+          }
+        }
+      },
+      "units": {
+        "io": {
+          "id": "57668cc5-3898-4c2d-8137-3a80d9030d0d",
+          "input": {
+            "disabled": {
+              "data": {
+                "ref": [],
+                "data": false
+              },
+              "metadata": {
+                "position": {
+                  "x": -329,
+                  "y": 48
+                }
+              },
+              "ignored": false
+            },
+            "style": {
+              "metadata": {
+                "position": {
+                  "x": -329,
+                  "y": 18
+                }
+              }
+            },
+            "graph": {
+              "metadata": {
+                "position": {
+                  "x": -329,
+                  "y": 78
+                }
+              }
+            },
+            "fullwindow": {
+              "metadata": {
+                "position": {
+                  "x": -328,
+                  "y": -12
+                }
+              },
+              "ignored": false
+            },
+            "frame": {
+              "metadata": {
+                "position": {
+                  "x": 153,
+                  "y": 23
+                }
+              },
+              "ignored": true
+            },
+            "d": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": -327,
+                  "y": 143
+                }
+              }
+            },
+            "config": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": -328,
+                  "y": 108
+                }
+              }
+            },
+            "value": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": -327,
+                  "y": -47
+                }
+              }
+            }
+          },
+          "output": {
+            "graph": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 163,
+                  "y": -5
+                }
+              }
+            },
+            "state": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 164,
+                  "y": 50
+                }
+              }
+            },
+            "value": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 156,
+                  "y": 99
+                }
+              }
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": -86,
+              "y": 48
+            }
+          }
+        },
+        "guikeyboard": {
+          "id": "96d5d60e-85eb-11eb-ba90-7fc42ab0a641",
+          "input": {},
+          "output": {},
+          "metadata": {
+            "position": {
+              "x": 455,
+              "y": -230
+            }
+          }
+        }
+      },
+      "component": {
+        "slots": [["io", "default"]],
+        "subComponents": {
+          "io": {
+            "children": ["guikeyboard"],
+            "childSlot": {
+              "guikeyboard": "2"
+            }
+          },
+          "guikeyboard": {
+            "children": []
+          }
+        },
+        "children": ["io"],
+        "defaultWidth": 420,
+        "defaultHeight": 360
+      },
+      "metadata": {
+        "icon": "chalkboard",
+        "description": "io + cloud",
+        "tags": ["platform", "core", "component"]
+      },
+      "id": "40cbaecc-accc-4e8f-b396-da5b868fe5c8",
+      "type": "`U`&`C`&`G`",
+      "render": true
+    },
+    "57668cc5-3898-4c2d-8137-3a80d9030d0d": {
+      "name": "io",
+      "units": {
+        "app": {
+          "id": "7e1b1853-a8a2-46ad-b60b-99f3de58afb4",
+          "input": {
+            "style": {
+              "metadata": {
+                "position": {
+                  "x": 22,
+                  "y": -192
+                }
+              }
+            },
+            "disabled": {
+              "metadata": {
+                "position": {
+                  "x": 23,
+                  "y": -227
+                }
+              }
+            },
+            "graph": {
+              "metadata": {
+                "position": {
+                  "x": 24,
+                  "y": -257
+                }
+              }
+            },
+            "fullwindow": {
+              "metadata": {
+                "position": {
+                  "x": 22,
+                  "y": -287
+                }
+              }
+            },
+            "frame": {
+              "metadata": {
+                "position": {
+                  "x": 21,
+                  "y": -351
+                }
+              }
+            },
+            "config": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": -462,
+                  "y": -261
+                }
+              }
+            },
+            "value": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": -462,
+                  "y": -315
+                }
+              }
+            }
+          },
+          "output": {
+            "graph": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 28,
+                  "y": -389
+                }
+              }
+            },
+            "state": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 34,
+                  "y": -318
+                }
+              }
+            },
+            "value": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 20,
+                  "y": -164
+                }
+              }
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": -219,
+              "y": -288
+            }
+          },
+          "value": {
+            "ignored": false
+          }
+        },
+        "propifhaskey": {
+          "id": "8c4f4d5e-2c98-4dfb-aeac-d1e6605a673e",
+          "input": {
+            "key": {
+              "constant": true,
+              "data": {
+                "ref": [],
+                "data": "color"
+              },
+              "metadata": {
+                "position": {
+                  "x": 147,
+                  "y": 53
+                },
+                "data": {
+                  "position": {
+                    "x": -12,
+                    "y": 95
+                  }
+                }
+              }
+            },
+            "obj": {
+              "metadata": {
+                "position": {
+                  "x": 147,
+                  "y": 17
+                }
+              }
+            }
+          },
+          "output": {
+            "value": {},
+            "has": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 212,
+                  "y": -4
+                }
+              }
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": 192,
+              "y": 35
+            }
+          }
+        },
+        "mergedefault": {
+          "id": "304e98ac-bda1-11ea-b416-9746f024148c",
+          "input": {
+            "a": {},
+            "default": {
+              "constant": true,
+              "data": {
+                "ref": [],
+                "data": {
+                  "opacity": "0.1",
+                  "position": "relative",
+                  "width": "240px",
+                  "top": "50%",
+                  "left": "50%",
+                  "transform": "translate(-50%,-50%)"
+                }
+              },
+              "metadata": {
+                "position": {
+                  "x": 364,
+                  "y": -15
+                },
+                "data": {
+                  "position": {
+                    "x": 207,
+                    "y": -88
+                  }
+                }
+              }
+            }
+          },
+          "output": {
+            "a": {}
+          },
+          "metadata": {
+            "position": {
+              "x": 401,
+              "y": 13
+            }
+          }
+        },
+        "tagcolor": {
+          "id": "dfba14dd-bd14-4fd2-bbfa-c910eadd9f7d",
+          "input": {
+            "color": {}
+          },
+          "output": {
+            "{color}": {}
+          },
+          "metadata": {
+            "position": {
+              "x": 296,
+              "y": 33
+            }
+          }
+        },
+        "path": {
+          "id": "60bc7930-8982-11ea-8b24-cf97a783bb32",
+          "input": {
+            "style": {
+              "metadata": {
+                "position": {
+                  "x": 270,
+                  "y": 252
+                },
+                "data": {
+                  "position": {
+                    "x": 113,
+                    "y": 250
+                  }
+                }
+              },
+              "constant": true,
+              "data": {
+                "ref": [],
+                "data": {
+                  "fill": "currentColor",
+                  "strokeWidth": "3px"
+                }
+              }
+            },
+            "d": {
+              "constant": false,
+              "metadata": {
+                "position": {
+                  "x": -14.890598290598291,
+                  "y": -99.99145299145297
+                }
+              }
+            },
+            "fillRule": {
+              "ignored": false,
+              "constant": true,
+              "data": {
+                "ref": [],
+                "data": "evenodd"
+              },
+              "metadata": {
+                "position": {
+                  "x": 269,
+                  "y": 289
+                },
+                "data": {
+                  "position": {
+                    "x": 94,
+                    "y": 293
+                  }
+                }
+              }
+            },
+            "attr": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 270,
+                  "y": 311
+                }
+              }
+            }
+          },
+          "output": {
+            "d": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 279,
+                  "y": 374
+                }
+              }
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": 401,
+              "y": 297
+            }
+          }
+        },
+        "default": {
+          "id": "329920ae-7e91-11ea-988e-1b12488c8b89",
+          "input": {
+            "a": {
+              "constant": false,
+              "metadata": {
+                "data": {
+                  "position": {
+                    "x": 140,
+                    "y": 454
+                  }
+                },
+                "position": {
+                  "x": 249,
+                  "y": 403
+                }
+              }
+            },
+            "d": {
+              "metadata": {
+                "position": {
+                  "x": 169,
+                  "y": 372
+                }
+              },
+              "constant": true,
+              "data": {
+                "ref": [],
+                "data": "M2,36.00000000000001 A6,6,1,1,0,2,35.99900000000001z M2,36.00000000000001 A6,6,1,1,0,2,35.99900000000001zM14,36.00000000000001 L24,36.00000000000001M24,36 A24,24,1,1,0,24,35.999z M24,36 A24,24,1,1,0,24,35.999zM82,36 A6,6,1,1,0,82,35.999zM82,36 L72,36"
+              }
+            }
+          },
+          "output": {
+            "a": {}
+          },
+          "metadata": {
+            "position": {
+              "x": 218,
+              "y": 370
+            }
+          }
+        },
+        "box": {
+          "id": "9eba84b6-d2ca-47e6-9195-8208dbb880bc",
+          "metadata": {
+            "component": {
+              "width": 197,
+              "height": 202
+            },
+            "position": {
+              "x": 587,
+              "y": 15
+            }
+          },
+          "input": {
+            "attr": {
+              "metadata": {
+                "position": {
+                  "x": 460,
+                  "y": -27
+                }
+              },
+              "ignored": true
+            },
+            "style": {}
+          }
+        }
+      },
+      "merges": {
+        "1": {
+          "default": {
+            "output": {
+              "a": true
+            }
+          },
+          "path": {
+            "input": {
+              "d": true
+            }
+          }
+        },
+        "5": {
+          "tagcolor": {
+            "input": {
+              "color": true
+            }
+          },
+          "propifhaskey": {
+            "output": {
+              "value": true
+            }
+          }
+        },
+        "6": {
+          "tagcolor": {
+            "output": {
+              "{color}": true
+            }
+          },
+          "mergedefault": {
+            "input": {
+              "a": true
+            }
+          }
+        },
+        "7": {
+          "mergedefault": {
+            "output": {
+              "a": true
+            }
+          },
+          "box": {
+            "input": {
+              "style": true
+            }
+          }
+        }
+      },
+      "inputs": {
+        "disabled": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "disabled"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 45,
+                  "y": -216
+                }
+              }
+            }
+          }
+        },
+        "style": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "style"
+            },
+            "2": {
+              "unitId": "propifhaskey",
+              "pinId": "obj"
+            }
+          },
+          "defaultIgnored": false,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 37,
+                  "y": -174
+                }
+              },
+              "2": {
+                "ext": {
+                  "x": 130,
+                  "y": 0
+                }
+              }
+            }
+          }
+        },
+        "graph": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "graph"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": false,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 48,
+                  "y": -250
+                }
+              }
+            }
+          }
+        },
+        "fullwindow": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "fullwindow"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 47,
+                  "y": -284
+                }
+              }
+            }
+          }
+        },
+        "frame": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "frame"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 43,
+                  "y": -359
+                }
+              }
+            }
+          }
+        },
+        "d": {
+          "plug": {
+            "0": {
+              "unitId": "default",
+              "pinId": "a",
+              "kind": "input"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 250,
+                  "y": 427
+                }
+              }
+            }
+          }
+        },
+        "config": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "config",
+              "kind": "input"
+            }
+          },
+          "ref": false,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": -481,
+                  "y": -248
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "value"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": -481,
+                  "y": -329
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {
+        "graph": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "graph"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 43,
+                  "y": -415
+                }
+              }
+            }
+          }
+        },
+        "state": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "state"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 64,
+                  "y": -325
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "plug": {
+            "0": {
+              "unitId": "app",
+              "pinId": "value"
+            }
+          },
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 25,
+                  "y": -142
+                }
+              }
+            }
+          }
+        }
+      },
+      "render": true,
+      "component": {
+        "subComponents": {
+          "app": {
+            "children": ["box"],
+            "childSlot": {
+              "box": "1"
+            }
+          },
+          "path": {},
+          "box": {
+            "children": ["path"],
+            "childSlot": {
+              "path": "default"
+            }
+          }
+        },
+        "children": ["app"],
+        "slots": [
+          ["app", "default"],
+          ["app", "1"],
+          ["app", "2"]
+        ],
+        "defaultWidth": 420,
+        "defaultHeight": 360
+      },
+      "metadata": {
+        "icon": "atom-alt",
+        "description": "app + logo",
+        "tags": ["platform", "core", "component"],
+        "position": {
+          "merge": {
+            "1": {
+              "x": 265,
+              "y": 346
+            },
+            "5": {
+              "x": 244,
+              "y": 35
+            },
+            "6": {
+              "x": 349,
+              "y": 27
+            },
+            "7": {
+              "x": 453,
+              "y": 14
+            }
+          }
+        }
+      },
+      "id": "57668cc5-3898-4c2d-8137-3a80d9030d0d",
+      "type": "`U`&`G`&`C`"
+    },
+    "7e1b1853-a8a2-46ad-b60b-99f3de58afb4": {
+      "name": "app",
+      "inputs": {
+        "style": {
+          "plug": {
+            "0": {
+              "unitId": "gui",
+              "pinId": "style"
+            },
+            "1": {
+              "unitId": "propifhaskey",
+              "pinId": "obj"
+            }
+          },
+          "metadata": {
+            "position": {
+              "0": {
+                "x": -372,
+                "y": -232,
+                "ext": {
+                  "x": -498,
+                  "y": -162
+                }
+              },
+              "1": {
+                "x": -59,
+                "y": 45,
+                "ext": {
+                  "x": -166,
+                  "y": 85
+                }
+              }
+            }
+          }
+        },
+        "disabled": {
+          "plug": {
+            "0": {
+              "unitId": "gui",
+              "pinId": "disabled"
+            },
+            "1": {
+              "unitId": "editor",
+              "pinId": "disabled"
+            }
+          },
+          "metadata": {
+            "position": {
+              "0": {
+                "x": -372,
+                "y": -304,
+                "ext": {
+                  "x": -498,
+                  "y": -240
+                }
+              },
+              "1": {
+                "x": 183,
+                "y": 16,
+                "ext": {
+                  "x": 64,
+                  "y": 29
+                }
+              }
+            }
+          }
+        },
+        "graph": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "graph"
+            }
+          },
+          "ref": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "x": 183,
+                "y": 145,
+                "ext": {
+                  "x": 43,
+                  "y": 227
+                }
+              }
+            }
+          },
+          "type": "`G`"
+        },
+        "fullwindow": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "fullwindow"
+            }
+          },
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 63,
+                  "y": 63
+                }
+              }
+            }
+          }
+        },
+        "frame": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "frame"
+            }
+          },
+          "ref": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 55,
+                  "y": 275
+                }
+              }
+            }
+          }
+        },
+        "config": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "config",
+              "kind": "input"
+            }
+          },
+          "defaultIgnored": true,
+          "ref": false,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 43,
+                  "y": 185
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "value"
+            }
+          },
+          "defaultIgnored": true
+        }
+      },
+      "outputs": {
+        "graph": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "graph"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 517,
+                  "y": 122
+                }
+              }
+            }
+          }
+        },
+        "state": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "state"
+            }
+          },
+          "ref": true,
+          "defaultIgnored": true,
+          "metadata": {
+            "position": {
+              "0": {
+                "ext": {
+                  "x": 517,
+                  "y": 221
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "plug": {
+            "0": {
+              "unitId": "editor",
+              "pinId": "value"
+            }
+          },
+          "defaultIgnored": true
+        }
+      },
+      "units": {
+        "gui": {
+          "id": "0f043df2-46fc-11eb-ae20-6f1fedd527ba",
+          "input": {
+            "style": {
+              "metadata": {
+                "position": {
+                  "x": -480,
+                  "y": -176
+                }
+              }
+            },
+            "disabled": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": -480,
+                  "y": -226
+                }
+              }
+            }
+          },
+          "output": {},
+          "metadata": {
+            "position": {
+              "x": -237,
+              "y": -201
+            }
+          }
+        },
+        "editor": {
+          "id": "e80c912e-7508-11ea-966b-436805345ff0",
+          "input": {
+            "style": {},
+            "graph": {
+              "metadata": {
+                "position": {
+                  "x": 64,
+                  "y": 215
+                }
+              }
+            },
+            "disabled": {
+              "metadata": {
+                "position": {
+                  "x": 68,
+                  "y": 50
+                }
+              },
+              "ignored": true
+            },
+            "fullwindow": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 67,
+                  "y": 86
+                }
+              }
+            },
+            "frame": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 65,
+                  "y": 253
+                }
+              }
+            },
+            "attr": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 67,
+                  "y": 286
+                }
+              }
+            },
+            "zoom": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 70,
+                  "y": 112
+                }
+              }
+            },
+            "controls": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": 58,
+                  "y": 232
+                }
+              }
+            },
+            "config": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 64,
+                  "y": 177
+                }
+              }
+            },
+            "value": {
+              "ignored": false
+            }
+          },
+          "output": {
+            "graph": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 495,
+                  "y": 140
+                }
+              }
+            },
+            "state": {
+              "ignored": false,
+              "metadata": {
+                "position": {
+                  "x": 495,
+                  "y": 202
+                }
+              }
+            },
+            "value": {
+              "ignored": false
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": 276,
+              "y": 171
+            }
+          }
+        },
+        "tagcolor": {
+          "id": "dfba14dd-bd14-4fd2-bbfa-c910eadd9f7d",
+          "input": {
+            "color": {}
+          },
+          "output": {
+            "{color}": {}
+          },
+          "metadata": {
+            "position": {
+              "x": 1,
+              "y": 124
+            }
+          }
+        },
+        "propifhaskey": {
+          "id": "8c4f4d5e-2c98-4dfb-aeac-d1e6605a673e",
+          "input": {
+            "key": {
+              "constant": true,
+              "data": {
+                "ref": [],
+                "data": "color"
+              },
+              "metadata": {
+                "position": {
+                  "x": -150,
+                  "y": 139
+                }
+              }
+            },
+            "obj": {
+              "constant": false,
+              "metadata": {
+                "position": {
+                  "x": -150,
+                  "y": 102
+                }
+              }
+            }
+          },
+          "output": {
+            "value": {},
+            "has": {
+              "ignored": true,
+              "metadata": {
+                "position": {
+                  "x": -83,
+                  "y": 159
+                }
+              }
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": -105,
+              "y": 121
+            }
+          }
+        }
+      },
+      "merges": {
+        "0": {
+          "tagcolor": {
+            "output": {
+              "{color}": true
+            }
+          },
+          "editor": {
+            "input": {
+              "style": true
+            }
+          }
+        },
+        "1": {
+          "tagcolor": {
+            "input": {
+              "color": true
+            }
+          },
+          "propifhaskey": {
+            "output": {
+              "value": true
+            }
+          }
+        }
+      },
+      "component": {
+        "slots": [
+          ["gui", "default"],
+          ["gui", "1"],
+          ["gui", "2"]
+        ],
+        "subComponents": {
+          "gui": {
+            "children": ["editor"],
+            "width": 420,
+            "height": 420
+          },
+          "editor": {
+            "children": []
+          }
+        },
+        "children": ["gui"],
+        "defaultWidth": 420,
+        "defaultHeight": 360
+      },
+      "metadata": {
+        "icon": "atom-alt",
+        "description": "editor + gui",
+        "tags": ["platform", "core", "component"],
+        "position": {
+          "merge": {
+            "0": {
+              "x": 55,
+              "y": 132
+            },
+            "1": {
+              "x": -53,
+              "y": 121
+            }
+          }
+        }
+      },
+      "id": "7e1b1853-a8a2-46ad-b60b-99f3de58afb4",
+      "type": "`U`&`C`&`G`",
+      "render": true
+    }
+  }
+}

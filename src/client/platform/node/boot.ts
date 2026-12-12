@@ -309,5 +309,3 @@ export function boot(opt?: BootOpt): [System, Unlisten] {
 
   return [system, unlisten]
 }
-
-export default null
