@@ -2,7 +2,9 @@
   "name": "@_unit/unit",
   "version": "1.0.143",
   "main": "lib/index.js",
-  "bin": "./lib/server/index.js",
+  "bin": {
+    "unit": "./lib/server/index.js"
+  },
   "exports": {
     ".": {
       "import": "./lib/index.js",
