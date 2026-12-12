@@ -52,7 +52,6 @@
     "prepublishOnly": "run-s lib build"
   },
   "dependencies": {
-    "@_unit/unit": "file:.",
     "eventsource": "4.1.0",
     "glob": "14.0.6",
     "jsdom": "24.0.0",
