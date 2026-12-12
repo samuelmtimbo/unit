@@ -22,6 +22,8 @@ dist/**/*
 
 .env
 
+public/index.html
+
 public/index.js
 public/sw.js
 

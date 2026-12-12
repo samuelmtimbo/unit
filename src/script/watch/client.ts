@@ -5,7 +5,7 @@ watch({
   sourcemap: true,
   bundle: true,
   logLevel: 'warning',
-  entryPoints: ['src/client/platform/web/index.ts'],
+  entryPoints: ['src/client/platform/web/web.ts'],
   define: {
     'globalThis.env': '{"NODE_ENV": "development"}',
   },

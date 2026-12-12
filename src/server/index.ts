@@ -24,6 +24,7 @@ const ROOT_HELP = `Usage: unit [options] [command]
 Options:
   -V, --version          output the version number
   -p, --port <number>    Port to run unit server on
+      --server           Run the live unit program on the server side
   -h, --help             display help for command
 
 Commands:
@@ -98,6 +99,7 @@ async function main() {
     allowPositionals: false,
     options: {
       port: { type: 'string', short: 'p' },
+      server: { type: 'boolean' },
       version: { type: 'boolean', short: 'V' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -113,7 +115,7 @@ async function main() {
     process.exit(0)
   }
 
-  serve({ port: values.port })
+  serve({ port: values.port, server: values.server })
 }
 
 main().catch((err) => {

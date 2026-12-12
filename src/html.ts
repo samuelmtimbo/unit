@@ -1,6 +1,7 @@
 import { MetaTag, WebTemplate } from './WebTemplate'
 import { ROOT_STYLE } from './client/render/attachStyle'
 import { FONT_DATA_URI } from './client/static/font/dataURI'
+import { BundleSpec } from './types/BundleSpec'
 
 export const DEFAULT_CONTENT_SECURITY_POLICY = `connect-src 'self' ws: https: http: blob: ipfs: ipns: hyper: data: unit:`
 export const ALLOW_ALL_CONTENT_SECURITY_POLICY = `${DEFAULT_CONTENT_SECURITY_POLICY} *`
@@ -17,10 +18,13 @@ function renderMetaTags(meta: MetaTag[]): string {
     .join('\n    ')
 }
 
-export async function html(opt: WebTemplate): Promise<string> {
+export async function html(
+  opt: WebTemplate,
+  bundle: BundleSpec = {}
+): Promise<string> {
   let {
     pathname,
-    title = 'Unit Website',
+    title = 'Unit',
     description = 'This website was developed with the Unit Programming Language.',
     head = '',
     html: baseHtml,
@@ -126,10 +130,19 @@ export async function html(opt: WebTemplate): Promise<string> {
   </head>
   <body>
     <div
+      id="__SYSTEM__BUNDLE__"
+      style="
+        display: none;
+      "
+    >
+      ${JSON.stringify(bundle)}
+    </div>    
+    <div
       id="__SYSTEM__ROOT__"
       style="
         display: block;
         position: absolute;
+        top: 0;
         width: 100%;
         height: 100%;
         overflow: auto;
@@ -155,5 +168,5 @@ export async function html(opt: WebTemplate): Promise<string> {
 </html>
   `
 
-  return html
+  return html.trim()
 }
