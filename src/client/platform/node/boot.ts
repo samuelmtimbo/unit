@@ -1,4 +1,5 @@
 import { EventSource } from 'eventsource'
+import * as fs from 'fs/promises'
 import * as http from 'http'
 import { JSDOM } from 'jsdom'
 import { ReadableStream as ReadableStream_ } from 'node:stream/web'
@@ -12,7 +13,7 @@ import {
   ServerResponse,
   ServerSocket,
 } from '../../../API'
-import { BootOpt, System } from '../../../system'
+import { BootOpt, IFilePickerOpt, System } from '../../../system'
 import { Callback } from '../../../types/Callback'
 import { Dict } from '../../../types/Dict'
 import { Unlisten } from '../../../types/Unlisten'
@@ -23,6 +24,7 @@ import { SYSTEM_ROOT_ID } from '../../constants/SYSTEM_ROOT_ID'
 import { searchToQuery } from '../web/api/intercept'
 import { webBoot } from '../web/boot'
 import { NoopCanvasRenderingContext2D } from './canvas'
+import { NodeFileSystemFileHandle } from './file'
 import { FileSystemLocalStorage } from './localStorage'
 
 function incomingMessageToReadableStream(
@@ -305,6 +307,77 @@ export function boot(opt?: BootOpt): [System, Unlisten] {
         resolve(socket)
       })
     })
+  }
+
+  const baseDir = opt?.dir ? path.join(opt.dir, opt.path ?? '') : process.cwd()
+
+  const resolveTargetPath = (pickerOpt?: IFilePickerOpt): string => {
+    const startDir = pickerOpt?.startIn
+      ? path.resolve(baseDir, pickerOpt.startIn)
+      : baseDir
+    const fileName = pickerOpt?.suggestedName || pickerOpt?.id || 'untitled'
+    return path.join(startDir, fileName)
+  }
+
+  system.api.file = {
+    ...system.api.file,
+    FileReader: window.FileReader,
+    isSaveFilePickerSupported: () => true,
+    isOpenFilePickerSupported: () => true,
+
+    showSaveFilePicker: async (
+      pickerOpt?: IFilePickerOpt
+    ): Promise<FileSystemFileHandle> => {
+      const targetPath = resolveTargetPath(pickerOpt)
+
+      return new NodeFileSystemFileHandle(
+        targetPath
+      ) as unknown as FileSystemFileHandle
+    },
+
+    showOpenFilePicker: async (
+      pickerOpt?: IFilePickerOpt
+    ): Promise<FileSystemFileHandle[]> => {
+      const targetPath = resolveTargetPath(pickerOpt)
+
+      await fs.access(targetPath)
+
+      return [
+        new NodeFileSystemFileHandle(
+          targetPath
+        ) as unknown as FileSystemFileHandle,
+      ]
+    },
+
+    fallbackShowOpenFilePicker: async (
+      pickerOpt?: IFilePickerOpt
+    ): Promise<File[]> => {
+      const handles = await system.api.file.showOpenFilePicker(pickerOpt)
+
+      return Promise.all(handles.map((handle) => handle.getFile()))
+    },
+
+    downloadText: async ({ name, text }) => {
+      const targetPath = path.join(baseDir, name)
+
+      await fs.mkdir(path.dirname(targetPath), { recursive: true })
+      await fs.writeFile(targetPath, text, 'utf-8')
+    },
+
+    downloadURL: async ({ name, url }) => {
+      const res = await fetch(url)
+
+      if (!res.ok) {
+        throw new Error(
+          `Failed to download URL: ${res.status} ${res.statusText}`
+        )
+      }
+      const arrayBuffer = await res.arrayBuffer()
+      const targetPath = path.join(baseDir, name)
+
+      await fs.mkdir(path.dirname(targetPath), { recursive: true })
+      await fs.writeFile(targetPath, Buffer.from(arrayBuffer))
+    },
   }
 
   return [system, unlisten]

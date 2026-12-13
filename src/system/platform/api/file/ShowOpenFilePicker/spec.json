@@ -1,0 +1,23 @@
+{
+  "name": "show open file picker",
+  "inputs": {
+    "opt": {
+      "type": "{suggestedName?:string,startIn?:string,id?:string,excludeAcceptAllOption?:boolean,types?:{description:string,accept:dict<string[]>}[] ,multiple?:boolean,capture?:string,accept?:string}"
+    }
+  },
+  "outputs": {
+    "files": {
+      "type": "`FSH`[]",
+      "ref": true,
+      "icon": "file"
+    }
+  },
+  "metadata": {
+    "icon": "file-input",
+    "description": "display a file picker that allows a user to select a file or multiple files",
+    "tags": ["platform", "api", "file"]
+  },
+  "id": "e4d1c2b3-7a89-4f56-9c01-2b3d4e5f6a7b",
+  "base": true,
+  "type": "`U`"
+}
