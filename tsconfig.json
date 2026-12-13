@@ -25,7 +25,7 @@
     "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
     "paths": {
-      "@_unit/unit": ["src/*"],
+      "@_unit/unit": ["src/index.ts"],
       "@_unit/unit/*": ["src/*"]
     }
   },
