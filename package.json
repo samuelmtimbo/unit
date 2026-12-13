@@ -55,6 +55,7 @@
     "prepublishOnly": "run-s lib build"
   },
   "dependencies": {
+    "@_unit/unit": "file:.",
     "esbuild": "0.25.0",
     "eventsource": "4.1.0",
     "glob": "14.0.6",
