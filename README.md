@@ -80,6 +80,12 @@ Alternatively, specify a port:
 npx @_unit/unit --port 8042
 ```
 
+To run the live Unit program on the server side:
+
+```
+npx @_unit/unit --port 4242 --server
+```
+
 ## Library
 
 Unit source code can be used as a general purpose library in any JavaScript project, both on Web and Node.js.
