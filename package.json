@@ -7,13 +7,13 @@
   },
   "exports": {
     ".": {
-      "import": "./lib/index.js",
       "types": "./lib/index.d.ts",
-      "require": "./lib/*.js"
+      "import": "./lib/index.js",
+      "require": "./lib/index.js"
     },
     "./*": {
-      "import": "./lib/*.js",
       "types": "./lib/*.d.ts",
+      "import": "./lib/*.js",
       "require": "./lib/*.js"
     }
   },
@@ -55,7 +55,6 @@
     "prepublishOnly": "run-s lib build"
   },
   "dependencies": {
-    "@_unit/unit": "file:.",
     "esbuild": "0.25.0",
     "eventsource": "4.1.0",
     "glob": "14.0.6",
