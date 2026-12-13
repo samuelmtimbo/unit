@@ -2,3 +2,5 @@ node_modules
 **/*.log
 .DS_Store
 .vscode
+
+public/gif
