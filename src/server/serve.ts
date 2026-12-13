@@ -28,6 +28,8 @@ import { LOCAL_IP_ADDRESS } from './ip'
 import { files } from './middleware'
 import { PORT } from './port'
 
+import { deepSet_ } from '../deepSet'
+import { clone } from '../util/clone'
 import BUNDLE_DEFAULT from './bundle.json'
 import BUNDLE_SERVER from './server.json'
 
@@ -251,7 +253,25 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
       return
     }
 
-    const bundle = (opt.server ? BUNDLE_SERVER : BUNDLE_DEFAULT) as BundleSpec
+    const bundle = clone(
+      opt.server ? BUNDLE_SERVER : BUNDLE_DEFAULT
+    ) as BundleSpec
+
+    if (opt.server) {
+      deepSet_(
+        bundle,
+        [
+          'spec',
+          'units',
+          'websocketremotegraph',
+          'input',
+          'url',
+          'data',
+          'data',
+        ],
+        `http://localhost:${port}`
+      )
+    }
 
     if (await interceptIndex(req, res, bundle)) {
       return
