@@ -357,8 +357,6 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
     const bundlePath = path.join(UNIT_DIR, filename)
 
-    console.log(`Saving bundle at`, bundlePath)
-
     try {
       bundle = await readJson(bundlePath)
     } catch (err) {
