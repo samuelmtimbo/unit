@@ -22,7 +22,12 @@
     "alwaysStrict": true,
     "skipDefaultLibCheck": true,
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@_unit/unit": ["src/*"],
+      "@_unit/unit/*": ["src/*"]
+    }
   },
   "typeAcquisition": {
     "enable": false
