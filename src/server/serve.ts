@@ -1,15 +1,9 @@
-import { mkdirSync } from 'fs'
-import { writeJSON } from 'fs-extra'
-import { createReadStream, existsSync, statSync } from 'node:fs'
-import {
-  createServer,
-  type IncomingMessage,
-  type ServerResponse,
-} from 'node:http'
-import { extname, join, normalize, sep } from 'node:path'
+import { createReadStream, existsSync, mkdirSync, statSync } from 'fs'
+import { readJson, writeJSON } from 'fs-extra'
+
 import * as os from 'os'
 import * as path from 'path'
-import { WebSocket, WebSocketServer } from 'ws'
+
 import { Graph } from '../Class/Graph'
 import { RemoteRef } from '../client/RemoteRef'
 import { $makeRemoteObjectAPI } from '../client/makeRemoteUnitAPI'
@@ -28,6 +22,9 @@ import { LOCAL_IP_ADDRESS } from './ip'
 import { files } from './middleware'
 import { PORT } from './port'
 
+import { createServer, IncomingMessage, ServerResponse } from 'http'
+import { join, normalize, sep } from 'path'
+import { WebSocket, WebSocketServer } from 'ws'
 import { deepSet_ } from '../deepSet'
 import { clone } from '../util/clone'
 import BUNDLE_DEFAULT from './bundle.json'
@@ -38,6 +35,7 @@ import BUNDLE_SERVER from './server.json'
 export type ServerOpt = {
   port?: string | number
   server?: boolean
+  persistent?: boolean
 }
 
 type Middleware = (
@@ -119,7 +117,8 @@ function serveStatic(
 
     const stat = statSync(target)
     const contentType =
-      MIME_TYPES[extname(target).toLowerCase()] ?? 'application/octet-stream'
+      MIME_TYPES[path.extname(target).toLowerCase()] ??
+      'application/octet-stream'
 
     res.writeHead(200, {
       'Content-Type': contentType,
@@ -169,21 +168,28 @@ export function getAppDataDir(appName = 'unit'): string {
   }
 
   const dir = path.join(baseDir, appName)
+
   mkdirSync(dir, { recursive: true })
+
   return dir
 }
 
-function generateIndexHtml(req: IncomingMessage): string {
-  return `<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Unit</title>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>`
+function throttle<T extends (...args: any[]) => any>(
+  fn: T,
+  limit: number
+): (this: ThisParameterType<T>, ...args: Parameters<T>) => void {
+  let inThrottle = false
+
+  return function (this: ThisParameterType<T>, ...args: Parameters<T>) {
+    if (!inThrottle) {
+      fn.apply(this, args)
+      inThrottle = true
+
+      setTimeout(() => {
+        inThrottle = false
+      }, limit)
+    }
+  }
 }
 
 function sendHtml(req: IncomingMessage, res: ServerResponse, html: string) {
@@ -328,23 +334,13 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
   }
 
   if (opt.server) {
-    const {
-      PERSISTANT: PERSISTANT_STR = 'false',
-      SNAPSHOT_PERIOD: SNAPSHOT_PERIOD_STR = `${60 * 1000}`,
-      TEMPORARY: TEMPORARY_STR = 'true',
-      TIMEOUT: TIMEOUT_STR = `${10 * 60 * 1000}`,
-      HOSTNAME = 'localhost',
-    } = process?.env as unknown as Record<string, string>
+    const { PERSISTANT: PERSISTENT_STR = 'true', HOSTNAME = 'localhost' } =
+      process?.env as unknown as Record<string, string>
 
-    const BUNDLE_PATH = getAppDataDir('unit')
-    const TIMEOUT = Number.parseInt(TIMEOUT_STR)
-    const TEMPORARY = TEMPORARY_STR === 'true' ? true : false
-    const PERSISTANT = PERSISTANT_STR === 'true' ? true : false
-    const SNAPSHOT_PERIOD = Number.parseInt(SNAPSHOT_PERIOD_STR)
+    const UNIT_DIR = getAppDataDir('unit')
+    const PERSISTANT = PERSISTENT_STR === 'true' ? true : false
 
-    let temporary = TEMPORARY
-    let timeout = TIMEOUT
-    let persistant = PERSISTANT
+    let persistant = opt.persistent ?? PERSISTANT
 
     let connectedSockets = []
     let connectedUnlisten = []
@@ -357,9 +353,23 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
     let bundle: BundleSpec = { spec: { name: 'untitled', id }, specs: {} }
     let graph: Graph
 
-    async function snapshot(bundle: BundleSpec): Promise<any> {
-      await writeJSON(BUNDLE_PATH, bundle)
+    const filename = `${port}.json`
+
+    const bundlePath = path.join(UNIT_DIR, filename)
+
+    console.log(`Saving bundle at`, bundlePath)
+
+    try {
+      bundle = await readJson(bundlePath)
+    } catch (err) {
+      //
     }
+
+    async function snapshot_(bundle: BundleSpec): Promise<any> {
+      await writeJSON(bundlePath, bundle)
+    }
+
+    const snapshot = throttle(snapshot_, 1000)
 
     const restart = () => {
       if (graph) {
@@ -382,6 +392,12 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
       remapBundle(bundle, map)
 
       graph = new Graph(bundle.spec ?? {}, {}, system)
+
+      if (persistant) {
+        graph.addListener('edit', () => {
+          snapshot(bundle)
+        })
+      }
 
       graph.play()
 
@@ -411,25 +427,6 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       const $ref = new RemoteRef($api, post)
 
-      if (persistant) {
-        if (SNAPSHOT_PERIOD) {
-          setInterval(async () => {
-            try {
-              $graph.$getBundle(
-                { deep: false },
-                async (bundle_: BundleSpec) => {
-                  bundle = bundle_
-
-                  await snapshot(bundle)
-                }
-              )
-            } catch (err) {
-              //
-            }
-          }, SNAPSHOT_PERIOD)
-        }
-      }
-
       const onmessage = (message) => {
         const json = message.toString()
 
@@ -450,32 +447,6 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       const onclose = () => {
         connectionCount--
-
-        if (connectionCount === 0) {
-          if (temporary) {
-            idleTimeout = setTimeout(async () => {
-              if (connectionCount === 0) {
-                if (temporary) {
-                  if (persistant) {
-                    try {
-                      const bundle = graph.getBundleSpec()
-
-                      await snapshot(bundle)
-                    } catch (err) {
-                      //
-                    }
-                  }
-
-                  try {
-                    await stop()
-                  } catch (err) {
-                    //
-                  }
-                }
-              }
-            }, timeout)
-          }
-        }
       }
 
       ws.on('message', onmessage)

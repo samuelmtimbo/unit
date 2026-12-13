@@ -22,10 +22,11 @@ const { version } = packageJson
 const ROOT_HELP = `Usage: unit [options] [command]
 
 Options:
-  -V, --version          output the version number
-  -p, --port <number>    Port to run unit server on
-      --server           Run the live unit program on the server side
-  -h, --help             display help for command
+  -V, --version                  output the version number
+  -p, --port <number>            Port to run unit server on
+      --server                   Run the live unit program on the server side
+      --persistent               Persist server state across restarts
+  -h, --help                     display help for command
 
 Commands:
   build [options] [input]  Build from a bundle or system file. Shorthand: "unit build bundle.json"
@@ -100,6 +101,7 @@ async function main() {
     options: {
       port: { type: 'string', short: 'p' },
       server: { type: 'boolean' },
+      persistent: { type: 'boolean' },
       version: { type: 'boolean', short: 'V' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -115,7 +117,11 @@ async function main() {
     process.exit(0)
   }
 
-  serve({ port: values.port, server: values.server })
+  serve({
+    port: values.port,
+    server: values.server,
+    persistent: values.persistent,
+  })
 }
 
 main().catch((err) => {
