@@ -393,6 +393,8 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       if (persistant) {
         graph.addListener('edit', () => {
+          const bundle = graph.getBundleSpec()
+
           snapshot(bundle)
         })
       }
