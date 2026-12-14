@@ -36,6 +36,7 @@ export type ServerOpt = {
   port?: string | number
   server?: boolean
   persistent?: boolean
+  debug?: boolean
 }
 
 type Middleware = (
@@ -43,6 +44,8 @@ type Middleware = (
   res: ServerResponse,
   next: (error?: Error | null) => void
 ) => void
+
+type Logger = (...args: any[]) => void
 
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -74,7 +77,8 @@ function sendText(res: ServerResponse, statusCode: number, message: string) {
 function serveStatic(
   req: IncomingMessage,
   res: ServerResponse,
-  publicDir: string
+  publicDir: string,
+  log?: Logger
 ): boolean {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return false
@@ -87,6 +91,7 @@ function serveStatic(
       new URL(req.url ?? '/', 'http://localhost').pathname
     )
   } catch {
+    log?.('static: bad request URL', req.url)
     sendText(res, 400, 'Bad Request')
     return true
   }
@@ -100,6 +105,7 @@ function serveStatic(
     relativePath.startsWith(`..${sep}`) ||
     (filePath !== root && !filePath.startsWith(root + sep))
   ) {
+    log?.('static: forbidden path', { pathname, filePath })
     sendText(res, 403, 'Forbidden')
     return true
   }
@@ -119,6 +125,8 @@ function serveStatic(
     const contentType =
       MIME_TYPES[path.extname(target).toLowerCase()] ??
       'application/octet-stream'
+
+    log?.('static: serving file', { target, contentType, size: stat.size })
 
     res.writeHead(200, {
       'Content-Type': contentType,
@@ -208,7 +216,8 @@ function sendHtml(req: IncomingMessage, res: ServerResponse, html: string) {
 async function interceptIndex(
   req: IncomingMessage,
   res: ServerResponse,
-  bundle: BundleSpec
+  bundle: BundleSpec,
+  log?: Logger
 ): Promise<boolean> {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return false
@@ -219,11 +228,13 @@ async function interceptIndex(
   try {
     pathname = new URL(req.url ?? '/', 'http://localhost').pathname
   } catch {
+    log?.('index: bad request URL', req.url)
     sendText(res, 400, 'Bad Request')
     return true
   }
 
   if (pathname === '/' || pathname === '/index.html') {
+    log?.('index: serving HTML', { pathname })
     const html_ = await html({}, bundle)
 
     sendHtml(req, res, html_)
@@ -235,12 +246,42 @@ async function interceptIndex(
 }
 
 export async function serve(opt: ServerOpt = { port: PORT }) {
-  const { port = PORT } = opt
+  const { port = PORT, debug = false } = opt
+
+  const log: Logger = (...args: any[]) => {
+    if (debug) {
+      console.log('[debug]', ...args)
+    }
+  }
+
+  log('initializing server', {
+    port,
+    server: Boolean(opt.server),
+    persistent: opt.persistent,
+  })
 
   const fileMiddleware = files() as Middleware
 
   const server = createServer(async (req, res) => {
     const { url, method } = req
+    const startTime = Date.now()
+
+    log('http: request', {
+      method,
+      url,
+      remoteAddress: req.socket.remoteAddress,
+    })
+
+    if (debug) {
+      res.on('finish', () => {
+        log('http: response', {
+          method,
+          url,
+          statusCode: res.statusCode,
+          durationMs: Date.now() - startTime,
+        })
+      })
+    }
 
     res.setHeader('Access-Control-Allow-Origin', '*')
     res.setHeader(
@@ -279,13 +320,15 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
       )
     }
 
-    if (await interceptIndex(req, res, bundle)) {
+    if (await interceptIndex(req, res, bundle, log)) {
       return
     }
 
-    if (serveStatic(req, res, PATH_PUBLIC)) {
+    if (serveStatic(req, res, PATH_PUBLIC, log)) {
       return
     }
+
+    log('http: delegating to fileMiddleware', { method, url })
 
     fileMiddleware(req, res, (error) => {
       if (res.writableEnded || res.destroyed) {
@@ -294,15 +337,17 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       if (error) {
         console.error(error)
+
         sendText(res, 500, 'Internal Server Error')
 
         return
       }
 
-      if (serveStatic(req, res, PATH_PUBLIC)) {
+      if (serveStatic(req, res, PATH_PUBLIC, log)) {
         return
       }
 
+      log('http: not found', { method, url })
       sendText(res, 404, 'Not Found')
     })
   })
@@ -310,9 +355,12 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
   function onListening() {
     console.log(`http://localhost:${port}`)
     console.log(`http://${LOCAL_IP_ADDRESS}:${port}`)
+    log('server listening', { port, publicDir: PATH_PUBLIC })
   }
 
   function onError(error: any) {
+    log('server error', error)
+
     if (error.syscall !== 'listen') {
       throw error
     }
@@ -357,24 +405,33 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
     const bundlePath = path.join(UNIT_DIR, filename)
 
+    log('server mode config', { bundlePath, persistant, hostname: HOSTNAME })
+
     try {
       bundle = await readJson(bundlePath)
+      log('bundle: loaded from disk', { bundlePath })
     } catch (err) {
-      //
+      log('bundle: starting fresh (could not read existing bundle)', {
+        bundlePath,
+      })
     }
 
     async function snapshot_(bundle: BundleSpec): Promise<any> {
+      log('bundle: writing snapshot', { bundlePath })
+
       await writeJSON(bundlePath, bundle)
     }
 
     const snapshot = throttle(snapshot_, 1000)
 
     const restart = () => {
+      log('graph: restarting', { connectedSockets: connectedSockets.length })
+
       if (graph) {
         try {
           graph.destroy()
         } catch (err) {
-          //
+          log('graph: destroy error', err)
         }
       }
 
@@ -393,6 +450,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       if (persistant) {
         graph.addListener('edit', () => {
+          log('graph: edit detected, scheduling snapshot')
           const bundle = graph.getBundleSpec()
 
           snapshot(bundle)
@@ -400,6 +458,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
       }
 
       graph.play()
+      log('graph: playing')
 
       for (const unlisten of connectedUnlisten) {
         unlisten()
@@ -417,7 +476,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
         try {
           ws.send(JSON.stringify(data))
         } catch (err) {
-          //
+          log('ws: send error', err)
         }
       }
 
@@ -430,12 +489,14 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
       const onmessage = (message) => {
         const json = message.toString()
 
+        log('ws: message received', { bytes: json.length })
+
         const data = JSON.parse(json)
 
         try {
           $ref.exec(data)
         } catch (err) {
-          //
+          log('ws: exec error', err)
         }
 
         if (idleTimeout) {
@@ -447,6 +508,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       const onclose = () => {
         connectionCount--
+        log('ws: disconnected', { connectionCount })
       }
 
       ws.on('message', onmessage)
@@ -465,7 +527,13 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
     const wss = new WebSocketServer({ noServer: true })
 
     server.on('upgrade', async function upgrade(req, socket, head: Buffer) {
+      log('ws: upgrade request', {
+        url: req.url,
+        remoteAddress: req.socket.remoteAddress,
+      })
+
       function refuse() {
+        log('ws: upgrade refused')
         socket.destroy()
       }
 
@@ -475,6 +543,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
             callback(ws)
           })
         } catch (err) {
+          log('ws: upgrade error', err)
           refuse()
 
           return
@@ -483,6 +552,8 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       upgrade(async (ws: WebSocket) => {
         connectionCount++
+
+        log('ws: connected', { connectionCount })
 
         connectedSockets.push(ws)
 

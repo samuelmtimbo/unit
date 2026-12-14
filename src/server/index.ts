@@ -26,6 +26,7 @@ Options:
   -p, --port <number>            Port to run unit server on
       --server                   Run the live unit program on the server side
       --persistent               Persist server state across restarts
+  -d, --debug                    Enable debug logging
   -h, --help                     display help for command
 
 Commands:
@@ -102,6 +103,7 @@ async function main() {
       port: { type: 'string', short: 'p' },
       server: { type: 'boolean' },
       persistent: { type: 'boolean' },
+      debug: { type: 'boolean', short: 'd' },
       version: { type: 'boolean', short: 'V' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -121,6 +123,7 @@ async function main() {
     port: values.port,
     server: values.server,
     persistent: values.persistent,
+    debug: values.debug,
   })
 }
 
