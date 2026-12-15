@@ -26,6 +26,7 @@ import {
   GraphSetPinSetFunctionalData,
   GraphSetPinSetIdData,
   GraphSetPlugDataData,
+  GraphSetSlotIdData,
   GraphSetUnitIdData,
   GraphSetUnitMetadataData,
   GraphSetUnitPinConstantData,
@@ -178,6 +179,7 @@ export interface $G_C {
   $moveSubComponentRoot(data: GraphMoveSubComponentRootData): void
   $moveSubgraphInto(data: GraphMoveSubGraphIntoData): void
   $moveSubgraphOutOf(data: GraphMoveSubGraphIntoData): void
+  $setSlotId(data: GraphSetSlotIdData): void
   $bulkEdit(data: GraphBulkEditData): void
   $setFork(data: GraphSetForkData): void
 }

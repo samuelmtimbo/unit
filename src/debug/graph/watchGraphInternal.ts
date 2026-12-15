@@ -101,6 +101,10 @@ import {
   watchGraphSetPinSetId,
 } from './watchGraphSetPinSetIdEvent'
 import {
+  extractSetSlotIdEventData,
+  watchGraphSetSlotIdEvent,
+} from './watchGraphSetSlotIdEvent'
+import {
   extractSetUnitIdEventData,
   watchGraphSetUnitIdEvent,
 } from './watchGraphSetUnitIdEvent'
@@ -153,6 +157,7 @@ export const GRAPH_EVENT_TO_WATCH: Dict<
   set_pin_set_id: watchGraphSetPinSetId,
   set_pin_set_default_ignored: watchGraphSetPinSetDefaultIgnored,
   set_unit_pin_data: watchGraphSetUnitPinData,
+  set_slot_id: watchGraphSetSlotIdEvent,
   remove_unit_pin_data: watchGraphRemoveUnitPinData,
   set_unit_id: watchGraphSetUnitIdEvent,
   bulk_edit: watchGraphBulkEditEvent,
@@ -189,6 +194,7 @@ export const GRAPH_EVENT_TO_EXTRACT: Dict<(...args: any[]) => any> = {
   set_unit_pin_data: extractSetUnitPinDataEventData,
   remove_unit_pin_data: extractRemoveUnitPinDataEventData,
   set_unit_id: extractSetUnitIdEventData,
+  set_slot_id: extractSetSlotIdEventData,
   bulk_edit: extractBulkEditEventData,
   destroy: extractDestroyEventData,
   set_fork: extractSetForkEventData,

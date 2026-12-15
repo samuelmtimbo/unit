@@ -28,6 +28,7 @@ import {
   GraphSetPinSetFunctionalData,
   GraphSetPinSetIdData,
   GraphSetPlugDataData,
+  GraphSetSlotIdData,
   GraphSetUnitIdData,
   GraphSetUnitMetadataData,
   GraphSetUnitPinConstantData,
@@ -841,6 +842,15 @@ export const AsyncGCall = (graph: Graph): $G_C => {
 
     $setFork: function ({ fork }: GraphSetForkData): void {
       call(graph, 'setFork', undefined, undefined, fork)
+    },
+
+    $setSlotId: function ({
+      subComponentId,
+      slotName,
+      fork = true,
+      bubble = true,
+    }: GraphSetSlotIdData): void {
+      call(graph, 'setSlotId', fork, bubble, subComponentId, slotName)
     },
   }
 

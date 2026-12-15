@@ -56,6 +56,7 @@ import {
   makeSetPinSetFunctionalAction,
   makeSetPinSetIdAction,
   makeSetPlugDataAction,
+  makeSetSlotIdAction,
   makeSetSubComponentSizeAction,
   makeSetUnitIdAction,
   makeSetUnitPinConstantAction,
@@ -78,6 +79,7 @@ import {
   SET_PIN_SET_FUNCTIONAL,
   SET_PIN_SET_ID,
   SET_PLUG_DATA,
+  SET_SLOT_ID,
   SET_SUB_COMPONENT_SIZE,
   SET_UNIT_ID,
   SET_UNIT_PIN_CONSTANT,
@@ -185,6 +187,13 @@ export const reverseAction = ({ type, data }: Action): Action => {
         data.type,
         data.pinId,
         data.data
+      )
+    case SET_SLOT_ID:
+      return makeSetSlotIdAction(
+        data.prevSubComponentId,
+        data.slotName,
+        data.subComponentId,
+        data.prevSlotName
       )
     case REMOVE_UNIT_PIN_DATA:
       return makeSetUnitPinDataAction(

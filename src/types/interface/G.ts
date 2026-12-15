@@ -308,6 +308,7 @@ export type G_EE = {
   set_component_size: [number, number, string[]]
   bulk_edit: [Action[], string[]]
   set_fork: [boolean, string[]]
+  set_slot_id: [string, string | null, string, string | null, string[]]
   edit: any[]
   destroy: [string[]]
 }

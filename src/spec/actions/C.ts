@@ -2,12 +2,10 @@ import {
   GraphMoveSubComponentRootData,
   GraphReorderSubComponentData,
 } from '../../Class/Graph/interface'
-import { ComponentSetSlotMoment } from '../../debug/ComponentSetSlotMoment'
 import { Dict } from '../../types/Dict'
 
 export const MOVE_SUB_COMPONENT_ROOT = 'moveSubComponentRoot'
 export const REORDER_SUB_COMPONENT = 'reorderSubComponent'
-export const SET_SLOT = 'setSlot'
 
 export const wrapMoveSubComponentRootAction = (
   data: GraphMoveSubComponentRootData
@@ -52,19 +50,4 @@ export const makeReorderSubComponentAction = (
   to: number
 ) => {
   return wrapReorderSubComponentAction({ parentId, childId, from, to })
-}
-
-export const wrapSetSlotAction = (data: ComponentSetSlotMoment['data']) => {
-  return {
-    type: SET_SLOT,
-    data,
-  }
-}
-
-export const makeSetSlotAction = (
-  subComponentId: string | null,
-  slotName: string,
-  path: string[]
-) => {
-  return wrapSetSlotAction({ subComponentId, slotName, path })
 }
