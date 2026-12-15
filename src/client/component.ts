@@ -3499,13 +3499,13 @@ export class Component<
     if (!component.$primitive) {
       let i = 0
 
-      for (const root of component.$root) {
+      for (const root of component.$mountRoot) {
         this._domInsertParentChildAt(root, slotName, at + i)
 
         i++
       }
 
-      for (const parentRoot of component.$parentChildren) {
+      for (const parentRoot of component.$mountParentChildren) {
         this._domInsertParentChildAt(parentRoot, slotName, at + i)
 
         i++
@@ -3541,11 +3541,11 @@ export class Component<
     }
 
     if (!component.$primitive) {
-      for (const root of component.$root) {
+      for (const root of component.$mountRoot) {
         this._domInsertParentChildAt(root, slotName, at)
       }
 
-      for (const parentRoot of component.$parentChildren) {
+      for (const parentRoot of component.$mountParentChildren) {
         this._domInsertParentChildAt(parentRoot, slotName, at)
       }
 
