@@ -188,6 +188,13 @@ export type GraphSetPinSetDefaultIgnoredData = {
   defaultIgnored: boolean
 } & Flags
 
+export type GraphSetSlotIdData = {
+  subComponentId: string
+  slotName: string
+  prevSubComponentId: string
+  prevSlotName: string
+} & Flags
+
 export type GraphSetPinSetFunctionalData = {
   type: IO
   pinId: string

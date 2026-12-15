@@ -2591,8 +2591,10 @@ export class Component<
           }
         }
       },
-      set_slot([{ subComponentId, slotName }, path = []]) {
-        // console.log('set_slot', { subComponentId, slotName }, path)
+      set_slot: ([{ subComponentId, slotName }, path = []]) => {
+        const subComponent = this.getSubComponent(subComponentId)
+
+        this.setSlot(slotName, subComponentId, subComponent)
       },
     }
 
@@ -3678,7 +3680,7 @@ export class Component<
     if (component.isParent()) {
       let i = 0
 
-      for (const root of component.$root) {
+      for (const root of component.$mountRoot) {
         this.domCommitRemoveChild(root, at + i)
 
         i++

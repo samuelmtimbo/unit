@@ -1,3 +1,7 @@
+import {
+  GraphSetSlotIdMoment,
+  GraphSetSlotIdMomentData,
+} from '@_unit/unit/debug/graph/watchGraphSetSlotIdEvent'
 import { Graph } from '../../../../../Class/Graph'
 import {
   DatumNodeSpec,
@@ -31,6 +35,7 @@ import {
   GraphSetPinSetDefaultIgnoredData,
   GraphSetPinSetIdData,
   GraphSetPlugDataData,
+  GraphSetSlotIdData,
   GraphSetSubComponentSizeData,
   GraphSetUnitIdData,
   GraphSetUnitPinSetIdData,
@@ -324,7 +329,6 @@ import {
 import { PIN_RADIUS } from '../../../../../constant/PIN_RADIUS'
 import { SELF } from '../../../../../constant/SELF'
 import { UNTITLED } from '../../../../../constant/STRING'
-import { ComponentSetSlotMoment } from '../../../../../debug/ComponentSetSlotMoment'
 import { GraphMergePinDataMoment } from '../../../../../debug/GraphMergePinDataMoment'
 import { GraphMoment } from '../../../../../debug/GraphMoment'
 import { GraphUnitErrMoment } from '../../../../../debug/GraphUnitErrMoment'
@@ -343,7 +347,10 @@ import { GraphSetMetadataMoment } from '../../../../../debug/graph/watchGraphMet
 import { GraphMoveSubComponentRootMoment } from '../../../../../debug/graph/watchGraphMoveSubComponentRoot'
 import { GraphMoveSubgraphIntoMoment } from '../../../../../debug/graph/watchGraphMoveSubgraphIntoEvent'
 import { GraphMoveSubgraphOutOfMoment } from '../../../../../debug/graph/watchGraphMoveSubgraphOutEvent'
-import { GraphPlugPinMoment } from '../../../../../debug/graph/watchGraphPlugPinEvent'
+import {
+  GraphPlugPinMoment,
+  GraphPlugPinMomentData,
+} from '../../../../../debug/graph/watchGraphPlugPinEvent'
 import { GraphRemoveMergeMoment } from '../../../../../debug/graph/watchGraphRemoveMergeEvent'
 import { GraphRemoveUnitPinDataMoment } from '../../../../../debug/graph/watchGraphRemoveUnitPinDataEvent'
 import { GraphReorderSubComponentMoment } from '../../../../../debug/graph/watchGraphReorderSubComponent'
@@ -410,6 +417,7 @@ import {
   SET_PIN_SET_FUNCTIONAL,
   SET_PIN_SET_ID,
   SET_PLUG_DATA,
+  SET_SLOT_ID,
   SET_SUB_COMPONENT_SIZE,
   SET_UNIT_ID,
   SET_UNIT_METADATA,
@@ -40024,12 +40032,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     // console.log('Graph', '_pod_set_unit_pin_data', unitId, type, pinId, data)
 
-    // $unit.$setPinData({
-    //   pinId,
-    //   type,
-    //   data,
-    // })
-
     this._pod.$setUnitPinData({
       unitId,
       type,
@@ -40047,6 +40049,20 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     this._pod.$setMergeData({
       mergeId,
       data,
+    })
+  }
+
+  private _pod_set_slot_id = (
+    subComponentId: string,
+    slotName: string,
+    prevSubComponentId: string | null,
+    prevSlotName: string
+  ) => {
+    this._pod.$setSlotId({
+      subComponentId,
+      slotName,
+      prevSubComponentId,
+      prevSlotName,
     })
   }
 
@@ -55376,6 +55392,19 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           emit && this._pod_remove_merge_data(data_.mergeId)
         }
         break
+      case SET_SLOT_ID:
+        {
+          const data_ = data as GraphSetSlotIdData
+
+          emit &&
+            this._pod_set_slot_id(
+              data_.subComponentId,
+              data_.slotName,
+              data_.prevSubComponentId,
+              data_.prevSlotName
+            )
+        }
+        break
       case SET_PLUG_DATA:
         {
           const data_ = data as GraphSetPlugDataData
@@ -59471,7 +59500,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     this.__spec_remove_exposed_sub_pin(type, pinId, subPinId)
   }
 
-  private _on_plug_pin = (data: GraphPlugPinMoment['data']): void => {
+  private _on_plug_pin = (data: GraphPlugPinMomentData): void => {
     // console.log('Graph', '_on_plug_pin', data)
 
     const { type, pinId, subPinId, subPinSpec } = data
@@ -59499,8 +59528,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
-  private _on_set_slot = (data: ComponentSetSlotMoment['data']) => {
-    // console.log('Graph', '_on_set_slot', data)
+  private _on_set_slot_id = (data: GraphSetSlotIdMoment['data']) => {
+    console.log('Graph', '_on_set_slot', data)
   }
 
   private _on_move_sub_component_root = (
@@ -60320,8 +60349,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     // console.log('Graph', '_on_graph_unit_insert_child_at_moment', moment)
   }
 
-  private _on_graph_unit_set_slot_moment = (
-    data: ComponentSetSlotMoment['data'] & { path: string[] }
+  private _on_graph_unit_set_slot_id_moment = (
+    data: GraphSetSlotIdMomentData & { path: string[] }
   ): void => {
     // console.log('Graph', '_on_graph_unit_set_slot_moment', data)
 
@@ -61194,8 +61223,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           setUnitPinData: (data) => {
             this._on_graph_unit_set_unit_pin_data({ ...data, path })
           },
-          setSlot: (data) => {
-            this._on_graph_unit_set_slot_moment({ ...data, path })
+          setSlotId: (data) => {
+            this._on_graph_unit_set_slot_id_moment({ ...data, path })
           },
           setPlugData: (data) => {
             //
@@ -61298,13 +61327,13 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       set_unit_pin_data: this._on_graph_unit_set_unit_pin_data,
       remove_unit_pin_data: this._on_graph_unit_remove_unit_pin_data_moment,
       set_metadata: this._on_graph_unit_set_metadata,
+      set_slot_id: this._on_graph_unit_set_slot_id_moment,
       bulk_edit: this._on_graph_unit_bulk_edit,
     },
     component: {
       append_child: this._on_graph_unit_append_child_moment,
       remove_child: this._on_graph_unit_remove_child_at_moment,
       insert_child: this._on_graph_unit_insert_child_at_moment,
-      set_slot: this._on_graph_unit_set_slot_moment,
     },
   }
 
@@ -61409,7 +61438,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       set_pin_set_functional: this._on_set_pin_set_functional,
       set_pin_set_default_ignored: this._on_set_pin_set_default_ignored,
       reorder_sub_component: this._on_reorder_sub_component,
-      set_slot: this._on_set_slot,
+      set_slot_id: this._on_set_slot_id,
       move_sub_component_root: this._on_move_sub_component_root,
       set_unit_pin_constant: this._on_set_unit_pin_constant,
       set_unit_pin_ignored: this._on_set_unit_pin_ignored,

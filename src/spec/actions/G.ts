@@ -30,6 +30,7 @@ import {
   GraphSetPinSetFunctionalData,
   GraphSetPinSetIdData,
   GraphSetPlugDataData,
+  GraphSetSlotIdData,
   GraphSetSubComponentSizeData,
   GraphSetUnitIdData,
   GraphSetUnitMetadataData,
@@ -133,6 +134,7 @@ export const MOVE_SUBGRAPH_OUT_OF = 'moveSubgraphOutOf'
 export const SET_UNIT_SIZE = 'setUnitSize'
 export const SET_COMPONENT_SIZE = 'setComponentSize'
 export const SET_SUB_COMPONENT_SIZE = 'setSubComponentSize'
+export const SET_SLOT_ID = 'setSlotId'
 
 export const wrapAddUnitAction = (data: GraphAddUnitData) => {
   return {
@@ -698,6 +700,27 @@ export const wrapSetSubComponentSizeAction = (
     type: SET_SUB_COMPONENT_SIZE,
     data,
   }
+}
+
+export const wrapSetSlotId = (data: GraphSetSlotIdData) => {
+  return {
+    type: SET_SLOT_ID,
+    data,
+  }
+}
+
+export const makeSetSlotIdAction = (
+  subComponentId: string,
+  slotName: string,
+  prevSlotName: string,
+  prevSubComponentId: string
+) => {
+  return wrapSetSlotId({
+    subComponentId,
+    slotName,
+    prevSubComponentId,
+    prevSlotName,
+  })
 }
 
 export const wrapSetComponentSizeAction = (data: GraphSetComponentSizeData) => {

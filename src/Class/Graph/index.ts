@@ -3311,6 +3311,18 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     )
   }
 
+  private _getSlotSubComponentId(slotName: string): string | null {
+    const slots = this._spec.component?.slots ?? []
+
+    for (const [subComponentId, slotName_] of slots) {
+      if (slotName_ === slotName) {
+        return subComponentId
+      }
+    }
+
+    return null
+  }
+
   private _appendSubComponentChild(
     subComponentId: string,
     childId: string,
@@ -6531,17 +6543,31 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     setSubComponentSize({ unitId, width, height }, this._spec)
   }
 
-  setSlot(
-    subComponent: Component_,
+  setSlotId(
     subComponentId: string,
     slotName: string,
     emit: boolean = true,
     fork: boolean = true,
     bubble: boolean = true
   ) {
+    const prevSubComponentId = this._getSlotSubComponentId(slotName)
+    const prevSlotName = this._getSubComponentSlotName(subComponentId)
+
     this._setSlot(subComponentId, slotName, fork, bubble)
 
-    super.setSlot(subComponent, subComponentId, slotName, emit)
+    const subComponent = this.getSubComponent(subComponentId)
+
+    super.setSlot(subComponent, subComponentId, slotName)
+
+    emit &&
+      this.emit(
+        'set_slot_id',
+        subComponentId,
+        slotName,
+        prevSubComponentId,
+        prevSlotName,
+        []
+      )
   }
 
   private _setSlot(

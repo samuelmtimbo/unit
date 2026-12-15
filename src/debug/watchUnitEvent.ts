@@ -206,7 +206,7 @@ export function watchComponentSetSlotEvent(
     callback({
       type: 'component',
       event,
-      data: { subComponentId, slotName, path },
+      data: { subComponentId, slotName },
     })
   }
 

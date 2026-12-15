@@ -3,10 +3,7 @@ import { getExtNodeId, getMergeNodeId } from '../../client/id'
 import { DataRef } from '../../DataRef'
 import { deepDefault_ } from '../../deepDefault'
 import { deepSet_ } from '../../deepSet'
-import {
-  makeMoveSubComponentRootAction,
-  makeSetSlotAction,
-} from '../../spec/actions/C'
+import { makeMoveSubComponentRootAction } from '../../spec/actions/C'
 import {
   makeAddMergeAction,
   makeAddPinToMergeAction,
@@ -21,6 +18,7 @@ import {
   makeRemovePinFromMergeAction,
   makeRemoveUnitAction,
   makeSetPlugDataAction,
+  makeSetSlotIdAction,
   makeSetSubComponentSizeAction,
   makeSetUnitPinConstantAction,
   makeSetUnitPinDataAction,
@@ -621,7 +619,10 @@ export function buildMoveMap(
     if (unitCount === 1) {
       if (isComponent) {
         const setSlotTask = newTask([
-          { in: true, action: makeSetSlotAction(nextUnitId, 'default', []) },
+          {
+            in: true,
+            action: makeSetSlotIdAction(nextUnitId, 'default', null, null),
+          },
         ])
 
         addDependency(setSlotTask, addUnitTask)
