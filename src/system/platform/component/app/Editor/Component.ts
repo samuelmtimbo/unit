@@ -53561,9 +53561,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       },
     } = this.$system
 
-    const { specs, newSpec, newSpecId } = this.$props
-
-    const id = newSpecId()
+    const { specs, newSpecId } = this.$props
 
     const { datum_node_ids } = this._decant_node_ids(node_ids)
 
@@ -53575,7 +53573,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       if (tree.type === TreeNodeType.Unit) {
         //
       } else {
-        await writeText(tree.value)
+        if (tree.type === TreeNodeType.StringLiteral) {
+          await writeText(tree.value.slice(1, -1))
+        } else {
+          await writeText(tree.value)
+        }
 
         return
       }
