@@ -12,7 +12,7 @@ import { Dict } from '../types/Dict'
 import { UnitBundleSpec } from '../types/UnitBundleSpec'
 import { Unlisten } from '../types/Unlisten'
 import { SelectionObject } from '../types/interface/SEL'
-import { UCGEE } from '../types/interface/UCGEE'
+import { UCGJEE } from '../types/interface/UCGJEE'
 import { $Component } from '../types/interface/async/$Component'
 import { $EE } from '../types/interface/async/$EE'
 import { $Graph } from '../types/interface/async/$Graph'
@@ -2224,7 +2224,7 @@ export class Component<
       return
     }
 
-    this.$unit = proxyWrap($unit, UCGEE)
+    this.$unit = proxyWrap($unit, UCGJEE)
 
     const listen = (event: UIEventName): void => {
       this._namedListenerCount[event] = this._namedListenerCount[event] || 0
