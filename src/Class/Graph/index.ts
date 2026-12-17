@@ -40,7 +40,7 @@ import {
   setPinSetDefaultIgnored,
   setPinSetFunctional,
   setPinSetId,
-  setSlot,
+  setSlotId,
   setSubComponentSize,
   setUnitPinConstant,
   setUnitPinData,
@@ -6582,7 +6582,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
   }
 
   private _specSetSlot(unitId: string, slotName: string) {
-    setSlot({ subComponentId: unitId, slotName }, this._spec)
+    setSlotId({ subComponentId: unitId, slotName }, this._spec)
   }
 
   private _specRemoveSlot(slotName: string) {

@@ -540,7 +540,7 @@ import {
   setPinSetFunctional,
   setPinSetId,
   setPinSetRef,
-  setSlot,
+  setSlotId,
   setSubComponentSize,
   setUnitId,
   setUnitMetadata,
@@ -60363,7 +60363,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (this._is_spec_updater(path)) {
       const next_spec = clone(findSpecAtPath(specs, this._spec, path))
 
-      setSlot({ subComponentId, slotName }, next_spec)
+      setSlotId({ subComponentId, slotName }, next_spec)
 
       setSpec(next_spec.id, next_spec)
 
