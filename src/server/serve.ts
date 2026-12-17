@@ -395,7 +395,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
     let connectionCount = 0
 
-    let idleTimeout: NodeJS.Timeout
+    let idleTimeout: number
 
     let id: string = uuidNotIn(_specs)
     let bundle: BundleSpec = { spec: { name: 'untitled', id }, specs: {} }

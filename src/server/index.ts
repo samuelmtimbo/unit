@@ -119,7 +119,7 @@ async function main() {
     process.exit(0)
   }
 
-  serve({
+  void serve({
     port: values.port,
     server: values.server,
     persistent: values.persistent,
