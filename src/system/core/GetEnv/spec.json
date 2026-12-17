@@ -1,0 +1,98 @@
+{
+  "type": "`U`&`G`",
+  "name": "get env",
+  "units": {
+    "get": {
+      "id": "bc0320e2-2eb8-11eb-a38f-a779bfe81645",
+      "input": {
+        "obj": {},
+        "name": {
+          "metadata": {
+            "position": {
+              "x": -31,
+              "y": 2
+            }
+          }
+        }
+      },
+      "output": {
+        "value": {
+          "metadata": {
+            "position": {
+              "x": 53,
+              "y": 31
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 4,
+          "y": 31
+        }
+      }
+    },
+    "env": {
+      "id": "808f93cd-168d-4f06-9795-6477739a5e51",
+      "input": {},
+      "output": {
+        "obj": {
+          "metadata": {
+            "position": {
+              "x": -51,
+              "y": 45
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": -106,
+          "y": 49
+        }
+      }
+    }
+  },
+  "merges": {
+    "0": {
+      "get": {
+        "input": {
+          "obj": true
+        }
+      },
+      "env": {
+        "output": {
+          "obj": true
+        }
+      }
+    }
+  },
+  "inputs": {
+    "name": {
+      "plug": {
+        "0": {
+          "unitId": "get",
+          "pinId": "name",
+          "kind": "input"
+        }
+      },
+      "functional": true
+    }
+  },
+  "outputs": {
+    "value": {
+      "plug": {
+        "0": {
+          "unitId": "get",
+          "pinId": "value",
+          "kind": "output"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "icon": "object-get",
+    "description": "get environment variable"
+  },
+  "id": "32970da6-7c92-45ee-8922-223970ff2734"
+}
