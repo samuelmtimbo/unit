@@ -1,6 +1,6 @@
 {
   "name": "@_unit/unit",
-  "version": "1.0.150",
+  "version": "1.0.151",
   "main": "lib/index.js",
   "bin": {
     "unit": "./lib/server/index.js"
