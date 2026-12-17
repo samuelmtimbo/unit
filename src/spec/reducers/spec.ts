@@ -797,7 +797,7 @@ export const setSubComponentSize = (
   })
 }
 
-export const setSlot = (
+export const setSlotId = (
   { subComponentId, slotName }: { subComponentId: string; slotName: string },
   spec: GraphSpec
 ): void => {

@@ -81,6 +81,7 @@ import {
   removeUnit,
   removeUnitPinData,
   setComponentSize,
+  setSlotId,
   setUnitPinConstant,
   setUnitPinData,
   setUnitSize,
@@ -1026,6 +1027,9 @@ export const act = (
     },
     setPlugData: (data: GraphSetPlugDataData) => {
       //
+    },
+    setSlotId: (data: GraphSetSlotIdData) => {
+      setSlotId(data, spec)
     },
   })[type](data)
 }
