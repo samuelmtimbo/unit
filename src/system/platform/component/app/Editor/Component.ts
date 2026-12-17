@@ -59531,7 +59531,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   private _on_set_slot_id = (data: GraphSetSlotIdMoment['data']) => {
-    console.log('Graph', '_on_set_slot', data)
+    // console.log('Graph', '_on_set_slot', data)
   }
 
   private _on_move_sub_component_root = (
