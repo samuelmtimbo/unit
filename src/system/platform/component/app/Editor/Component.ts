@@ -8422,7 +8422,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const { width, height } = this._clamp_layout_core_size(layout_size)
 
-    const color = hexToRgba(this._get_color())
+    const color = hexToRgba(this._color())
 
     const layout_core = new Div(
       {
@@ -14609,7 +14609,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _set_core_mode_color = (unit_id: string): void => {
     const { $theme } = this.$context
 
-    const color = this._get_color()
+    const color = this._color()
 
     if (
       this._mode === 'none' ||
@@ -14669,7 +14669,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const { $theme } = this.$context
 
-    const color = this._get_color()
+    const color = this._color()
 
     if (this.__is_mode_colored(mode)) {
       // if (this._is_node_mode_colorable(node_id, mode)) {
@@ -19531,7 +19531,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
 
     if (this._search) {
-      const color = this._get_color()
+      const color = this._color()
 
       const theme_color = getThemeModeColor($theme, mode, color)
 
@@ -31948,7 +31948,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       return
     }
 
-    const color = this._get_color()
+    const color = this._color()
 
     for (const component_id in this._selected_component) {
       this._disable_core_resize(component_id)
@@ -52846,7 +52846,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const { $theme } = this.$context
 
-    const color = this._get_color()
+    const color = this._color()
 
     const stroke = getThemeModeColor($theme, this._mode, color)
 
@@ -52869,7 +52869,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
       this._capturing_gesture = true
 
-      const color = this._get_color()
+      const color = this._color()
       const strokeStyle = getThemeModeColor($theme, this._mode, color)
       const lineWidth = 4
 
@@ -61570,7 +61570,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
-  private _get_color = (): string => {
+  private _color = (): string => {
     const { $color } = this.$context
     const { style = {} } = this.$props
 
@@ -61581,7 +61581,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
   private _refresh_minimap_color = () => {
     if (this._minimap) {
-      const color = this._get_color()
+      const color = this._color()
 
       this._minimap.$element.style.color = color
 
@@ -61592,21 +61592,31 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   private _background_color = (): string => {
+    const { style = {} } = this.$props
     const { $theme } = this.$context
 
-    const backgroundColor = setAlpha(themeBackgroundColor($theme), 0.75)
+    const backgroundColor =
+      style.backgroundColor ??
+      style.background ??
+      setAlpha(themeBackgroundColor($theme), 0.75)
 
     return backgroundColor
   }
 
   private _refresh_color = (): void => {
-    // console.log('Graph', '_refresh_color')
+    console.log('Graph', '_refresh_color')
 
     const { parent } = this.$props
 
-    const color = this._get_color()
+    const color = this._color()
+    const backgroundColor = this._background_color()
 
     this._refresh_theme()
+
+    mergePropStyle(this._graph, {
+      color,
+      backgroundColor,
+    })
 
     for (const unit_id in this._subgraph_cache) {
       const graph = this._subgraph_cache[unit_id]
@@ -61691,6 +61701,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       const { style = {} } = this.$props
       this._graph.setProp('style', {
         ..._DEFAULT_STYLE,
+        color: this._color(),
+        backgroundColor: this._background_color(),
         ...style,
       })
 
