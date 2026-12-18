@@ -26,6 +26,7 @@ import { Unlisten } from '../../../../../types/Unlisten'
 import { ID_SWITCH } from '../../../../_ids'
 import Div from '../../Div/Component'
 import Frame from '../../Frame/Component'
+import Parent from '../../Parent/Component'
 import Color from '../../value/Color/Component'
 import Cabinet from '../Cabinet/Component'
 import IconButton from '../IconButton/Component'
@@ -323,7 +324,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     )
     this._background = background
 
-    const main = new Frame(
+    const main = new Parent(
       {
         className: 'gui-main',
         style: {},
@@ -523,7 +524,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     ])
   }
 
-  private _get_color = (): string => {
+  private _color = (): string => {
     const { $theme, $color } = this.$context
     const { style = {} } = this.$props
 
@@ -570,13 +571,13 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   }
 
   private _refresh_color = (): void => {
-    const color = this._get_color()
+    const color = this._color()
     const backgroundColor = this._control_background_color()
 
-    mergePropStyle(this._main, {
+    mergePropStyle(this._container, {
+      backgroundColor,
       color,
     })
-
     mergePropStyle(this._cabinet, {
       backgroundColor,
       color,
@@ -602,15 +603,18 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     // console.log('GUI', 'onPropChanged', prop, current)
 
     if (prop === 'style') {
+      const backgroundColor = this._background_color()
+      const color = this._color()
+
       this._container.setProp('style', {
         ...DEFAULT_STYLE,
-        backgroundColor: this._background_color(),
+        backgroundColor,
+        color,
         ...current,
       })
 
       this._refresh_pointer_events()
       this._refresh_color()
-      this._refresh_background()
     }
   }
 
