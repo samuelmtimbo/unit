@@ -238,7 +238,7 @@ export class Component<
     return this.$props[name]
   }
 
-  setProp<K extends keyof P>(prop: K, data: P[K]) {
+  setProp<K extends keyof P>(prop: K, data: P[K], emit: boolean = true) {
     const prev = this.$props[prop]
 
     this.$props[prop] = data
@@ -246,7 +246,7 @@ export class Component<
     const current = this._current(prop as string)
 
     if (this.$mounted) {
-      this.onPropChanged(prop, current, prev)
+      this.onPropChanged(prop, current, prev, emit)
     } else {
       this.$changed.add(prop as string)
     }
@@ -267,7 +267,12 @@ export class Component<
     return this.$slot[slotName]
   }
 
-  onPropChanged<K extends keyof P>(prop: K, current: any, prev: any) {}
+  onPropChanged<K extends keyof P>(
+    prop: K,
+    current: any,
+    prev: any,
+    emit: boolean = true
+  ) {}
 
   refreshProp(prop: string) {
     this.setProp(prop, this.$props[prop])

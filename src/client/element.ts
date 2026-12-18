@@ -53,9 +53,9 @@ export class Element<
             return this.$unit.$refGlobalObj({ globalId, __ })
           })
 
-          this.setProp(name, _data)
+          this.setProp(name, _data, false)
         } else {
-          this.setProp(name, undefined)
+          this.setProp(name, undefined, false)
         }
       }
     }

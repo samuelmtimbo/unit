@@ -19658,7 +19658,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _enter_all_fullwindow = (
     animate: boolean,
     hide: boolean = true,
-    focus: boolean = true
+    focus: boolean = true,
+    emit: boolean = true
   ): void => {
     // console.log('Graph', '_enter_all_fullwindow')
 
@@ -19719,7 +19720,13 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       visible_component_ids
     )
 
-    this._enter_fullwindow(animate, ordered_all_component_ids, hide, focus)
+    this._enter_fullwindow(
+      animate,
+      ordered_all_component_ids,
+      hide,
+      focus,
+      emit
+    )
   }
 
   private _enter_all_selected_fullwindow = (animate: boolean) => {
@@ -19729,7 +19736,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     const ordered_selected_sub_component_ids = this._order_sub_component_ids(
       selected_sub_component_ids
     )
-    this._enter_fullwindow(animate, ordered_selected_sub_component_ids)
+    this._enter_fullwindow(animate, ordered_selected_sub_component_ids, true)
   }
 
   private _spec_get_sub_component_root_index = (
@@ -19850,9 +19857,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     return this._foreground
   }
 
-  private _leave_all_fullwindow = (animate: boolean) => {
+  private _leave_all_fullwindow = (animate: boolean, emit: boolean = true) => {
     // console.log('Graph', '_leave_all_fullwindow')
-    this._leave_fullwindow(animate)
+    this._leave_fullwindow(animate, emit)
 
     this._fullwindow_component_set = new Set()
     this._fullwindow_component_ids = []
@@ -19896,7 +19903,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
-  private _leave_fullwindow = (_animate: boolean) => {
+  private _leave_fullwindow = (_animate: boolean, emit: boolean = true) => {
     // console.log('Graph', '_leave_fullwindow', this._id)
 
     const { leaveFullwindow } = this.$props
@@ -19959,7 +19966,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       this._transcend.up()
     }
 
-    this.dispatchEvent('fullwindow', false, false)
+    if (emit) {
+      this.dispatchEvent('fullwindow', false, false)
+    }
   }
 
   private _leave_all_fullwindow_sub_component = (_animate: boolean) => {
@@ -26786,7 +26795,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     _animate: boolean,
     sub_component_ids: string[],
     hide: boolean = true,
-    focus: boolean = true
+    focus: boolean = true,
+    emit: boolean = true
   ) => {
     // console.log(
     //   'Graph',
@@ -27053,7 +27063,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       this._set_fullwindow_frame_on(_animate)
     }
 
-    this.dispatchEvent('fullwindow', true, false)
+    if (emit) {
+      this.dispatchEvent('fullwindow', true, false)
+    }
   }
 
   private _fullwindow_datum_id: string | null = null
@@ -61672,7 +61684,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
   private _unlisten_frame: Unlisten
 
-  onPropChanged(prop: string, current: any) {
+  onPropChanged(prop: string, current: any, prev?: any, emit?: boolean) {
     // console.log('Graph', 'onPropChanged', prop, current)
 
     if (prop === 'style') {
@@ -61737,14 +61749,19 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       }
     } else if (prop === 'fullwindow') {
       if (this._subgraph_graph) {
-        this._subgraph_graph.setProp('fullwindow', current)
+        this._subgraph_graph.setProp('fullwindow', current, emit)
       } else {
         const { animate } = this._config()
 
         if (current === true && !this._is_fullwindow) {
-          this._enter_all_fullwindow(animate, this._focused, this._focused)
+          this._enter_all_fullwindow(
+            animate,
+            this._focused,
+            this._focused,
+            emit
+          )
         } else if (current === false && this._is_fullwindow) {
-          this._leave_all_fullwindow(animate)
+          this._leave_all_fullwindow(animate, emit)
         }
       }
     } else if (prop === 'frame') {
