@@ -18,6 +18,10 @@ function renderMetaTags(meta: MetaTag[]): string {
     .join('\n    ')
 }
 
+function safeJson(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
+
 export async function html(
   opt: WebTemplate,
   bundle: BundleSpec = {}
@@ -135,7 +139,7 @@ export async function html(
         display: none;
       "
     >
-      ${JSON.stringify(bundle)}
+      ${safeJson(bundle)}
     </div>    
     <div
       id="__SYSTEM__ROOT__"
