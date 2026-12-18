@@ -44,8 +44,7 @@ export default class Unplug<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$unplugPin({ type, pinId, subPinId, subPinSpec: {} },
-        NOOP)
+      graph.$unplugPin({ type, pinId, subPinId, subPinSpec: {} }, NOOP)
     } catch (err) {
       fail(err.message)
 

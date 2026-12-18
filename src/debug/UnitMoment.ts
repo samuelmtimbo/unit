@@ -1,3 +1,5 @@
 import { Moment } from './Moment'
 
-export interface UnitMoment extends Moment {}
+export interface UnitMoment extends Moment {
+  type: 'unit'
+}

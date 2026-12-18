@@ -66,13 +66,14 @@ export function watchUnitRenamePinEvent(
 export function watchStatefulSetEvent(
   event: 'set',
   unit: Stateful,
-  callback: (moment) => void
+  callback: (moment: UnitMoment) => void
 ): () => void {
-  const listener = (name, data) => {
+  const listener = (name, data, id) => {
     data = data !== undefined ? stringify(data) : data
 
     callback({
       type: 'unit',
+      id,
       event,
       data: { name, data },
     })

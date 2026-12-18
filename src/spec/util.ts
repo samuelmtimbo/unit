@@ -327,7 +327,12 @@ export const isPlugPlugged = (
   return false
 }
 
-export function sameSpec(a: GraphSpec, b: GraphSpec, specs: Specs, classes: Classes): boolean {
+export function sameSpec(
+  a: GraphSpec,
+  b: GraphSpec,
+  specs: Specs,
+  classes: Classes
+): boolean {
   a = deepMerge(emptySpec(), a)
   b = deepMerge(emptySpec(), b)
 

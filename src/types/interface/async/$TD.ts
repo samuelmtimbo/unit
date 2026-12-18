@@ -11,7 +11,7 @@ export interface $TD_C {
   $decode(
     data: TextDecodeOptions,
     callback: Callback<ArrayBuffer>,
-    id: string,
+    id: string
   ): void
 }
 

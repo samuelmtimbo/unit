@@ -20,7 +20,7 @@ export function extractSetMetadataEventData(
 }
 
 export function stringifySetMetadataEventData(
-  data: GraphSetMetadataMomentData
+  data: GraphSetMetadataMoment['data']
 ) {
   return data
 }
@@ -28,7 +28,7 @@ export function stringifySetMetadataEventData(
 export function watchGraphSetMetadataEvent(
   event: 'set_metadata',
   graph: Graph,
-  callback: (moment) => void
+  callback: (moment: GraphSetMetadataMoment) => void
 ): () => void {
   const listener = (...args: G_EE['set_metadata']) => {
     const data = stringifySetMetadataEventData(

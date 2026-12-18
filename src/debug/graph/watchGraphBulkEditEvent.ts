@@ -37,7 +37,7 @@ export function stringifyBulkEditEventData({
 export function watchGraphBulkEditEvent(
   event: 'bulk_edit',
   graph: Graph,
-  callback: (moment) => void
+  callback: (moment: GraphBulkEditMoment) => void
 ): () => void {
   const listener = (...args: G_EE['bulk_edit']) => {
     const data = stringifyBulkEditEventData(extractBulkEditEventData(...args))

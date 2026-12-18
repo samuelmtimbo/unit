@@ -11,7 +11,7 @@ export interface $BSN_C {
   $start(
     data: { start?: number; offset?: number; duration?: number },
     callback: Callback<any>,
-    id: string,
+    id: string
   ): void
 }
 
