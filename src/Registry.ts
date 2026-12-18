@@ -2,6 +2,7 @@ import { Object_ } from './Object'
 import { evaluateDataValue } from './spec/evaluateDataValue'
 import { remapSpec } from './spec/remapSpec'
 import { emptySpec, isSystemSpecId, sameSpec } from './spec/util'
+import _classes from './system/_classes'
 import { Spec, Specs } from './types'
 import { Dict } from './types/Dict'
 import { GraphSpec } from './types/GraphSpec'
@@ -160,7 +161,14 @@ export class Registry implements RE {
       visited.add(specId)
 
       if (hasSpec) {
-        if (sameSpec(spec, this.getSpec(specId) as GraphSpec)) {
+        if (
+          sameSpec(
+            spec,
+            this.getSpec(specId) as GraphSpec,
+            this.specs,
+            _classes
+          )
+        ) {
           //
         } else {
           specIdMap[specId] = nextSpecId
@@ -176,7 +184,14 @@ export class Registry implements RE {
       const id = remapSpec(spec, specIdMap)
 
       if (this.hasSpec(id)) {
-        if (sameSpec(spec, this.getSpec(specId) as GraphSpec)) {
+        if (
+          sameSpec(
+            spec,
+            this.getSpec(specId) as GraphSpec,
+            this.specs,
+            _classes
+          )
+        ) {
           //
         } else {
           nextSpecs[id] = spec

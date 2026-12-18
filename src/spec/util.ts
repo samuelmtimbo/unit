@@ -6,6 +6,7 @@ import isEqual from '../system/f/comparison/Equals/f'
 import deepMerge from '../system/f/object/DeepMerge/f'
 import { keys } from '../system/f/object/Keys/f'
 import {
+  Classes,
   ComponentSpec,
   GraphComponentSpec,
   GraphSubPinSpec,
@@ -27,6 +28,7 @@ import { uuidNotIn } from '../util/id'
 import { deepGetOrDefault, getObjSingleKey } from '../util/object'
 import { removeWhiteSpace } from '../util/string'
 import { emptyGraphSpec } from './emptySpec'
+import { evaluateDataValue } from './evaluateDataValue'
 import { SpecNotFoundError } from './SpecNotFoundError'
 import { getSpecComponentSpec } from './util/component'
 import {
@@ -325,7 +327,7 @@ export const isPlugPlugged = (
   return false
 }
 
-export function sameSpec(a: GraphSpec, b: GraphSpec): boolean {
+export function sameSpec(a: GraphSpec, b: GraphSpec, specs: Specs, classes: Classes): boolean {
   a = deepMerge(emptySpec(), a)
   b = deepMerge(emptySpec(), b)
 
@@ -333,7 +335,7 @@ export function sameSpec(a: GraphSpec, b: GraphSpec): boolean {
     return false
   }
 
-  if (!sameUnits(a, b)) {
+  if (!sameUnits(a, b, specs, classes)) {
     return false
   }
 
@@ -356,7 +358,12 @@ export function sameSpec(a: GraphSpec, b: GraphSpec): boolean {
   return true
 }
 
-export function sameUnits(a: GraphSpec, b: GraphSpec): boolean {
+export function sameUnits(
+  a: GraphSpec,
+  b: GraphSpec,
+  specs: Specs,
+  classes: Classes
+): boolean {
   if (keyCount(a.units) !== keyCount(b.units)) {
     return false
   }
@@ -377,7 +384,12 @@ export function sameUnits(a: GraphSpec, b: GraphSpec): boolean {
         return false
       }
 
-      if (!isEqual(aInput.data, bInput.data)) {
+      if (
+        !isEqual(
+          evaluateDataValue(aInput.data, specs, classes),
+          evaluateDataValue(bInput.data, specs, classes)
+        )
+      ) {
         return false
       }
     }
