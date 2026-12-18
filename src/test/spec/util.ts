@@ -1,12 +1,21 @@
 import { sameSpec } from '../../spec/util'
+import _classes from '../../system/_classes'
 import { ID_IDENTITY } from '../../system/_ids'
+import _specs from '../../system/_specs'
 import { assert } from '../../util/assert'
 
-assert(sameSpec({}, {}))
-assert(sameSpec({ name: 'untitled' }, { name: 'untitled' }))
-assert(sameSpec({ name: 'untitled' }, {}))
-assert(sameSpec({}, { name: 'untitled' }))
-assert(sameSpec({ name: 'untitled' }, { name: 'untitled', units: {} }))
+assert(sameSpec({}, {}, _specs, _classes))
+assert(sameSpec({ name: 'untitled' }, { name: 'untitled' }, _specs, _classes))
+assert(sameSpec({ name: 'untitled' }, {}, _specs, _classes))
+assert(sameSpec({}, { name: 'untitled' }, _specs, _classes))
+assert(
+  sameSpec(
+    { name: 'untitled' },
+    { name: 'untitled', units: {} },
+    _specs,
+    _classes
+  )
+)
 assert(
   sameSpec(
     {
@@ -24,7 +33,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -45,7 +56,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -70,7 +83,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -123,7 +138,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -203,7 +220,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -283,7 +302,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 
@@ -386,12 +407,14 @@ assert(
       },
       metadata: { icon: 'question', description: '', tags: ['user'] },
       id: 'ade642cd-2a15-4945-a9be-843da59530e6',
-    }
+    },
+    _specs,
+    _classes
   )
 )
 
-assert(!sameSpec({ name: 'empty ' }, {}))
-assert(!sameSpec({ name: 'empty ' }, { name: '01' }))
+assert(!sameSpec({ name: 'empty ' }, {}, _specs, _classes))
+assert(!sameSpec({ name: 'empty ' }, { name: '01' }, _specs, _classes))
 assert(
   !sameSpec(
     { name: 'untitled' },
@@ -402,7 +425,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -427,7 +452,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -461,7 +488,9 @@ assert(
           },
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -505,7 +534,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -585,7 +616,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -665,7 +698,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -757,12 +792,14 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 
-assert(!sameSpec({ name: 'empty ' }, {}))
-assert(!sameSpec({ name: 'empty ' }, { name: '01' }))
+assert(!sameSpec({ name: 'empty ' }, {}, _specs, _classes))
+assert(!sameSpec({ name: 'empty ' }, { name: '01' }, _specs, _classes))
 assert(
   !sameSpec(
     { name: 'untitled' },
@@ -773,7 +810,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -798,7 +837,9 @@ assert(
           id: ID_IDENTITY,
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -832,7 +873,9 @@ assert(
           },
         },
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -876,7 +919,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -956,7 +1001,9 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
 assert(
@@ -1036,6 +1083,8 @@ assert(
       metadata: {
         icon: 'circle',
       },
-    }
+    },
+    _specs,
+    _classes
   )
 )
