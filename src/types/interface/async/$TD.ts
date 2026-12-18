@@ -8,7 +8,11 @@ export const TD_METHOD_REF = []
 export interface $TD_G {}
 
 export interface $TD_C {
-  $decode(data: TextDecodeOptions, callback: Callback<ArrayBuffer>): void
+  $decode(
+    data: TextDecodeOptions,
+    callback: Callback<ArrayBuffer>,
+    id: string,
+  ): void
 }
 
 export interface $TD_W {}

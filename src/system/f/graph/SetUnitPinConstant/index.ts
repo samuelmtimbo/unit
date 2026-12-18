@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { System } from '../../../../system'
 import { $G } from '../../../../types/interface/async/$G'
 import { Async } from '../../../../types/interface/async/Async'
@@ -44,7 +45,8 @@ export default class SetUnitPinConstant<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$setUnitPinConstant({ unitId: id, type, pinId: name, constant })
+      graph.$setUnitPinConstant({ unitId: id, type, pinId: name, constant },
+        NOOP)
     } catch (err) {
       fail(err.message)
 

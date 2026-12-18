@@ -27,10 +27,12 @@ export interface $C_G {
 export interface $C_C {
   $appendChild(
     data: { bundle: UnitBundleSpec },
+    id: string,
     callback: Callback<number>
   ): void
   $removeChild(
     data: { at: number },
+    id: string,
     callback: Callback<{ specId: string }>
   ): void
 }

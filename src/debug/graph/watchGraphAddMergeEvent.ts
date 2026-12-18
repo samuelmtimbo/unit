@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphMergeSpec } from '../../types/GraphMergeSpec'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphAddMergeMomentData {
@@ -32,9 +33,11 @@ export function watchGraphAddMergeEvent(
 ): () => void {
   const listener = (...args: G_EE['add_merge']) => {
     const data = stringifyAddMergeEventData(extractAddMergeEventData(...args))
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

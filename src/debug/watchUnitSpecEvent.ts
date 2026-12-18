@@ -19,6 +19,7 @@ export const watchUnitSpecEvent = (
   const all: Unlisten[] = []
   const listener = (pinId: string, pin: Pin, take: boolean) => {
     callback({
+      id: '',
       event,
       data: { pinId },
     })

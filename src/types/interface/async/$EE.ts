@@ -11,7 +11,11 @@ export interface $EE_G {
 }
 
 export interface $EE_C {
-  $emit(data: { event: string; data: any }, callback: Callback): void
+  $emit(
+    data: { event: string; data: any },
+    callback: Callback,
+    id?: string,
+  ): void
 }
 
 export interface $EE_W {

@@ -41,6 +41,7 @@ export function watchUnitIO<T extends Unit>(
     const unlisten = watchPin(pin, ({ event, data }: PinDataMoment) => {
       callback({
         type: 'pin',
+        id: '',
         event,
         data: {
           ...data,

@@ -42,7 +42,7 @@ export class Element_<
     this.addListener('reset', () => {
       this.emit('call', { method: 'reset', data: [] })
     })
-    this.addListener('set', (name: keyof I, data) => {
+    this.addListener('set', (name: keyof I, data, id) => {
       const {
         api: {
           window: { nextTick },

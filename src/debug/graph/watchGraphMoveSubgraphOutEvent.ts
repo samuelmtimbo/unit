@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphMoveSubGraphOutOfData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphMoveSubgraphOutOfMomentData
@@ -44,9 +45,11 @@ export function watchGraphMoveSubgraphOutOfEvent(
     const data = stringifyMoveSubgraphOutOfEventData(
       extractMoveSubgraphOutOfEventData(...args)
     )
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

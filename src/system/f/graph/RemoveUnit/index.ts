@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { fromBundle } from '../../../../spec/fromBundle'
 import { System } from '../../../../system'
 import { $G } from '../../../../types/interface/async/$G'
@@ -45,7 +46,7 @@ export default class RemoveUnit<T> extends Functional<I<T>, O<T>> {
       const unit = graph.$refUnit({ unitId: id, __: ['U'] })
 
       unit.$getUnitBundleSpec({}, (bundle) => {
-        graph.$removeUnit({ unitId: id })
+        graph.$removeUnit({ unitId: id }, NOOP)
 
         Class = fromBundle(bundle, this.__system.specs, this.__system.classes)
       })

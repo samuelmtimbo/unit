@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphRemoveUnitPinDataData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphRemoveUnitPinDataMomentData
@@ -36,9 +37,11 @@ export function watchGraphRemoveUnitPinData(
     const data = stringifyRemoveUnitPinDataEventData(
       extractRemoveUnitPinDataEventData(...args)
     )
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

@@ -20,7 +20,7 @@ export const AsyncBCGet = (characteristic: BC): $BC_G => ({
 
 export const AsyncBCCall = (characteristic: BC): $BC_C => {
   return {
-    async $writeValue({ value }, callback) {
+    async $writeValue({ value }, callback, id) {
       try {
         await characteristic.writeValue(value)
 

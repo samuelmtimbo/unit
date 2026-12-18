@@ -144,44 +144,152 @@ export interface $G_G {
 }
 
 export interface $G_C {
-  $setUnitPinData(data: GraphSetUnitPinDataData): void
-  $setUnitId(data: GraphSetUnitIdData): void
-  $removeUnitPinData(data: GraphRemoveUnitPinDataData): void
-  $addUnit(data: GraphAddUnitData): void
-  $removeUnit(data: GraphRemoveUnitData): void
-  $exposePinSet(data: GraphExposePinSetData): void
-  $coverPinSet(data: GraphCoverPinSetData): void
-  $exposePin(data: GraphExposePinData): void
-  $coverPin(data: GraphCoverPinData): void
-  $plugPin(data: GraphPlugPinData): void
-  $unplugPin(data: GraphUnplugPinData): void
-  $setPlugData(data: GraphSetPlugDataData): void
-  $exposeUnitPinSet(data: GraphExposeUnitPinSetData): void
-  $coverUnitPinSet(data: GraphCoverUnitPinSetData): void
-  $setPinSetId(data: GraphSetPinSetIdData): void
-  $setPinSetDefaultIgnored(data: GraphSetPinSetDefaultIgnoredData): void
-  $setPinSetFunctional(data: GraphSetPinSetFunctionalData): void
-  $addMerge(data: GraphAddMergeData): void
-  $removeMerge(data: GraphRemoveMergeData): void
-  $setUnitPinSetId(data: GraphSetUnitPinSetIdData): void
-  $setUnitPinConstant(data: GraphSetUnitPinConstantData): void
-  $setUnitPinIgnored(data: GraphSetUnitPinIgnoredData): void
-  $setMergeData(data: GraphSetMergeDataData): void
-  $removeMergeData(data: GraphRemoveMergeDataData): void
-  $addPinToMerge(data: GraphAddPinToMergeData): void
-  $removePinFromMerge(data: GraphRemovePinFromMergeData): void
-  $takeUnitErr(data: GraphTakeUnitErrData): void
-  $setMetadata(data: GraphSetMetadataData): void
-  $setUnitMetadata(data: GraphSetUnitMetadataData): void
-  $setUnitPinMetadata(data: GraphSetUnitPinMetadataData): void
-  $setPinMetadata(data: GraphSetPinMetadataData): void
-  $reorderSubComponent(data: GraphReorderSubComponentData): void
-  $moveSubComponentRoot(data: GraphMoveSubComponentRootData): void
-  $moveSubgraphInto(data: GraphMoveSubGraphIntoData): void
-  $moveSubgraphOutOf(data: GraphMoveSubGraphIntoData): void
-  $setSlotId(data: GraphSetSlotIdData): void
-  $bulkEdit(data: GraphBulkEditData): void
-  $setFork(data: GraphSetForkData): void
+  $setUnitPinData(
+    data: GraphSetUnitPinDataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setUnitId(data: GraphSetUnitIdData, callback: Callback, id?: string): void
+  $removeUnitPinData(
+    data: GraphRemoveUnitPinDataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $addUnit(data: GraphAddUnitData, callback: Callback, id?: string): void
+  $removeUnit(data: GraphRemoveUnitData, callback: Callback, id?: string): void
+  $exposePinSet(
+    data: GraphExposePinSetData,
+    callback: Callback,
+    id?: string
+  ): void
+  $coverPinSet(
+    data: GraphCoverPinSetData,
+    callback: Callback,
+    id?: string
+  ): void
+  $exposePin(data: GraphExposePinData, callback: Callback, id?: string): void
+  $coverPin(data: GraphCoverPinData, callback: Callback, id?: string): void
+  $plugPin(data: GraphPlugPinData, callback: Callback, id?: string): void
+  $unplugPin(data: GraphUnplugPinData, callback: Callback, id?: string): void
+  $setPlugData(
+    data: GraphSetPlugDataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $exposeUnitPinSet(
+    data: GraphExposeUnitPinSetData,
+    callback: Callback,
+    id?: string
+  ): void
+  $coverUnitPinSet(
+    data: GraphCoverUnitPinSetData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setPinSetId(
+    data: GraphSetPinSetIdData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setPinSetDefaultIgnored(
+    data: GraphSetPinSetDefaultIgnoredData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setPinSetFunctional(
+    data: GraphSetPinSetFunctionalData,
+    callback: Callback,
+    id?: string
+  ): void
+  $addMerge(data: GraphAddMergeData, callback: Callback, id?: string): void
+  $removeMerge(
+    data: GraphRemoveMergeData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setUnitPinSetId(
+    data: GraphSetUnitPinSetIdData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setUnitPinConstant(
+    data: GraphSetUnitPinConstantData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setUnitPinIgnored(
+    data: GraphSetUnitPinIgnoredData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setMergeData(
+    data: GraphSetMergeDataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $removeMergeData(
+    data: GraphRemoveMergeDataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $addPinToMerge(
+    data: GraphAddPinToMergeData,
+    callback: Callback,
+    id?: string
+  ): void
+  $removePinFromMerge(
+    data: GraphRemovePinFromMergeData,
+    callback: Callback,
+    id?: string
+  ): void
+  $takeUnitErr(
+    data: GraphTakeUnitErrData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setMetadata(
+    data: GraphSetMetadataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setUnitMetadata(
+    data: GraphSetUnitMetadataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setUnitPinMetadata(
+    data: GraphSetUnitPinMetadataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setPinMetadata(
+    data: GraphSetPinMetadataData,
+    callback: Callback,
+    id?: string
+  ): void
+  $reorderSubComponent(
+    data: GraphReorderSubComponentData,
+    callback: Callback,
+    id?: string
+  ): void
+  $moveSubComponentRoot(
+    data: GraphMoveSubComponentRootData,
+    callback: Callback,
+    id?: string
+  ): void
+  $moveSubgraphInto(
+    data: GraphMoveSubGraphIntoData,
+    callback: Callback,
+    id?: string
+  ): void
+  $moveSubgraphOutOf(
+    data: GraphMoveSubGraphIntoData,
+    callback: Callback,
+    id?: string
+  ): void
+  $setSlotId(data: GraphSetSlotIdData, callback: Callback, id?: string): void
+  $bulkEdit(data: GraphBulkEditData, callback: Callback, id?: string): void
+  $setFork(data: GraphSetForkData, callback: Callback, id?: string): void
 }
 
 export interface $G_W {

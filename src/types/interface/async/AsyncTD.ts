@@ -8,7 +8,8 @@ export const AsyncTDGet = (date: TD): $TD_G => ({})
 export const AsyncTDCall = (date: TD): $TD_C => ({
   $decode: function (
     data: TextDecodeOptions,
-    callback: Callback<ArrayBuffer>
+    callback: Callback<ArrayBuffer>,
+    id?: string
   ): void {
     throw new MethodNotImplementedError()
   },

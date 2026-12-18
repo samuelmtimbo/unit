@@ -237,7 +237,7 @@ export interface G<
   setPlugData(type: IO, pinId: string, subPinId: string, data: any): void
   setName(name: string): void
   bulkEdit(actions: Action[]): void
-  setFork(fork: boolean): void
+  setFork(fork: boolean, ...extra: any[]): void
   fork(): void
   act(action: Action, fork: boolean, bubble: boolean, propagate: boolean): void
 }
@@ -246,30 +246,34 @@ export type G_J = {}
 
 export type G_EE = {
   fork: [string, GraphSpec, boolean, string[]]
-  set_name: [string, string[]]
   element: [string[]]
   not_element: [string[]]
-  set_exposed_sub_pin: [IO, string, string, Pin, PinOpt, string[]]
-  expose_pin_set: [IO, string, GraphPinSpec, any, string[]]
-  cover_pin_set: [IO, string, GraphPinSpec, any, string[]]
-  expose_pin: [IO, string, string, GraphSubPinSpec, string[]]
-  plug_pin: [IO, string, string, GraphSubPinSpec, string[]]
-  cover_pin: [IO, string, string, GraphSubPinSpec, string[]]
-  unplug_pin: [IO, string, string, GraphSubPinSpec, string[]]
-  set_pin_set_functional: [IO, string, boolean, string[]]
-  set_pin_set_default_ignored: [IO, string, boolean, string[]]
+
   before_remove_unit: [string, Unit, string[]]
   before_add_unit: [string, Unit, string[]]
-  add_unit: [string, UnitBundleSpec, Unit, string[]]
-  remove_unit: [string, UnitBundleSpec, Unit, string[]]
-  remove_unit_from_merge: [string, string, string[]]
   before_add_merge: [string, GraphMergeSpec, Merge, string[]]
-  add_merge: [string, GraphMergeSpec, Merge, string[]]
-  add_pin_to_merge: [string, string, IO, string, string[]]
   before_remove_merge: [string, GraphMergeSpec, Merge, string[]]
-  remove_merge: [string, GraphMergeSpec, Merge, string[]]
-  remove_pin_from_merge: [string, string, IO, string, string[]]
-  merge_merges: [string[], string[]]
+
+  set_name: [string, string[], string]
+  set_exposed_sub_pin: [IO, string, string, Pin, PinOpt, string[], string]
+  expose_pin_set: [IO, string, GraphPinSpec, any, string[], string]
+  cover_pin_set: [IO, string, GraphPinSpec, any, string[], string]
+  expose_pin: [IO, string, string, GraphSubPinSpec, string[], string]
+  plug_pin: [IO, string, string, GraphSubPinSpec, string[], string]
+  cover_pin: [IO, string, string, GraphSubPinSpec, string[], string]
+  unplug_pin: [IO, string, string, GraphSubPinSpec, string[], string]
+  set_pin_set_functional: [IO, string, boolean, string[], string]
+  set_pin_set_default_ignored: [IO, string, boolean, string[], string]
+
+  add_unit: [string, UnitBundleSpec, Unit, string[], string]
+  remove_unit: [string, UnitBundleSpec, Unit, string[], string]
+  remove_unit_from_merge: [string, string, string[], string]
+  add_merge: [string, GraphMergeSpec, Merge, string[], string]
+
+  add_pin_to_merge: [string, string, IO, string, string[], string]
+  remove_merge: [string, GraphMergeSpec, Merge, string[], string]
+  remove_pin_from_merge: [string, string, IO, string, string[], string]
+  merge_merges: [string[], string[], string]
   move_sub_component_root: [
     {
       parentId: string | null
@@ -280,35 +284,37 @@ export type G_EE = {
       prevSlotMap: Dict<string>
     },
     string[],
+    string,
   ]
   reorder_sub_component: [
     { parentId: string | null; childId: string; from: number; to: number },
     string[],
+    string,
   ]
-  move_subgraph_into: [...G_MoveSubgraphIntoArgs, string[]]
-  move_subgraph_out_of: [...G_MoveSubgraphIntoArgs, string[]]
-  explode_unit: [string, Dict<string>, Dict<string>, string[]]
-  set_unit_pin_constant: [string, IO, string, boolean, any, string[]]
-  set_unit_pin_ignored: [string, IO, string, boolean, string[]]
-  set_unit_pin_data: [string, IO, string, any, string[]]
-  set_unit_pin_set_id: [string, IO, string, string, string[]]
-  set_plug_pin_data: [IO, string, string, string[]]
-  remove_unit_pin_data: [string, IO, string, any, string[]]
-  set_unit_pin_functional: [string, IO, string, boolean, string[]]
-  set_metadata: [string[], any, string[]]
-  set_pin_metadata: [IO, string, string[], any, string[]]
-  set_unit_metadata: [string, string[], any, string[]]
-  set_unit_pin_metadata: [string, IO, string, string[], any, string[]]
-  component_append: [string, GraphUnitSpec, string[]]
-  component_remove: [string, string[]]
-  set_pin_set_id: [IO, string, string, GraphPinSpec, string[]]
-  set_unit_id: [string, string, string, string, string[]]
-  set_unit_size: [string, number, number, string[]]
-  set_sub_component_size: [string, number, number, string[]]
-  set_component_size: [number, number, string[]]
-  bulk_edit: [Action[], string[]]
-  set_fork: [boolean, string[]]
-  set_slot_id: [string, string | null, string, string | null, string[]]
+  move_subgraph_into: [...G_MoveSubgraphIntoArgs, string[], string]
+  move_subgraph_out_of: [...G_MoveSubgraphIntoArgs, string[], string]
+  explode_unit: [string, Dict<string>, Dict<string>, string[], string]
+  set_unit_pin_constant: [string, IO, string, boolean, any, string[], string]
+  set_unit_pin_ignored: [string, IO, string, boolean, string[], string]
+  set_unit_pin_data: [string, IO, string, any, string[], string]
+  set_unit_pin_set_id: [string, IO, string, string, string[], string]
+  set_plug_pin_data: [IO, string, string, string[], string]
+  remove_unit_pin_data: [string, IO, string, any, string[], string]
+  set_unit_pin_functional: [string, IO, string, boolean, string[], string]
+  set_metadata: [string[], any, string[], string]
+  set_pin_metadata: [IO, string, string[], any, string[], string]
+  set_unit_metadata: [string, string[], any, string[], string]
+  set_unit_pin_metadata: [string, IO, string, string[], any, string[], string]
+  component_append: [string, GraphUnitSpec, string[], string]
+  component_remove: [string, string[], string]
+  set_pin_set_id: [IO, string, string, GraphPinSpec, string[], string]
+  set_unit_id: [string, string, string, string, string[], string]
+  set_unit_size: [string, number, number, string[], string]
+  set_sub_component_size: [string, number, number, string[], string]
+  set_component_size: [number, number, string[], string]
+  bulk_edit: [Action[], string[], string]
+  set_slot_id: [string, string | null, string, string | null, string[], string]
+  set_fork: [boolean, string[], string]
   edit: any[]
   destroy: [string[]]
 }

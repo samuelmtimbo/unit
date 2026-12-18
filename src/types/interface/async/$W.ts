@@ -8,7 +8,7 @@ export const W_METHOD_REF = []
 export interface $W_G {}
 
 export interface $W_C {
-  $write(data: { data: any }, callback: Callback<void>): void
+  $write(data: { data: any }, callback: Callback<void>, id?: string): void
 }
 
 export interface $W_W {}

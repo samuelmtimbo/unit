@@ -1,18 +1,17 @@
-import { camelToSnake, snakeToCamel } from './client/id'
 import { METHOD, METHOD_TYPES, MethodType } from './client/method'
 import { $map } from './constant/$map'
 import { Moment } from './debug/Moment'
 import { Callback } from './types/Callback'
 import { Dict } from './types/Dict'
 import { Unlisten } from './types/Unlisten'
+import { uuid } from './util/id'
 import { mapObjKV, mapObjVK } from './util/object'
 
 export function proxy<T extends object>(
   obj: T,
   filters: Record<MethodType, Set<string>>
 ): T {
-  let stop_event: string = undefined
-  let stop_depth: number = 0
+  const id = uuid()
 
   function attach<T extends object>(
     obj: T,
@@ -31,55 +30,21 @@ export function proxy<T extends object>(
 
         if (call.has(name)) {
           return (...args: any[]) => {
-            stop_event = camelToSnake(name.slice(1))
-            stop_depth = depth
-
-            return value.call(target, ...args)
+            return value.call(target, ...args, id)
           }
         } else if (watch.has(name)) {
           return (data: any, callback: Callback<any>): Unlisten => {
             return value.call(target, data, (moment: Moment) => {
-              const { event } = moment
-
-              const path = moment.data?.path
-
-              if (path) {
-                if (stop_event) {
-                  if (!call.has(`$${snakeToCamel(event)}`)) {
-                    callback(moment)
-
-                    return
-                  }
-
-                  if (stop_event === event) {
-                    if (path.length === stop_depth) {
-                      stop_event = undefined
-                      stop_depth = 0
-                    }
-                  } else {
-                    callback(moment)
-                  }
-                } else {
-                  callback(moment)
-                }
-              } else {
-                if (stop_event) {
-                  if (stop_event === event && stop_depth === depth) {
-                    stop_event = undefined
-
-                    return
-                  }
-                }
-
-                callback(moment)
+              if (moment.id === id) {
+                return
               }
+
+              callback(moment)
             })
           }
         } else if (ref.has(name)) {
           return (data: Dict<any>) => {
             const { detached = true, __ } = data
-
-            stop_depth = depth + 1
 
             const $ref = value.call(target, data)
 

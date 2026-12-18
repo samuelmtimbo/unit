@@ -47,8 +47,8 @@ export function makeAsyncWorkerC(
   const _$_C = {}
   for (const name of METHOD_CALL) {
     const $name = `$${name}`
-    _$_C[$name] = (data: any, callback: Callback<any>): void => {
-      return client.call($name, data, callback)
+    _$_C[$name] = (data: any, callback: Callback<any>, id: string): void => {
+      return client.call($name, data, callback, id)
     }
   }
   return _$_C
@@ -63,6 +63,7 @@ export function makeAsyncWorkerW(
     const $name = `$${name}`
     _$_W[$name] = (data: any, callback: Callback<any>): Unlisten => {
       const unlisten = client.watch($name, data, callback)
+
       return unlisten
     }
   }

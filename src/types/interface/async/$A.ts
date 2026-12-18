@@ -12,8 +12,12 @@ export interface $A_G {
 }
 
 export interface $A_C {
-  $append(data: { a: any }, callback: Callback<void>): void
-  $put(data: { i: number; data: any }, callback: Callback<any>): void
+  $append(data: { a: any }, callback: Callback<void>, id?: string): void
+  $put(
+    data: { i: number; data: any },
+    callback: Callback<any>,
+    id?: string
+  ): void
 }
 
 export interface $A_W {}

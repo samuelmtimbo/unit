@@ -10,7 +10,7 @@ export interface $V_G {
 }
 
 export interface $V_C {
-  $write(data: { data: any }, callback: Callback<void>): void
+  $write(data: { data: any }, callback: Callback<void>, id?: string): void
 }
 
 export interface $V_W {}

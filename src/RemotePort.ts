@@ -96,7 +96,12 @@ export class RemotePort extends $ {
     this._port.send(_data)
   }
 
-  call(method: string, data: any, callback: Callback<any>): void {
+  call(
+    method: string,
+    data: any,
+    callback: Callback<any>,
+    callId: string
+  ): void {
     const id = randomIdNotInSet(this._call_id)
 
     this._call_id.add(id)
@@ -110,7 +115,7 @@ export class RemotePort extends $ {
 
     this._call_emitter.addListener(id, listener)
 
-    const _data = { type: CALL, data: { id, method, data } }
+    const _data = { type: CALL, data: { id, method, data, callId } }
 
     this._port.send(_data)
   }

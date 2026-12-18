@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphSetPinSetDefaultIgnoredData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphSetPinSetDefaultIgnoredMomentData
@@ -35,9 +36,11 @@ export function watchGraphSetPinSetDefaultIgnored(
     const data = stringifySetPinSetDefaultIgnoredEventData(
       extractSetPinSetDefaultIgnoredEventData(...args)
     )
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

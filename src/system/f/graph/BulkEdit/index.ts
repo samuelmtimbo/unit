@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { System } from '../../../../system'
 import { Action } from '../../../../types/Action'
 import { $G } from '../../../../types/interface/async/$G'
@@ -37,7 +38,7 @@ export default class BulkEdit<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$bulkEdit({ actions })
+      graph.$bulkEdit({ actions }, NOOP)
     } catch (err) {
       fail(err.message)
 

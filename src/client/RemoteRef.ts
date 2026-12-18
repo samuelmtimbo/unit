@@ -30,11 +30,15 @@ export class RemoteRef {
         break
       case CALL:
         {
-          const { id, method, data: __data } = _data
+          const { id, method, data: __data, callId } = _data
 
-          this._api[CALL][method](__data, (data, err) => {
-            this._post({ type: CALL, data: { id, data, err } })
-          })
+          this._api[CALL][method](
+            __data,
+            (data, err) => {
+              this._post({ type: CALL, data: { id, data, err } })
+            },
+            callId
+          )
         }
         break
       case WATCH:

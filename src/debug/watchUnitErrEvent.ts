@@ -9,11 +9,14 @@ export function watchUnitErrEvent(
   const listener = (err) => {
     callback({
       type: 'unit',
+      id: '',
       event,
       data: { err },
     } as UnitErrMoment)
   }
+
   unit.prependListener(event, listener)
+
   return () => {
     unit.removeListener(event, listener)
   }

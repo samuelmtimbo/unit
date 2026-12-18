@@ -66,6 +66,7 @@ export function watchGraph<T extends Graph>(
     const unlisten = watchPin(input, ({ event, data }: GraphUnitPinMoment) => {
       callback({
         type: 'merge',
+        id: '',
         event,
         data: {
           ...data,

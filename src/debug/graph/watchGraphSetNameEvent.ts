@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphSetNameData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphSetNameMomentData extends GraphSetNameData {}
@@ -28,9 +29,11 @@ export function watchGraphSetNameEvent(
 ): () => void {
   const listener = (...args: G_EE['set_name']) => {
     const data = stringifySetNameEventData(extractSetNameEventData(...args))
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

@@ -484,13 +484,14 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     const data = this.getUnitPinData(unitId, type, pinId)
 
     this._removeUnitPinData(unitId, type, pinId, undefined, fork, bubble)
 
-    emit && this.edit('remove_unit_pin_data', unitId, type, pinId, data, [])
+    emit && this.edit('remove_unit_pin_data', unitId, type, pinId, data, [], id)
   }
 
   removeMergeData(mergeId: string) {
@@ -572,7 +573,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     const unit = this.getUnit(unitId)
 
@@ -1357,28 +1359,6 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     return this._unit
   }
 
-  public plugOutput(
-    subPinId: string,
-    subPin: GraphSubPinSpec,
-    id: string
-  ): void {
-    this.plugPin('output', id, subPinId, undefined, subPin)
-  }
-
-  public unplugOutput(subPinId: string, id: string): void {
-    this.unplugPin('output', id, subPinId)
-  }
-
-  public _unplugOutput(
-    subPinId: string,
-    id: string,
-    propagate: boolean = false,
-    fork: boolean = true,
-    bubble: boolean = true
-  ): void {
-    this._unplugPin('output', id, subPinId, propagate, fork, bubble)
-  }
-
   public isExposedOutput(pin: GraphSubPinSpec): boolean {
     const outputs = this._spec.outputs || {}
     const nodeId = this._getExposedSubPinNodeId('output', pin)
@@ -1446,7 +1426,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log('Graph', 'exposePinSet', type, pinId, pinSpec, data)
 
@@ -1454,7 +1435,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     data = this.getPin(type, pinId).peak()
 
-    emit && this.edit('expose_pin_set', type, pinId, pinSpec, data, [])
+    emit && this.edit('expose_pin_set', type, pinId, pinSpec, data, [], id)
   }
 
   setUnitSize(
@@ -1463,11 +1444,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     height: number,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setUnitSize(unitId, width, height, fork, bubble)
 
-    emit && this.edit('set_unit_size', unitId, width, height, [])
+    emit && this.edit('set_unit_size', unitId, width, height, [], id)
   }
 
   setSubComponentSize(
@@ -1476,11 +1458,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     height: number,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setSubComponentSize(unitId, width, height, fork, bubble)
 
-    emit && this.edit('set_sub_component_size', unitId, width, height, [])
+    emit && this.edit('set_sub_component_size', unitId, width, height, [], id)
   }
 
   setComponentSize(
@@ -1489,11 +1472,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     height: number,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setComponentSize(width, height, fork, bubble)
 
-    emit && this.edit('set_component_size', unitId, width, height, [])
+    emit && this.edit('set_component_size', unitId, width, height, [], id)
   }
 
   public _exposePinSet(
@@ -1503,7 +1487,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     data?: any,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Continue {
     // console.log(
     //   'Graph',
@@ -1641,7 +1626,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     functional: boolean,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     if (type === 'output') {
       throw new Error('cannot set output pin set functional')
@@ -1649,7 +1635,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     this._setPinSetFunctional(type, pinId, functional, fork, bubble)
 
-    emit && this.edit('set_pin_set_functional', type, pinId, functional, [])
+    emit && this.edit('set_pin_set_functional', type, pinId, functional, [], id)
   }
 
   private _setPinSetFunctional(
@@ -1708,11 +1694,19 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     defaultIgnored: boolean,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setPinSetDefaultIgnored(type, pinId, defaultIgnored, fork, bubble)
 
-    this.edit('set_pin_set_default_ignored', type, pinId, defaultIgnored, [])
+    this.edit(
+      'set_pin_set_default_ignored',
+      type,
+      pinId,
+      defaultIgnored,
+      [],
+      id
+    )
   }
 
   private _setPinSetDefaultIgnored(
@@ -1779,7 +1773,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     newPinId: string,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     const pinSpec = this.getExposedPinSpec(type, pinId)
 
@@ -1787,7 +1782,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     this.renamePin(type, pinId, newPinId)
 
-    emit && this.edit('set_pin_set_id', type, pinId, newPinId, pinSpec, [])
+    emit && this.edit('set_pin_set_id', type, pinId, newPinId, pinSpec, [], id)
   }
 
   public _setPinSetId(
@@ -1815,7 +1810,10 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     subPinSpec: GraphSubPinSpec,
     pinSpec?: GraphPinSpec,
     emit: boolean = true,
-    propagate: boolean = true
+    propagate: boolean = true,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     const resume = this._exposePin(
       type,
@@ -1826,7 +1824,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       propagate
     )
 
-    emit && this.edit('expose_pin', type, pinId, subPinId, subPinSpec, [])
+    emit && this.edit('expose_pin', type, pinId, subPinId, subPinSpec, [], id)
 
     resume()
   }
@@ -1921,13 +1919,14 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = false,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id_: string = ''
   ): void {
     const pinSpec = this.getExposedPinSpec(type, id)
 
     this._coverPinSet(type, id, propagate, fork, bubble)
 
-    emit && this.edit('cover_pin_set', type, id, pinSpec, undefined, [])
+    emit && this.edit('cover_pin_set', type, id, pinSpec, undefined, [], id_)
   }
 
   private _coverPinSet(
@@ -2084,7 +2083,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log(
     //   'Graph',
@@ -2110,7 +2110,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       bubble
     )
 
-    emit && this.edit('plug_pin', type, pinId, subPinId, subPinSpec, [])
+    emit && this.edit('plug_pin', type, pinId, subPinId, subPinSpec, [], id)
   }
 
   private _memRemoveEmptyPin(type: IO, pinId: string, subPinId: string) {
@@ -2159,7 +2159,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     data: any,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log(
     //   'Graph',
@@ -2334,13 +2335,14 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     propagate: boolean = true,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     const subPinSpec = this.getSubPinSpec(type, pinId, subPinId)
 
     this._coverPin(type, pinId, subPinId, propagate, fork, bubble)
 
-    emit && this.edit('cover_pin', type, pinId, subPinId, subPinSpec, [])
+    emit && this.edit('cover_pin', type, pinId, subPinId, subPinSpec, [], id)
   }
 
   private _coverPin(
@@ -2412,7 +2414,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = false,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log('Graph', 'unplugPin', type, pinId, subPinId)
 
@@ -2420,7 +2423,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     this._unplugPin(type, pinId, subPinId, propagate, fork, bubble)
 
-    emit && this.edit('unplug_pin', type, pinId, subPinId, subPinSpec, [])
+    emit && this.edit('unplug_pin', type, pinId, subPinId, subPinSpec, [], id)
   }
 
   private _unplugPin(
@@ -3090,7 +3093,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     parentId?: string | null,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     if (!unitId) {
       throw new Error('invalid unit id')
@@ -3100,16 +3104,26 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     bundle = bundle ?? unit.getUnitBundleSpec({})
 
-    emit && this.edit('add_unit', unitId, bundle, unit, [])
+    emit && this.edit('add_unit', unitId, bundle, unit, [], id)
   }
 
-  public setFork(fork: boolean) {
+  public setFork(
+    fork: boolean,
+    fork_: boolean = true,
+    bubble: boolean = true,
+    id_: string = ''
+  ) {
     this._noFork = !fork
 
-    this.emit('set_fork', fork, [])
+    this.emit('set_fork', fork, [], id_)
   }
 
-  public fork(specId?: string, emit: boolean = true, bubble: boolean = true) {
+  public fork(
+    specId?: string,
+    emit: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
+  ) {
     this._fork(specId, emit)
   }
 
@@ -3126,7 +3140,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
       this.__system.registerUnit(id)
 
-      emit && this.edit('fork', prevSpecId, clone(spec), bubble, [])
+      emit && this.edit('fork', prevSpecId, clone(spec), bubble, [], '')
     }
   }
 
@@ -3162,7 +3176,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     parentId: string | null,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     // console.log('_addUnit', unitId, unit, bundle)
 
@@ -3345,7 +3360,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     slot: string,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log('Graph', '_insertSubComponentChild', subComponentId, childId, at, slot)
 
@@ -3465,7 +3481,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     parentId?: string | null,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Unit {
     // console.log('Graph', 'addUnit', bundle, unitId)
 
@@ -3491,7 +3508,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     bundle: UnitBundleSpec,
     parentId: string | null,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Unit {
     // console.log('Graph', 'addUnit', bundle, unitId, fork)
 
@@ -3588,8 +3606,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
   private _unitBubble(unitId: string, event: keyof G_EE, ...data: any[]) {
     const data_ = data
-      .slice(0, -1)
-      .concat([[unitId, ...(data[data.length - 1] ?? [])]])
+      .slice(0, -2)
+      .concat([[unitId, ...(data[data.length - 2] ?? [])], ''])
 
     this.edit(event, ...data_)
   }
@@ -3767,7 +3785,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
         this._specSetUnitPinData(unitId, type, pinId, data)
 
-        this.edit('set_unit_pin_data', unitId, type, pinId, data, [])
+        this.edit('set_unit_pin_data', unitId, type, pinId, data, [], '')
       }
 
       const edit = (data: Graph) => {
@@ -4118,7 +4136,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     propagate: boolean = false,
     destroy: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Unit {
     const unit = this.getUnit(unitId)
 
@@ -4126,7 +4145,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     this._removeUnit(unitId, propagate, destroy, fork, bubble)
 
-    emit && this.edit('remove_unit', unitId, unitBundle, unit, [])
+    emit && this.edit('remove_unit', unitId, unitBundle, unit, [], id)
 
     return unit
   }
@@ -4195,7 +4214,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     propagate: boolean = false,
     destroy: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Unit {
     // console.log('_removeUnit', unitId, propagate, destroy, fork)
 
@@ -4478,7 +4498,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     merges: GraphUnitMerges,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     forEachValueKey(merges, (merge, mergeId) => {
       if (this.hasMerge(mergeId)) {
@@ -4520,13 +4541,15 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     mergeId: string,
     emit: boolean = true,
     propagate: boolean = true,
-    fork?: boolean
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log('Graph', 'addMerge', mergeId, mergeSpec, emit, propagate, fork)
 
     const merge = this._addMerge(mergeSpec, mergeId, propagate, fork)
 
-    emit && this.edit('add_merge', mergeId, mergeSpec, merge, [])
+    emit && this.edit('add_merge', mergeId, mergeSpec, merge, [], id)
   }
 
   private _memUnplugUnit(unitId: string) {
@@ -4575,7 +4598,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     mergeId: string,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Merge {
     // console.log('Graph', '_addMerge', mergeId, mergeSpec, propagate)
 
@@ -4896,11 +4920,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._addPinToMerge(mergeId, unitId, type, pinId, propagate, fork, bubble)
 
-    emit && this.edit('add_pin_to_merge', mergeId, unitId, type, pinId, [])
+    emit && this.edit('add_pin_to_merge', mergeId, unitId, type, pinId, [], id)
   }
 
   private _addPinToMerge(
@@ -4910,7 +4935,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log(
     //   'Graph',
@@ -4956,7 +4982,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = false,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     // console.log('Graph', 'removeMerge', mergeId, emit, propagate, fork)
 
@@ -4964,14 +4991,15 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     const merge = this._removeMerge(mergeId, propagate, fork, bubble)
 
-    emit && this.edit('remove_merge', mergeId, mergeSpec, merge, [])
+    emit && this.edit('remove_merge', mergeId, mergeSpec, merge, [], id)
   }
 
   public _removeMerge(
     mergeId: string,
     propagate: boolean = false,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): Merge {
     // console.log('Graph', '_removeMerge', mergeId, propagate)
 
@@ -5089,7 +5117,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     emit: boolean = true,
     propagate: boolean = false,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     this._removePinFromMerge(
       mergeId,
@@ -5101,7 +5130,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       bubble
     )
 
-    emit && this.edit('remove_pin_from_merge', mergeId, unitId, type, pinId, [])
+    emit &&
+      this.edit('remove_pin_from_merge', mergeId, unitId, type, pinId, [], id)
   }
 
   private _removePinFromMerge(
@@ -5111,7 +5141,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     propagate: boolean = false,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     // console.log('Graph', '_removePinFromMerge', mergeId, unitId, type, pinId)
 
@@ -5149,7 +5180,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     propagate: boolean,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     const mergePinCount = this.getMergePinCount(mergeId)
 
@@ -5290,11 +5322,13 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     newPinId: string,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setUnitPinSetId(unitId, type, pinId, newPinId, fork, bubble)
 
-    emit && this.edit('set_unit_pin_set_id', unitId, type, pinId, newPinId, [])
+    emit &&
+      this.edit('set_unit_pin_set_id', unitId, type, pinId, newPinId, [], id)
   }
 
   private _setUnitPinSetId(
@@ -5303,7 +5337,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     newPinId: string,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     const unit = this.getUnit(unitId) as Graph
 
@@ -5317,7 +5352,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     constant: boolean,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     this._setUnitPinConstant(unitId, type, pinId, constant, fork, bubble)
 
@@ -5331,7 +5367,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         pinId,
         constant,
         data,
-        []
+        [],
+        id
       )
   }
 
@@ -5376,17 +5413,19 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
   public setUnitInputConstant(
     unitId: string,
     pinId: string,
-    constant: boolean
+    constant: boolean,
+    ...extra: any[]
   ) {
-    this.setUnitPinConstant(unitId, 'input', pinId, constant)
+    this.setUnitPinConstant(unitId, 'input', pinId, constant, ...extra)
   }
 
   public setUnitOutputConstant(
     unitId: string,
     pinId: string,
-    constant: boolean
+    constant: boolean,
+    ...extra: any[]
   ) {
-    this.setUnitPinConstant(unitId, 'output', pinId, constant)
+    this.setUnitPinConstant(unitId, 'output', pinId, constant, ...extra)
   }
 
   public setUnitInputIgnored(
@@ -5411,11 +5450,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     pinId: string,
     ignored: boolean,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setUnitPinIgnored(unitId, type, pinId, ignored, fork, bubble)
 
-    this.edit('set_unit_pin_ignored', unitId, type, pinId, ignored, [])
+    this.edit('set_unit_pin_ignored', unitId, type, pinId, ignored, [], id)
   }
 
   private _setUnitPinIgnored(
@@ -5480,24 +5520,37 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     unitId: string,
     newUnitId: string,
     name: string,
-    specId: string
+    specId: string,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setUnitId(unitId, newUnitId, name, specId)
 
-    this.edit('set_unit_id', unitId, newUnitId, name, specId, [])
+    this.edit('set_unit_id', unitId, newUnitId, name, specId, [], id)
 
     const unit = this.getUnit(newUnitId) as Graph
 
     unit.setName(name, true, false)
   }
 
-  public setName(name: string, emit: boolean = true, fork: boolean = true) {
+  public setName(
+    name: string,
+    emit: boolean = true,
+    fork: boolean = true,
+    id: string = ''
+  ) {
     this._setName(name, fork)
 
-    emit && this.edit('set_name', name, [])
+    emit && this.edit('set_name', name, [], id)
   }
 
-  private _setName(name: string, fork: boolean = true, bubble: boolean = true) {
+  private _setName(
+    name: string,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
+  ) {
     fork && this._fork(undefined, true, bubble)
 
     this._specSetName(name)
@@ -5555,7 +5608,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     plugs: GraphUnitPlugs,
     propagate: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     forIOObjKV(
       plugs,
@@ -5602,11 +5656,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     propagate: boolean = true,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     this._setUnitPinData(unitId, type, pinId, data, propagate, fork, bubble)
 
-    emit && this.edit('set_unit_pin_data', unitId, type, pinId, data, [])
+    emit && this.edit('set_unit_pin_data', unitId, type, pinId, data, [], id)
   }
 
   private _setUnitPinData(
@@ -5717,10 +5772,16 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     unit.setPinData('output', pinId, data)
   }
 
-  public setMetadata(path: string[], data: any): void {
+  public setMetadata(
+    path: string[],
+    data: any,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
+  ): void {
     this._setMetadata(path, data)
 
-    this.edit('set_metadata', path, data, [])
+    this.edit('set_metadata', path, data, [], id)
   }
 
   private _setMetadata(path: string[], data: any): void {
@@ -5735,13 +5796,27 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     deepSet_(this._spec.metadata, path, data)
   }
 
-  public setUnitMetadata(unitId: string, path: string[], data: any): void {
+  public setUnitMetadata(
+    unitId: string,
+    path: string[],
+    data: any,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
+  ): void {
     this._setUnitMetadata(unitId, path, data)
 
-    this.edit('set_unit_metadata', unitId, path, data, [])
+    this.edit('set_unit_metadata', unitId, path, data, [], id)
   }
 
-  private _setUnitMetadata(unitId: string, path: string[], data: any): void {
+  private _setUnitMetadata(
+    unitId: string,
+    path: string[],
+    data: any,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
+  ): void {
     deepSet_(this._spec, ['units', unitId, 'metadata', ...path], data)
   }
 
@@ -5750,11 +5825,14 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     type: IO,
     pinId: string,
     path: string[],
-    data: any
+    data: any,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setUnitPinMetadata(unitId, type, pinId, path, data)
 
-    this.edit('set_unit_pin_metadata', path, data, [])
+    this.edit('set_unit_pin_metadata', path, data, [], id)
   }
 
   private _setUnitPinMetadata(
@@ -5775,11 +5853,14 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     type: IO,
     pinId: string,
     path: string[],
-    data: any
+    data: any,
+    fork: boolean = true,
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._setPinMetadata(type, pinId, path, data)
 
-    this.edit('set_pin_metadata', type, pinId, path, data, [])
+    this.edit('set_pin_metadata', type, pinId, path, data, [], id)
   }
 
   private _setPinMetadata(
@@ -5826,7 +5907,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     index: number = 0,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log('moveSubComponentRoot', subComponentId, children, slotMap, index)
 
@@ -5853,7 +5935,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
           slotMap,
           prevSlotMap,
         },
-        []
+        [],
+        id
       )
   }
 
@@ -5864,7 +5947,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     index: number = 0,
     emit: boolean,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log('moveSubComponentRoot', subComponentId, children, slotMap, index)
 
@@ -5909,11 +5993,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       emit = true,
       fork = true,
       bubble = true,
+      id = '',
     ]: G_MoveSubgraphIntoArgs
   ): void {
     this._moveSubgraphInto(graphId, specId, selection, map, moves, fork, bubble)
 
-    emit && this.edit('move_subgraph_into', graphId, moves, map, [])
+    emit && this.edit('move_subgraph_into', graphId, moves, map, [], id)
   }
 
   private _moveSubgraphInto(
@@ -5923,7 +6008,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     map: MoveMapping,
     moves: Moves,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     const graph = this.getUnit(graphId) as Graph
 
@@ -5968,6 +6054,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       emit = true,
       fork = true,
       bubble = true,
+      id = '',
     ]: G_MoveSubgraphIntoArgs
   ): void {
     // console.log(
@@ -5982,7 +6069,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     this._moveSubgraphOutOf(graphId, spec, selection, map, moves, fork, bubble)
 
-    emit && this.edit('move_subgraph_out_of', graphId, moves, map, [])
+    emit && this.edit('move_subgraph_out_of', graphId, moves, map, [], id)
   }
 
   private _moveSubgraphOutOf(
@@ -5992,7 +6079,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     map: MoveMapping,
     moves: Moves,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     // console.log(
     //   'Graph',
@@ -6051,7 +6139,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     subComponentId: string,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     fork && this._fork(undefined, true, bubble)
 
@@ -6069,11 +6158,13 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     to: number,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._reorderSubComponent(parentId, childId, to, emit, fork, bubble)
 
-    emit && this.edit('reorder_sub_component', { parentId, childId, to }, [])
+    emit &&
+      this.edit('reorder_sub_component', { parentId, childId, to }, [], id)
   }
 
   private _reorderSubComponent(
@@ -6198,11 +6289,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     actions: Action[],
     propagate: boolean = undefined,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ): void {
     this._bulkEdit(actions, propagate, fork, bubble)
 
-    this.edit('bulk_edit', actions, [])
+    this.edit('bulk_edit', actions, [], id)
   }
 
   act(
@@ -6548,7 +6640,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     slotName: string,
     emit: boolean = true,
     fork: boolean = true,
-    bubble: boolean = true
+    bubble: boolean = true,
+    id: string = ''
   ) {
     const prevSubComponentId = this._getSlotSubComponentId(slotName)
     const prevSlotName = this._getSubComponentSlotName(subComponentId)
@@ -6566,7 +6659,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         slotName,
         prevSubComponentId,
         prevSlotName,
-        []
+        [],
+        id
       )
   }
 

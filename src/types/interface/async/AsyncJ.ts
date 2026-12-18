@@ -91,12 +91,13 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
   const $call: $J_C = {
     $set(
       { name, data }: { name: string; data: string },
-      callback: Callback<any>
+      callback: Callback<any>,
+      id: string
     ): void {
       try {
         const _data = evaluate(data, {}, {})
 
-        value.set(name, _data)
+        value.set(name, _data, undefined, undefined, id)
       } catch (err) {
         callback(undefined, err.message)
 
@@ -107,10 +108,11 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
     },
     $delete: function (
       { name }: { name: string },
-      callback: Callback<any>
+      callback: Callback<any>,
+      id: string
     ): void {
       try {
-        value.delete(name)
+        value.delete(name, undefined, id)
       } catch (err) {
         callback(undefined, err.message)
 
@@ -121,10 +123,11 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
     },
     $deepSet: function (
       { path, data }: { name: string; path: string[]; data: any },
-      callback: Callback<any>
+      callback: Callback<any>,
+      id: string
     ): void {
       try {
-        value.deepSet(path, data)
+        value.deepSet(path, data, undefined, id)
       } catch (err) {
         callback(undefined, err.message)
 
@@ -135,10 +138,11 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
     },
     $deepDelete: function (
       { path }: { name: string; path: string[] },
-      callback: Callback<any>
+      callback: Callback<any>,
+      id: string
     ): void {
       try {
-        value.deepDelete(path)
+        value.deepDelete(path, undefined, id)
       } catch (err) {
         callback(undefined, err.message)
 
