@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { System } from '../../../../system'
 import { GraphSubPinSpec } from '../../../../types'
 import { $G } from '../../../../types/interface/async/$G'
@@ -45,7 +46,7 @@ export default class AddPlug<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$exposePin({ type, pinId, subPinId, subPinSpec: subPin })
+      graph.$exposePin({ type, pinId, subPinId, subPinSpec: subPin }, NOOP)
     } catch (err) {
       fail(err.message)
 

@@ -1,9 +1,9 @@
 export interface A<T = any> {
-  append(a: T): Promise<void>
-  put(i: number, data: any): Promise<void>
-  at(i: number): Promise<any>
+  append(a: T, ...extra: any[]): Promise<void>
+  put(i: number, data: any, ...extra: any[]): Promise<void>
+  at(i: number, ...extra: any[]): Promise<any>
   length(): Promise<number>
   indexOf(a: T): Promise<number>
-  pop(): Promise<T>
-  shift(): Promise<T>
+  pop(...extra: any[]): Promise<T>
+  shift(...extra: any[]): Promise<T>
 }

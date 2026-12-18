@@ -32,6 +32,7 @@ export function watchGraphDestroyEvent(
     callback({
       type: 'unit',
       event,
+      id: '',
       data: {
         path,
       },

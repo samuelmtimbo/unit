@@ -16,14 +16,19 @@ export const AsyncAGet = (array: A): $A_G => ({
 })
 
 export const AsyncACall = (array: A): $A_C => ({
-  $append: function ({ a }: { a: any }, callback: Callback<void>): void {
-    tryCatch(() => array.append(a), callback)
+  $append: function (
+    { a }: { a: any },
+    callback: Callback<void>,
+    id: string
+  ): void {
+    tryCatch(() => array.append(a, undefined, id), callback)
   },
   $put: function (
     { i, data }: { i: number; data: any },
-    callback: Callback<any>
+    callback: Callback<any>,
+    id?: string
   ): void {
-    tryCatch(() => array.put(data, i), callback)
+    tryCatch(() => array.put(data, undefined, id), callback)
   },
 })
 

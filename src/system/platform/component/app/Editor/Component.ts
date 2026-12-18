@@ -4854,7 +4854,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const $unit = this._pod.$refUnit({ unitId, __: ['U'] }) as $U
 
-    $unit.$restore({ memory })
+    $unit.$restore({ memory }, NOOP)
   }
 
   private _register_unit = (
@@ -7040,7 +7040,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       subComponent,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _connect_sub_component = (
@@ -7764,7 +7765,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
           this._dispatch_action(makeBulkEditAction(actions))
 
-          this._pod.$bulkEdit({ actions, fork, bubble })
+          this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
         } else {
           this.set_pin_set_id(type, pinId, value)
         }
@@ -7811,7 +7813,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       newPinId,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _on_unit_pin_name_blur = (pin_node_id: string) => {
@@ -9008,7 +9011,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       lastSpecId,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _set_unit_pin_temp_name = (
@@ -9223,7 +9227,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   ): void => {
     const { fork, bubble } = this.$props
 
-    this._pod.$setPinSetId({ type, pinId, newPinId, fork, bubble })
+    this._pod.$setPinSetId({ type, pinId, newPinId, fork, bubble },
+        NOOP)
   }
 
   private _get_err_size = (err: string): Size => {
@@ -9369,7 +9374,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       detached: false,
     }) as $U
 
-    $unit.$takeErr({})
+    $unit.$takeErr({}, NOOP)
   }
 
   private _sim_remove_unit_err = (unit_id: string): void => {
@@ -9495,7 +9500,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       data,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _pod_expose_unit_pin_set = (
@@ -9518,7 +9524,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       pinSpec,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _sim_expose_pin_set = (
@@ -9716,7 +9723,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       value: description,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _on_core_description_input = (unit_id: string, value: string) => {
@@ -10465,7 +10473,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       subPinSpec: clone(subPin),
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _state_swap_unit = (
@@ -12944,7 +12953,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       mergeSpec: clone(merge),
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _has_datum = (datum_id: string): boolean => {
@@ -18527,7 +18537,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
         this._dispatch_action(bulk_action)
 
-        this._pod.$bulkEdit({ actions, fork, bubble })
+        this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
 
         if (this._mode === 'change') {
           if (did_spec_id_change) {
@@ -25109,12 +25120,15 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       undefined
     )
 
-    this._pod.$setPinData({
-      type,
-      pinId,
-      data,
-      lastData,
-    })
+    this._pod.$setPinData(
+      {
+        type,
+        pinId,
+        data,
+        lastData,
+      },
+      NOOP
+    )
   }
 
   private __spec_set_pin_set_data = (type: IO, pinId: string, data: string) => {
@@ -29518,7 +29532,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       subPinSpec,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _set_link_pin_r = (pin_node_id: string, r: number): void => {
@@ -29824,7 +29839,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       ignored,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _spec_set_link_pin_ignored = (
@@ -30594,7 +30610,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   private _pod_remove_merge_data = (mergeId: string) => {
-    this._pod.$removeMergeData({ mergeId })
+    this._pod.$removeMergeData({ mergeId },
+        NOOP)
   }
 
   private _on_unit_blue_click = (unit_id: string): void => {
@@ -31258,7 +31275,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       functional,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   public _spec_set_exposed_pin_ref = (
@@ -31373,7 +31391,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       constant,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _set_link_pin_ref = (pin_node_id: string, ref: boolean): void => {
@@ -31990,7 +32009,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const pod = this._get_subgraph_pod(unit_id)
 
-    pod.$setFork({ fork: this._subgraph_fork })
+    pod.$setFork({ fork: this._subgraph_fork },
+        NOOP)
 
     this._disable_input()
     this._disable_transcend()
@@ -32673,7 +32693,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (this._subgraph_graph && this._subgraph_unit_id) {
       const pod = this._get_subgraph_pod(this._subgraph_unit_id)
 
-      pod.$setFork({ fork: true })
+      pod.$setFork({ fork: true },
+        NOOP)
 
       this._force_control_animation_false = true
 
@@ -36102,7 +36123,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       fork,
       bubble,
       index,
-    })
+    },
+        NOOP)
   }
 
   private _spec_get_component_children = (): string[] => {
@@ -37075,7 +37097,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       defaultIgnored: ignored,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _on_unit_long_press = (
@@ -37613,7 +37636,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _pod_bulk_edit = (actions: Action[]) => {
     const { fork, bubble } = this.$props
 
-    this._pod.$bulkEdit({ actions, fork, bubble })
+    this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
   }
 
   private _make_add_unit_bundle_action = (
@@ -38514,7 +38538,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const { fork, bubble } = this.$props
 
-    this._pod.$bulkEdit({ actions, fork, bubble })
+    this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
   }
 
   private _on_node_click_hold = (node_id: string, event: UnitPointerEvent) => {
@@ -38710,7 +38735,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       actions,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _spec_merge_merge_pin_merge_pin = (
@@ -38802,7 +38828,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._dispatch_action_add_merge(merge_id, merge)
 
-    this._pod.$bulkEdit({ actions, fork, bubble })
+    this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
 
     return merge_node_id
   }
@@ -39131,7 +39158,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       pinId,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _state_add_link_pin_to_merge(
@@ -39844,7 +39872,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   ) => {
     // console.log('Graph', '_pod_set_plug_data', type, pinId, subPinId, data)
 
-    this._pod.$setPlugData({ type, pinId, subPinId, data })
+    this._pod.$setPlugData({ type, pinId, subPinId, data },
+        NOOP)
   }
 
   private _sim_set_pin_data_value = (
@@ -40040,7 +40069,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       lastData,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _pod_set_merge_pin_data = (mergeId: string, data: string): void => {
@@ -40049,7 +40079,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     this._pod.$setMergeData({
       mergeId,
       data,
-    })
+    },
+        NOOP)
   }
 
   private _pod_set_slot_id = (
@@ -40063,13 +40094,15 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       slotName,
       prevSubComponentId,
       prevSlotName,
-    })
+    },
+        NOOP)
   }
 
   private _pod_set_metadata = (path: string[], data: any): void => {
     const { fork, bubble } = this.$props
 
-    this._pod.$setMetadata({ path_: path, value: data, fork, bubble })
+    this._pod.$setMetadata({ path_: path, value: data, fork, bubble },
+        NOOP)
   }
 
   private _set_core_border_color = (
@@ -40877,8 +40910,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     // console.log('Graph', '_pod_remove_pin_datum', pin_node_id)
 
     this._pod_remove_pin_datum__template(pin_node_id, {
-      removeMergeData: (data) => this._pod.$removeMergeData(data),
-      removeUnitPinData: (data) => this._pod.$removeUnitPinData(data),
+      removeMergeData: (data) => this._pod.$removeMergeData(data,
+        NOOP),
+      removeUnitPinData: (data) => this._pod.$removeUnitPinData(data,
+        NOOP),
     })
   }
 
@@ -41285,7 +41320,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       take,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _get_merge_pin_not_equal = (
@@ -41566,7 +41602,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
         const action = makeBulkEditAction(actions)
 
-        this._pod.$bulkEdit({ actions, fork, bubble })
+        this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
 
         this._dispatch_action(action)
       }
@@ -41865,7 +41902,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       take,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _spec_remove_merge = (mergeId: string): void => {
@@ -43439,7 +43477,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const take = false
 
-    this._pod.$removeUnit({ unitId, fork, take, bubble })
+    this._pod.$removeUnit({ unitId, fork, take, bubble },
+        NOOP)
 
     if (is_component) {
       this._disconnect_sub_component(unitId)
@@ -43453,7 +43492,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   ): void => {
     const { fork, bubble } = this.$props
 
-    this._pod.$removeUnit({ unitId, fork, bubble })
+    this._pod.$removeUnit({ unitId, fork, bubble },
+        NOOP)
 
     if (is_component) {
       this._disconnect_sub_component(unitId)
@@ -44144,7 +44184,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._dispatch_action(makeBulkEditAction(actions))
 
-    this._pod.$bulkEdit({ actions, fork, bubble })
+    this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
   }
 
   private _sim_cover_pin_set = (type: IO, pin_id: string): void => {
@@ -44208,7 +44249,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       pinSpec,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _pod_cover_pin = (
@@ -44229,7 +44271,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       subPinSpec,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private __plug_exposed_pin_to = (
@@ -44611,7 +44654,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       subPinSpec,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   public unplug_exposed_pin = (
@@ -44810,7 +44854,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       subPinSpec: {},
       take,
       fork,
-    })
+    },
+        NOOP)
   }
 
   private _has_node = (node_id: string): boolean => {
@@ -45027,7 +45072,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._dispatch_action(bulk_edit_action)
 
-    this._pod.$bulkEdit({ actions, fork, bubble })
+    this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
   }
 
   private _pod_set_unit_size = (
@@ -45476,7 +45522,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       from,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   private _on_layout_component_drag_start = (
@@ -46734,7 +46781,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const bulk = { actions }
 
-    this._pod.$bulkEdit(bulk)
+    this._pod.$bulkEdit(bulk,
+        NOOP)
 
     if (this._clone_drag_deep) {
       for (const unit_id in this._clone_drag_unit_map) {
@@ -48436,7 +48484,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       pinSpec,
       fork,
       bubble,
-    })
+    },
+        NOOP)
   }
 
   public cover_unit_pin_set = (
@@ -49140,7 +49189,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
       actions.push(wrapMoveSubgraphIntoData(data))
 
-      this._pod.$bulkEdit({ actions, fork, bubble })
+      this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
     }
   }
 
@@ -50717,7 +50767,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       actions: clone(actions),
       fork,
       bubble,
-    })
+    },
+        NOOP)
 
     return stop
   }
@@ -53203,7 +53254,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         $unit.$reset({})
       }
     } else {
-      this._pod.$reset({})
+      this._pod.$reset({}, NOOP)
     }
   }
 
@@ -54626,7 +54677,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       actions,
       fork,
       bubble,
-    })
+    },
+        NOOP)
 
     for (const unit_id in subComponents) {
       this._connect_sub_component(unit_id)
@@ -54855,7 +54907,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           if (emit) {
             const { fork, bubble } = this.$props
 
-            this._pod.$bulkEdit({ actions, fork, bubble })
+            this._pod.$bulkEdit({ actions, fork, bubble },
+        NOOP)
           }
 
           if (this._is_unit_component(data_.unitId)) {
@@ -55230,7 +55283,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
             this._force_finish_last_action = undefined
           }
 
-          emit && this._pod.$moveSubgraphInto(data)
+          emit && this._pod.$moveSubgraphInto(data,
+        NOOP)
         }
         break
       case MOVE_SUBGRAPH_OUT_OF:
@@ -55329,7 +55383,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
           this._global_next_node_position = null
 
-          emit && this._pod.$moveSubgraphOutOf(data)
+          emit && this._pod.$moveSubgraphOutOf(data,
+        NOOP)
 
           this._download_pod_data()
         }
@@ -55436,7 +55491,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         break
       case BULK_EDIT:
         {
-          emit && this._pod.$bulkEdit(clone(data))
+          emit && this._pod.$bulkEdit(clone(data),
+        NOOP)
 
           this._execute_actions(data.actions, false, sub_component_map)
         }
@@ -59653,16 +59709,19 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
 
     emit &&
-      this._pod.$moveSubComponentRoot({
-        prevParentIdMap: data.prevParentIdMap,
-        prevSlotMap: data.prevSlotMap,
-        parentId: data.parentId,
-        children: data.children,
-        slotMap: data.slotMap ?? {},
-        index: data.index,
-        fork,
-        bubble,
-      })
+      this._pod.$moveSubComponentRoot(
+        {
+          prevParentIdMap: data.prevParentIdMap,
+          prevSlotMap: data.prevSlotMap,
+          parentId: data.parentId,
+          children: data.children,
+          slotMap: data.slotMap ?? {},
+          index: data.index,
+          fork,
+          bubble,
+        },
+        NOOP
+      )
 
     this._refresh_layout_node_target_position(null)
 

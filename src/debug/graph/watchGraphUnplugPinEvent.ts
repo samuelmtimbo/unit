@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphUnplugPinData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphUnplugPinMomentData extends GraphUnplugPinData {}
@@ -33,9 +34,11 @@ export function watchGraphUnplugPinEvent(
 ): () => void {
   const listener = (...args: G_EE['unplug_pin']) => {
     const data = stringifyUnplugPinEventData(extractUnplugPinEventData(...args))
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

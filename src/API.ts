@@ -235,10 +235,16 @@ export type API = {
     ): void
   }
   speech: {
-    SpeechGrammarList: { new (opt: SpeechGrammarListOpt): SpeechGrammarList } | null
-    SpeechRecognition: { new (opt: SpeechRecognitionOpt): SpeechRecognition } | null
+    SpeechGrammarList: {
+      new (opt: SpeechGrammarListOpt): SpeechGrammarList
+    } | null
+    SpeechRecognition: {
+      new (opt: SpeechRecognitionOpt): SpeechRecognition
+    } | null
     SpeechSynthesis: SpeechSynthesis | null
-    SpeechSynthesisUtterance: { new (text?: string): SpeechSynthesisUtterance } | null
+    SpeechSynthesisUtterance: {
+      new (text?: string): SpeechSynthesisUtterance
+    } | null
   }
   file: {
     FileReader: { new (): FileReader } | null
@@ -312,7 +318,9 @@ export type API = {
     ImageCapture: ImageCapture | null
     Audio: { new (): HTMLAudioElement } | null
     Image: { new (): HTMLImageElement } | null
-    CompressionStream: { new (format: CompressionFormat): CompressionStream } | null
+    CompressionStream: {
+      new (format: CompressionFormat): CompressionStream
+    } | null
     DecompressionStream: {
       new (format: CompressionFormat): DecompressionStream
     } | null
@@ -353,9 +361,13 @@ export type API = {
     pictureInPictureElement: Document['pictureInPictureElement'] | null
     fullscreenElement: Document['fullscreenElement'] | null
     documentElement: Document['documentElement'] | null
-    MutationObserver: { new (callback: MutationCallback): MutationObserver } | null
+    MutationObserver: {
+      new (callback: MutationCallback): MutationObserver
+    } | null
     PositionObserver: PositionObserverConstructor | null
-    ResizeObserver: { new (callback: ResizeObserverCallback): ResizeObserver } | null
+    ResizeObserver: {
+      new (callback: ResizeObserverCallback): ResizeObserver
+    } | null
     IntersectionObserver: {
       new (
         callback: IntersectionObserverCallback,

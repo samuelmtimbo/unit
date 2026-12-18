@@ -1,8 +1,6 @@
 import { $ } from '../Class/$'
 import { System } from '../system'
-import {
-  FSH
-} from '../types/interface/FSH'
+import { FSH } from '../types/interface/FSH'
 
 export function wrapFileSystemFileHandle(
   handle: FileSystemFileHandle,

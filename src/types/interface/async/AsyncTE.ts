@@ -8,7 +8,8 @@ export const AsyncTEGet = (date: TE): $TE_G => ({})
 export const AsyncTECall = (date: TE): $TE_C => ({
   $encode: function (
     data: { opt: {}; text: string | ArrayBuffer },
-    callback: Callback<Uint8Array>
+    callback: Callback<Uint8Array>,
+    id: string
   ): void {
     throw new MethodNotImplementedError()
   },

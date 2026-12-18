@@ -1,4 +1,5 @@
 import { Graph } from '../../../Class/Graph'
+import { NOOP } from '../../../NOOP'
 import { RemoteRef } from '../../../client/RemoteRef'
 import { makeRemoteObjectAPI } from '../../../client/makeRemoteUnitAPI'
 import { ID_IDENTITY, ID_RANDOM_COLOR_BOX } from '../../../system/_ids'
@@ -39,19 +40,28 @@ local.$watchGraph(
   }
 )
 
-local.$addUnit({
-  unitId: 'identity',
-  bundle: { unit: { id: ID_IDENTITY } },
-})
+local.$addUnit(
+  {
+    unitId: 'identity',
+    bundle: { unit: { id: ID_IDENTITY } },
+  },
+  NOOP
+)
 
-local.$setUnitPinData({
-  unitId: 'identity',
-  type: 'input',
-  pinId: 'a',
-  data: '1',
-})
+local.$setUnitPinData(
+  {
+    unitId: 'identity',
+    type: 'input',
+    pinId: 'a',
+    data: '1',
+  },
+  NOOP
+)
 
-local.$addUnit({
-  unitId: 'randomcolorbox',
-  bundle: { unit: { id: ID_RANDOM_COLOR_BOX } },
-})
+local.$addUnit(
+  {
+    unitId: 'randomcolorbox',
+    bundle: { unit: { id: ID_RANDOM_COLOR_BOX } },
+  },
+  NOOP
+)

@@ -11,7 +11,7 @@ import { Component__, ComponentEE } from './Component'
 import { ION, Opt } from './Unit'
 
 export type Stateful_EE<I extends Dict<any> = any> = {
-  set: [keyof I, I[keyof I]]
+  set: [keyof I, I[keyof I], string]
 }
 
 export type StatefulEvents<_EE extends Dict<any[]>> = ComponentEE<
@@ -108,14 +108,15 @@ export class Stateful<
     name: K,
     data: any,
     auto: boolean = false,
-    emit: boolean = true
+    emit: boolean = true,
+    id: string = ''
   ): void {
     this._set_from_input = auto
 
     this._state[name] = data
 
     if (emit) {
-      this.emit('set', name, data)
+      this.emit('set', name, data, id)
       // @ts-ignore
       this.emit(name, data)
     }

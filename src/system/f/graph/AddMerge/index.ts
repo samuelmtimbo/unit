@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { System } from '../../../../system'
 import { GraphMergeSpec } from '../../../../types/GraphMergeSpec'
 import { $G } from '../../../../types/interface/async/$G'
@@ -38,7 +39,7 @@ export default class AddMerge<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$addMerge({ mergeSpec: merge, mergeId: id })
+      graph.$addMerge({ mergeSpec: merge, mergeId: id }, NOOP)
     } catch (err) {
       fail(err.message)
 

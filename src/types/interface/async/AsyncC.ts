@@ -46,6 +46,7 @@ export const AsyncCCall = (c: Component_): $C_C => {
   return {
     $appendChild(
       { bundle }: { bundle: UnitBundleSpec },
+      id,
       callback: Callback<number>
     ): void {
       const Class = fromUnitBundle<Component_>(
@@ -59,6 +60,7 @@ export const AsyncCCall = (c: Component_): $C_C => {
 
     $removeChild(
       data: { at: number },
+      id,
       callback: Callback<{ specId: string }>
     ): void {
       return $removeChild(c, data, callback)

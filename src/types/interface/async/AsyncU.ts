@@ -122,45 +122,65 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
 
 export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
   return {
-    $play(data: {}) {
+    $play(data: {}, callback: Callback, id?: string) {
       unit.play()
+
+      callback()
     },
 
-    $pause(data: {}) {
+    $pause(data: {}, callback: Callback, id?: string) {
       unit.pause()
+
+      callback()
     },
 
-    $reset(data: {}): void {
+    $reset(data: {}, callback: Callback, id?: string): void {
       unit.reset()
+
+      callback()
     },
 
-    $push({ pinId, data }: { pinId: string; data: any }): void {
+    $push(
+      { pinId, data }: { pinId: string; data: any },
+      callback: Callback,
+      id: string
+    ): void {
       const { classes, specs } = unit.__system
 
       const _data = evaluate(data, specs, classes)
 
       unit.push(pinId, _data)
+
+      callback()
     },
 
-    $takeInput(data: { pinId: string }): void {
+    $takeInput(data: { pinId: string }, callback: Callback, id?: string): void {
       const { pinId } = data
 
       unit.takeInput(pinId)
+
+      callback()
     },
 
-    $takeErr(data: {}): void {
+    $takeErr(data: {}, callback: Callback, id?: string): void {
       unit.takeErr()
+
+      callback()
     },
 
-    $setPinData({
-      type,
-      pinId,
-      data,
-    }: {
-      type: IO
-      pinId: string
-      data: string | DataRef
-    }) {
+    $setPinData(
+      {
+        type,
+        pinId,
+        data,
+      }: {
+        type: IO
+        pinId: string
+        data: string | DataRef
+      },
+      callback: Callback,
+      id: string
+    ) {
       const { classes, specs } = unit.__system
 
       const dataRef = evaluateDataValue(data, specs, classes)
@@ -168,30 +188,52 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
       const _data = resolveDataRef(dataRef, specs, classes)
 
       unit.setPinData(type, pinId, _data)
+
+      callback()
     },
 
-    $removePinData(data: { type: IO; pinId: string }) {
+    $removePinData(
+      data: { type: IO; pinId: string },
+      id: string,
+      callback: Callback
+    ) {
       const { type, pinId } = data
 
       unit.removePinData(type, pinId)
+
+      callback()
     },
 
-    $pullInput(data: { pinId: string }): void {
+    $pullInput(data: { pinId: string }, callback: Callback, id?: string): void {
       const { pinId } = data
 
       const input = unit.getInput(pinId)
 
       input.pull()
+
+      callback()
     },
-    $restore: function (data: UnitRestoreData): void {
+    $restore: function (
+      data: UnitRestoreData,
+      callback: Callback,
+      id: string
+    ): void {
       const { memory } = data
 
       evaluateMemorySpec(memory, unit.__system.specs, unit.__system.classes)
 
       unit.restore(memory)
+
+      callback()
     },
-    $destroy: function (data: UnitDestroyData): void {
+    $destroy: function (
+      data: UnitDestroyData,
+      callback: Callback,
+      id: string
+    ): void {
       unit.destroy()
+
+      callback()
     },
   }
 }

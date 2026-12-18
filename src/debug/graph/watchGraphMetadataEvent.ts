@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphSetMetadataData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphSetMetadataMomentData extends GraphSetMetadataData {}
@@ -33,9 +34,11 @@ export function watchGraphSetMetadataEvent(
     const data = stringifySetMetadataEventData(
       extractSetMetadataEventData(...args)
     )
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

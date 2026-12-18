@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { stringify } from '../../../../spec/stringify'
 import { System } from '../../../../system'
 import { $G } from '../../../../types/interface/async/$G'
@@ -46,7 +47,8 @@ export default class SetUnitPinData<T> extends Functional<I<T>, O<T>> {
         type,
         pinId: name,
         data: stringify(data),
-      })
+      },
+        NOOP)
     } catch (err) {
       fail(err.message)
 

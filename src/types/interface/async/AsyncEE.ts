@@ -8,8 +8,9 @@ import { $EE, $EE_C, $EE_G, $EE_R, $EE_W } from './$EE'
 
 export const AsyncEEGet = (emitter: EE): $EE_G => {
   return {
-    $eventNames(data: {}, callback) {
+    $eventNames(data: {}, callback: Callback<string[]>) {
       const eventNames = emitter.eventNames()
+
       callback(eventNames)
     },
   }
@@ -17,9 +18,14 @@ export const AsyncEEGet = (emitter: EE): $EE_G => {
 
 export const AsyncEECall = (emitter: EE): $EE_C => {
   return {
-    $emit({ event, data }: { event: string; data: any }, callback) {
+    $emit(
+      { event, data }: { event: string; data: any },
+      callback: Callback,
+      id?: string
+    ) {
       emitter.emit(event, data)
-      callback()
+
+      callback && callback()
     },
   }
 }

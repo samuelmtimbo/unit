@@ -10,7 +10,8 @@ export interface $TE_G {}
 export interface $TE_C {
   $encode(
     data: { opt: {}; text: string | ArrayBuffer },
-    callback: Callback<Uint8Array>
+    callback: Callback<Uint8Array>,
+    id: string,
   ): void
 }
 

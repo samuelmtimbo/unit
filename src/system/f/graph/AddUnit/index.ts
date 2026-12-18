@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { applyUnitDefaultIgnored } from '../../../../spec/fromSpec'
 import { System } from '../../../../system'
 import { $G } from '../../../../types/interface/async/$G'
@@ -54,7 +55,7 @@ export default class AddUnit<T> extends Functional<I<T>, O<T>> {
 
       applyUnitDefaultIgnored(bundle.unit, specs)
 
-      graph.$addUnit({ unitId: id, bundle })
+      graph.$addUnit({ unitId: id, bundle }, NOOP)
     } catch (err) {
       fail(err.message)
 

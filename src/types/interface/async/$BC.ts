@@ -10,7 +10,11 @@ export interface $BC_G {
 }
 
 export interface $BC_C {
-  $writeValue({ value }: { value: string }, callback: Callback<void>): void
+  $writeValue(
+    { value }: { value: string },
+    callback: Callback<void>,
+    id?: string,
+  ): void
 }
 
 export interface $BC_W {}

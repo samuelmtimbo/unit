@@ -1,6 +1,7 @@
 import { bundleSpec } from '../../../../../bundle'
 import { Done } from '../../../../../Class/Functional/Done'
 import { Holder } from '../../../../../Class/Holder'
+import { NOOP } from '../../../../../NOOP'
 import { getSpec } from '../../../../../spec/util'
 import { System } from '../../../../../system'
 import { GraphBundle } from '../../../../../types/GraphClass'
@@ -81,19 +82,22 @@ export default class Start extends Holder<I, O> {
       const pin = input[pinId]
 
       if (pin.data !== undefined) {
-        $graph.$setPinData({
-          type: 'input',
-          pinId,
-          data: pin.data,
-          lastData: undefined,
-        })
+        $graph.$setPinData(
+          {
+            type: 'input',
+            pinId,
+            data: pin.data,
+            lastData: undefined,
+          },
+          NOOP
+        )
       }
     }
 
     const graph = $wrap<$Graph>(this.__system, $graph, __)
 
     if (!paused) {
-      graph.$play({})
+      graph.$play({}, NOOP)
     }
 
     this._graph = graph
@@ -103,7 +107,7 @@ export default class Start extends Holder<I, O> {
 
   d() {
     if (this._graph) {
-      this._graph.$destroy({})
+      this._graph.$destroy({}, NOOP)
 
       this._graph = undefined
     }
@@ -114,7 +118,7 @@ export default class Start extends Holder<I, O> {
 
     // if (name === 'graph') {
     if (this._graph) {
-      this._graph.$destroy({})
+      this._graph.$destroy({}, NOOP)
 
       this._graph = undefined
     }

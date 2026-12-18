@@ -1,6 +1,7 @@
 import { Functional } from '../../../../../Class/Functional'
 import { Done } from '../../../../../Class/Functional/Done'
 import { Fail } from '../../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../../NOOP'
 import { System } from '../../../../../system'
 import { GraphBundle } from '../../../../../types/GraphClass'
 import { UnitBundleSpec } from '../../../../../types/UnitBundleSpec'
@@ -41,7 +42,7 @@ export default class AddUnitSpec<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$addUnit({ unitId: id, bundle: unit })
+      graph.$addUnit({ unitId: id, bundle: unit }, NOOP)
     } catch (err) {
       fail(err.message)
 

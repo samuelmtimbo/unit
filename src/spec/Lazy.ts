@@ -192,9 +192,9 @@ export function lazyFromSpec(
       this.__graph.act(action, fork, bubble, propagate)
     }
 
-    setFork(fork: boolean): void {
+    setFork(fork: boolean, ...extra: any[]): void {
       this._ensure()
-      this.__graph.setFork(fork)
+      this.__graph.setFork(fork, ...extra)
     }
 
     setName(name: string, ...extra: any[]): void {
@@ -889,19 +889,24 @@ export function lazyFromSpec(
       return this.__graph.removeUnit(unitId, ...extra)
     }
 
-    public addMerge = (mergeSpec: GraphMergeSpec, mergeId: string): void => {
+    public addMerge = (
+      mergeSpec: GraphMergeSpec,
+      mergeId: string,
+      ...extra: any[]
+    ): void => {
       this._ensure()
-      return this.__graph.addMerge(mergeSpec, mergeId)
+      return this.__graph.addMerge(mergeSpec, mergeId, ...extra)
     }
 
     public addPinToMerge = (
       mergeId: string,
       unitId: string,
       type: IO,
-      pinId: string
+      pinId: string,
+      ...extra: any[]
     ): void => {
       this._ensure()
-      return this.__graph.addPinToMerge(mergeId, unitId, type, pinId)
+      return this.__graph.addPinToMerge(mergeId, unitId, type, pinId, ...extra)
     }
 
     public removeMerge(mergeId: string): void {
@@ -913,10 +918,17 @@ export function lazyFromSpec(
       mergeId: string,
       unitId: string,
       type: IO,
-      pinId: string
+      pinId: string,
+      ...extra: any[]
     ) {
       this._ensure()
-      return this.__graph.removePinFromMerge(mergeId, unitId, type, pinId)
+      return this.__graph.removePinFromMerge(
+        mergeId,
+        unitId,
+        type,
+        pinId,
+        ...extra
+      )
     }
 
     public isPinMergedTo(
@@ -933,61 +945,107 @@ export function lazyFromSpec(
       unitId: string,
       type: IO,
       pinId: string,
-      constant: boolean
+      constant: boolean,
+      ...extra: any[]
     ) {
       this._ensure()
-      return this.__graph.setUnitPinConstant(unitId, type, pinId, constant)
+      return this.__graph.setUnitPinConstant(
+        unitId,
+        type,
+        pinId,
+        constant,
+        ...extra
+      )
     }
 
     public setUnitInputConstant(
       unitId: string,
       pinId: string,
-      constant: boolean
+      constant: boolean,
+      ...extra: any[]
     ) {
       this._ensure()
-      return this.__graph.setUnitInputConstant(unitId, pinId, constant)
+      return this.__graph.setUnitInputConstant(
+        unitId,
+        pinId,
+        constant,
+        ...extra
+      )
     }
 
     public setUnitOutputConstant(
       unitId: string,
       pinId: string,
-      constant: boolean
+      constant: boolean,
+      ...extra: any[]
     ) {
       this._ensure()
-      return this.__graph.setUnitOutputConstant(unitId, pinId, constant)
+      return this.__graph.setUnitOutputConstant(
+        unitId,
+        pinId,
+        constant,
+        ...extra
+      )
     }
 
     public setUnitInputIgnored(
       unitId: string,
       pinId: string,
-      ignored: boolean
+      ignored: boolean,
+      ...extra: any[]
     ): void {
       this._ensure()
-      return this.__graph.setUnitPinIgnored(unitId, 'input', pinId, ignored)
+      return this.__graph.setUnitPinIgnored(
+        unitId,
+        'input',
+        pinId,
+        ignored,
+        ...extra
+      )
     }
 
     public setUnitOutputIgnored(
       unitId: string,
       pinId: string,
-      ignored: boolean
+      ignored: boolean,
+      ...extra: any[]
     ): void {
       this._ensure()
-      return this.__graph.setUnitPinIgnored(unitId, 'output', pinId, ignored)
+      return this.__graph.setUnitPinIgnored(
+        unitId,
+        'output',
+        pinId,
+        ignored,
+        ...extra
+      )
     }
 
     public setUnitPinIgnored(
       unitId: string,
       type: IO,
       pinId: string,
-      ignored: boolean
+      ignored: boolean,
+      ...extra: any[]
     ): void {
       this._ensure()
-      return this.__graph.setUnitPinIgnored(unitId, type, pinId, ignored)
+      return this.__graph.setUnitPinIgnored(
+        unitId,
+        type,
+        pinId,
+        ignored,
+        ...extra
+      )
     }
 
-    public setUnitPinData(unitId: string, type: IO, pinId: string, data: any) {
+    public setUnitPinData(
+      unitId: string,
+      type: IO,
+      pinId: string,
+      data: any,
+      ...extra: any[]
+    ) {
       this._ensure()
-      return this.__graph.setUnitPinData(unitId, type, pinId, data)
+      return this.__graph.setUnitPinData(unitId, type, pinId, data, ...extra)
     }
 
     public setPlugData(
@@ -1020,9 +1078,14 @@ export function lazyFromSpec(
       this.__graph.setMetadata(path, data)
     }
 
-    public setUnitMetadata(unitId: string, path: string[], data: any): void {
+    public setUnitMetadata(
+      unitId: string,
+      path: string[],
+      data: any,
+      ...extra: any[]
+    ): void {
       this._ensure()
-      this.__graph.setUnitMetadata(unitId, path, data)
+      this.__graph.setUnitMetadata(unitId, path, data, ...extra)
     }
 
     public setUnitPinMetadata(
@@ -1030,10 +1093,11 @@ export function lazyFromSpec(
       type: IO,
       pinId: string,
       path: string[],
-      data: any
+      data: any,
+      ...extra: any[]
     ): void {
       this._ensure()
-      this.__graph.setUnitPinMetadata(unitId, type, pinId, path, data)
+      this.__graph.setUnitPinMetadata(unitId, type, pinId, path, data, ...extra)
     }
 
     public setPinMetadata(

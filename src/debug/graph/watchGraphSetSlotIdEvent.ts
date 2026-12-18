@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphSetSlotIdData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphSetSlotIdMomentData extends GraphSetSlotIdData {}
@@ -39,9 +40,11 @@ export function watchGraphSetSlotIdEvent(
 ): () => void {
   const listener = (...args: G_EE['set_slot_id']) => {
     const data = stringifySetSlotIdEventData(extractSetSlotIdEventData(...args))
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

@@ -3,6 +3,7 @@ import { GraphRemoveMergeData } from '../../Class/Graph/interface'
 import Merge from '../../Class/Merge'
 import { GraphMergeSpec } from '../../types/GraphMergeSpec'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphRemoveMergeMomentData extends GraphRemoveMergeData {}
@@ -14,7 +15,8 @@ export function extractRemoveMergeEventData(
   mergeId: string,
   mergeSpec: GraphMergeSpec,
   merge: Merge,
-  path: string[]
+  path: string[],
+  id: string
 ): GraphRemoveMergeMoment['data'] {
   return {
     mergeId,
@@ -38,9 +40,11 @@ export function watchGraphRemoveMergeEvent(
     const data = stringifyRemoveMergeEventData(
       extractRemoveMergeEventData(...args)
     )
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

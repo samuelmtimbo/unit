@@ -15,6 +15,7 @@ export function watchPinEvent<T>(
     }
 
     callback({
+      id: '',
       event,
       data: {
         data,

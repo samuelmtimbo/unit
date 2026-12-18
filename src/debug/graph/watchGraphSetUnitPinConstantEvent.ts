@@ -3,6 +3,7 @@ import { Graph } from '../../Class/Graph'
 import { GraphSetUnitPinConstantData } from '../../Class/Graph/interface'
 import { stringify } from '../../spec/stringify'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphSetUnitPinConstantMomentData
@@ -54,9 +55,11 @@ export function watchGraphSetUnitPinConstant(
     const data = stringifySetUnitPinConstantEventData(
       extractSetUnitPinConstantEventData(...args)
     )
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

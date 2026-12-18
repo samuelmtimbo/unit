@@ -79,17 +79,21 @@ export interface $U_G {
 }
 
 export interface $U_C {
-  $play(data: UnitPlayData): void
-  $pause(data: UnitPauseData): void
-  $push(data: UnitPushData): void
-  $pullInput(data: UnitPullInputData): void
-  $takeInput(data: UnitTakeInputData): void
-  $takeErr(data: UnitTakeErrData): void
-  $setPinData(data: UnitSetPinDataData): void
-  $removePinData(data: UnitRemovePinDataData): void
-  $reset(data: UnitResetData): void
-  $restore(data: UnitRestoreData): void
-  $destroy(data: UnitDestroyData): void
+  $play(data: UnitPlayData, callback: Callback, id?: string): void
+  $pause(data: UnitPauseData, callback: Callback, id?: string): void
+  $push(data: UnitPushData, callback: Callback, id?: string): void
+  $pullInput(data: UnitPullInputData, callback: Callback, id?: string): void
+  $takeInput(data: UnitTakeInputData, callback: Callback, id?: string): void
+  $takeErr(data: UnitTakeErrData, callback: Callback, id?: string): void
+  $setPinData(data: UnitSetPinDataData, callback: Callback, id?: string): void
+  $removePinData(
+    data: UnitRemovePinDataData,
+    id: string,
+    callback: Callback
+  ): void
+  $reset(data: UnitResetData, callback: Callback, id?: string): void
+  $restore(data: UnitRestoreData, callback: Callback, id?: string): void
+  $destroy(data: UnitDestroyData, callback: Callback, id?: string): void
 }
 
 export interface $U_W {

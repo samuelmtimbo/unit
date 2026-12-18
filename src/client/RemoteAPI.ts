@@ -4,7 +4,7 @@ import { Unlisten } from '../types/Unlisten'
 import { MethodType } from './method'
 
 type Get = (data: any, callback: Callback<any>) => void
-type Call = (data: any, callback: Callback<any>) => void
+type Call = (data: any, callback: Callback<any>, id: string) => void
 type Watch = (data: any, callback: Callback<any>) => Unlisten
 
 export interface RemoteAPI {
@@ -17,4 +17,6 @@ export interface RemoteAPI {
 export type RemoteAPIData = {
   type: MethodType | 'unwatch' | 'ref_exec'
   data: any
+  id: string
+  call: string
 }

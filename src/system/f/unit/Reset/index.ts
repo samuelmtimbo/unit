@@ -1,5 +1,6 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
+import { NOOP } from '../../../../NOOP'
 import { System } from '../../../../system'
 import { $U } from '../../../../types/interface/async/$U'
 import { Async } from '../../../../types/interface/async/Async'
@@ -34,7 +35,7 @@ export default class Reset<T> extends Functional<I<T>, O<T>> {
   f({ unit }: I<T>, done: Done<O<T>>): void {
     unit = Async(unit, ['U'], this.__system.async)
 
-    unit.$reset({})
+    unit.$reset({}, NOOP)
 
     done(undefined)
   }

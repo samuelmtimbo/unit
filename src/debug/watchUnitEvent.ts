@@ -31,6 +31,7 @@ export function watchUnitEvent(
   const listener = (data) => {
     callback({
       type: 'unit',
+      id: '',
       event,
       data,
     } as UnitMoment)
@@ -48,6 +49,7 @@ export function watchUnitRenamePinEvent(
 ): () => void {
   const listener = (name: string, newName: string) => {
     callback({
+      id: '',
       event,
       data: {
         name,
@@ -125,6 +127,7 @@ export function watchComponentAppendEvent(
 
     callback({
       type: 'component',
+      id: '',
       event,
       data: { bundle },
     })
@@ -154,6 +157,7 @@ export function watchComponentAppendChildrenEvent(
 
     callback({
       type: 'component',
+      id: '',
       event,
       data: { bundles },
     })
@@ -176,6 +180,7 @@ export function watchComponentRemoveChildEvent(
 
     callback({
       type: 'component',
+      id: '',
       event,
       data: { at },
     })
@@ -205,6 +210,7 @@ export function watchComponentSetSlotEvent(
 
     callback({
       type: 'component',
+      id: '',
       event,
       data: { subComponentId, slotName },
     })

@@ -1,6 +1,7 @@
 import { Graph } from '../../Class/Graph'
 import { GraphCoverPinData } from '../../Class/Graph/interface'
 import { G_EE } from '../../types/interface/G'
+import { last } from '../../util/array'
 import { GraphMoment } from '../GraphMoment'
 
 export interface GraphCoverPinEventData extends GraphCoverPinData {
@@ -33,9 +34,11 @@ export function watchGraphCoverPinEvent(
 ): () => void {
   const listener = (...args: G_EE['cover_pin']) => {
     const data = stringifyCoverPinEventData(extractCoverPinEventData(...args))
+    const id = last(args) as string
 
     callback({
       type: 'graph',
+      id,
       event,
       data,
     })

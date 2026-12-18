@@ -1,6 +1,7 @@
 import { Functional } from '../../../../Class/Functional'
 import { Done } from '../../../../Class/Functional/Done'
 import { Fail } from '../../../../Class/Functional/Fail'
+import { NOOP } from '../../../../NOOP'
 import { System } from '../../../../system'
 import { $G } from '../../../../types/interface/async/$G'
 import { Async } from '../../../../types/interface/async/Async'
@@ -44,7 +45,7 @@ export default class AddPinToMerge<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$addPinToMerge({ mergeId, unitId, type, pinId })
+      graph.$addPinToMerge({ mergeId, unitId, type, pinId }, NOOP)
     } catch (err) {
       fail(err.message)
 

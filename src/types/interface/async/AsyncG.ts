@@ -20,6 +20,7 @@ import {
   GraphRemovePinFromMergeData,
   GraphRemoveUnitData,
   GraphRemoveUnitPinDataData,
+  GraphReorderSubComponentData,
   GraphSetForkData,
   GraphSetMergeDataData,
   GraphSetMetadataData,
@@ -91,6 +92,7 @@ function call(
   method: string,
   fork: boolean,
   bubble: boolean,
+  id: string,
   ...args: any[]
 ) {
   const { global } = graph.__system
@@ -98,7 +100,7 @@ function call(
   let result: any
 
   if (fork) {
-    result = graph[method].call(graph, ...args, fork, bubble)
+    result = graph[method].call(graph, ...args, fork, bubble, id)
   } else {
     const all = { ...global.graph[graph.id] }
 
@@ -108,7 +110,7 @@ function call(
 
     const spec_ = clone(spec)
 
-    result = graph[method].call(graph, ...args, fork, bubble)
+    result = graph[method].call(graph, ...args, fork, bubble, id)
 
     for (const globalId in all) {
       const sibling = all[globalId] as Graph
@@ -237,25 +239,45 @@ export const AsyncGGet = (graph: Graph): $G_G => {
 
 export const AsyncGCall = (graph: Graph): $G_C => {
   const obj: $G_C = {
-    $setUnitId({
-      unitId,
-      newUnitId,
-      name,
-      specId,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitIdData): void {
-      call(graph, 'setUnitId', fork, bubble, unitId, newUnitId, name, specId)
+    $setUnitId(
+      {
+        unitId,
+        newUnitId,
+        name,
+        specId,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitIdData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(
+        graph,
+        'setUnitId',
+        fork,
+        bubble,
+        id,
+        unitId,
+        newUnitId,
+        name,
+        specId
+      )
+
+      callback && callback()
     },
 
-    $setUnitPinData({
-      unitId,
-      pinId,
-      type,
-      data,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitPinDataData): void {
+    $setUnitPinData(
+      {
+        unitId,
+        pinId,
+        type,
+        data,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitPinDataData,
+      callback: Callback,
+      id: string
+    ): void {
       const { specs, classes } = graph.__system
 
       data = evaluate(data, specs, classes)
@@ -265,6 +287,7 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         'setUnitPinData',
         fork,
         bubble,
+        id,
         unitId,
         type,
         pinId,
@@ -272,34 +295,47 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $removeUnitPinData({
-      unitId,
-      type,
-      pinId,
-      fork = true,
-      bubble = true,
-    }: GraphRemoveUnitPinDataData): void {
+    $removeUnitPinData(
+      {
+        unitId,
+        type,
+        pinId,
+        fork = true,
+        bubble = true,
+      }: GraphRemoveUnitPinDataData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'removeUnitPinData',
         fork,
         bubble,
+        id,
         unitId,
         type,
         pinId,
         undefined
       )
+
+      callback && callback()
     },
 
-    $addUnit({
-      unitId,
-      bundle,
-      parentId,
-      fork = true,
-      bubble = true,
-    }: GraphAddUnitData): void {
+    $addUnit(
+      {
+        unitId,
+        bundle,
+        parentId,
+        fork = true,
+        bubble = true,
+      }: GraphAddUnitData,
+      callback: Callback,
+      id: string
+    ): void {
       const { specs, classes } = graph.__system
 
       const {
@@ -313,39 +349,48 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         'addUnitSpec',
         fork,
         bubble,
+        id,
         unitId,
         bundle,
         parentId,
         undefined
       )
+
+      callback && callback()
     },
 
-    $removeUnit({
-      unitId,
-      take,
-      fork = true,
-      bubble = true,
-    }: GraphRemoveUnitData) {
+    $removeUnit(
+      { unitId, take, fork = true, bubble = true }: GraphRemoveUnitData,
+      callback: Callback,
+      id: string
+    ) {
       call(
         graph,
         'removeUnit',
         fork,
         bubble,
+        id,
         unitId,
         undefined,
         take,
         undefined
       )
+
+      callback && callback()
     },
 
-    $exposePinSet({
-      type,
-      pinId,
-      pinSpec,
-      data,
-      fork = true,
-      bubble = true,
-    }: GraphExposePinSetData) {
+    $exposePinSet(
+      {
+        type,
+        pinId,
+        pinSpec,
+        data,
+        fork = true,
+        bubble = true,
+      }: GraphExposePinSetData,
+      callback: Callback,
+      id: string
+    ) {
       const data_ =
         data && evaluate(data, graph.__system.specs, graph.__system.classes)
 
@@ -354,6 +399,7 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         'exposePinSet',
         fork,
         bubble,
+        id,
         type,
         pinId,
         pinSpec,
@@ -361,40 +407,49 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $coverPinSet({
-      type,
-      pinId,
-      fork = true,
-      bubble = true,
-    }: GraphCoverPinSetData) {
+    $coverPinSet(
+      { type, pinId, fork = true, bubble = true }: GraphCoverPinSetData,
+      callback: Callback,
+      id: string
+    ) {
       call(
         graph,
         'coverPinSet',
         fork,
         bubble,
+        id,
         type,
         pinId,
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $exposePin({
-      type,
-      pinId,
-      subPinId,
-      subPinSpec,
-      pinSpec,
-      fork = true,
-      bubble = true,
-    }: GraphExposePinData) {
+    $exposePin(
+      {
+        type,
+        pinId,
+        subPinId,
+        subPinSpec,
+        pinSpec,
+        fork = true,
+        bubble = true,
+      }: GraphExposePinData,
+      callback: Callback,
+      id: string
+    ) {
       call(
         graph,
         'exposePin',
         fork,
         bubble,
+        id,
         type,
         pinId,
         subPinId,
@@ -403,31 +458,38 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $coverPin({
-      type,
-      pinId,
-      subPinId,
-      fork = true,
-      bubble = true,
-    }: GraphCoverPinData) {
-      call(graph, 'coverPin', fork, bubble, type, pinId, subPinId)
+    $coverPin(
+      { type, pinId, subPinId, fork = true, bubble = true }: GraphCoverPinData,
+      callback: Callback,
+      id: string
+    ) {
+      call(graph, 'coverPin', fork, bubble, id, type, pinId, subPinId)
+
+      callback && callback()
     },
 
-    $plugPin({
-      type,
-      pinId,
-      subPinId,
-      subPinSpec,
-      fork = true,
-      bubble = true,
-    }: GraphPlugPinData) {
+    $plugPin(
+      {
+        type,
+        pinId,
+        subPinId,
+        subPinSpec,
+        fork = true,
+        bubble = true,
+      }: GraphPlugPinData,
+      callback: Callback,
+      id: string
+    ) {
       call(
         graph,
         'plugPin',
         fork,
         bubble,
+        id,
         type,
         pinId,
         subPinId,
@@ -436,27 +498,50 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $unplugPin({
-      type,
-      pinId,
-      subPinId,
-      take,
-      fork = true,
-      bubble = true,
-    }: GraphUnplugPinData) {
-      call(graph, 'unplugPin', fork, bubble, type, pinId, subPinId, true, take)
+    $unplugPin(
+      {
+        type,
+        pinId,
+        subPinId,
+        take,
+        fork = true,
+        bubble = true,
+      }: GraphUnplugPinData,
+      callback: Callback,
+      id: string
+    ) {
+      call(
+        graph,
+        'unplugPin',
+        fork,
+        bubble,
+        id,
+        type,
+        pinId,
+        subPinId,
+        true,
+        take
+      )
+
+      callback && callback()
     },
 
-    $exposeUnitPinSet({
-      unitId,
-      type,
-      pinId,
-      pinSpec,
-      fork = true,
-      bubble = true,
-    }: GraphExposeUnitPinSetData) {
+    $exposeUnitPinSet(
+      {
+        unitId,
+        type,
+        pinId,
+        pinSpec,
+        fork = true,
+        bubble = true,
+      }: GraphExposeUnitPinSetData,
+      callback: Callback,
+      id: string
+    ) {
       const unit = graph.getUnit(unitId) as Graph
 
       call(
@@ -464,6 +549,7 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         'exposePinSet',
         fork,
         bubble,
+        id,
         type,
         pinId,
         pinSpec,
@@ -471,156 +557,230 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $coverUnitPinSet({
-      unitId,
-      type,
-      pinId,
-      fork = true,
-      bubble = true,
-    }: GraphCoverUnitPinSetData) {
+    $coverUnitPinSet(
+      {
+        unitId,
+        type,
+        pinId,
+        fork = true,
+        bubble = true,
+      }: GraphCoverUnitPinSetData,
+      callback: Callback,
+      id: string
+    ) {
       const unit = graph.getUnit(unitId) as Graph
 
-      call(unit, 'coverPinSet', fork, bubble, type, pinId)
+      call(unit, 'coverPinSet', fork, bubble, id, type, pinId)
+
+      callback && callback()
     },
 
-    $setPinSetId({
-      type,
-      pinId,
-      newPinId,
-      fork = true,
-      bubble = true,
-    }: GraphSetPinSetIdData): void {
-      call(graph, 'setPinSetId', fork, bubble, type, pinId, newPinId, undefined)
+    $setPinSetId(
+      {
+        type,
+        pinId,
+        newPinId,
+        fork = true,
+        bubble = true,
+      }: GraphSetPinSetIdData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(
+        graph,
+        'setPinSetId',
+        fork,
+        bubble,
+        id,
+        type,
+        pinId,
+        newPinId,
+        undefined
+      )
+
+      callback && callback()
     },
 
-    $setPinSetFunctional({
-      type,
-      pinId,
-      functional,
-      fork = true,
-      bubble = true,
-    }: GraphSetPinSetFunctionalData) {
-      call(graph, 'setPinSetFunctional', fork, bubble, type, pinId, functional)
+    $setPinSetFunctional(
+      {
+        type,
+        pinId,
+        functional,
+        fork = true,
+        bubble = true,
+      }: GraphSetPinSetFunctionalData,
+      callback: Callback,
+      id: string
+    ) {
+      call(
+        graph,
+        'setPinSetFunctional',
+        fork,
+        bubble,
+        id,
+        type,
+        pinId,
+        functional
+      )
+
+      callback && callback()
     },
 
-    $setUnitPinConstant({
-      unitId,
-      type,
-      pinId,
-      constant,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitPinConstantData): void {
+    $setUnitPinConstant(
+      {
+        unitId,
+        type,
+        pinId,
+        constant,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitPinConstantData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'setUnitPinConstant',
         fork,
         bubble,
+        id,
         unitId,
         type,
         pinId,
         constant,
         true
       )
+
+      callback && callback()
     },
 
-    $setUnitPinIgnored({
-      unitId,
-      type,
-      pinId,
-      ignored,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitPinIgnoredData): void {
+    $setUnitPinIgnored(
+      {
+        unitId,
+        type,
+        pinId,
+        ignored,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitPinIgnoredData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'setUnitPinIgnored',
         fork,
         bubble,
+        id,
         unitId,
         type,
         pinId,
         ignored
       )
+
+      callback && callback()
     },
 
-    $setUnitPinSetId({
-      unitId,
-      type,
-      pinId,
-      newPinId,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitPinSetIdData): void {
+    $setUnitPinSetId(
+      {
+        unitId,
+        type,
+        pinId,
+        newPinId,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitPinSetIdData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'setUnitPinSetId',
         fork,
         bubble,
+        id,
         unitId,
         type,
         pinId,
         newPinId
       )
+
+      callback && callback()
     },
 
-    $setPlugData({
-      type,
-      pinId,
-      subPinId,
-      data,
-      fork = true,
-      bubble = true,
-    }: GraphSetPlugDataData) {
+    $setPlugData(
+      {
+        type,
+        pinId,
+        subPinId,
+        data,
+        fork = true,
+        bubble = true,
+      }: GraphSetPlugDataData,
+      callback: Callback,
+      id: string
+    ) {
       const { specs, classes } = graph.__system
 
       const _data = evaluate(data, specs, classes)
 
-      call(graph, 'setPlugData', fork, bubble, type, pinId, subPinId, _data)
+      call(graph, 'setPlugData', fork, bubble, id, type, pinId, subPinId, _data)
+
+      callback && callback()
     },
 
-    $addMerge({
-      mergeId,
-      mergeSpec,
-      fork = true,
-      bubble = true,
-    }: GraphAddMergeData) {
+    $addMerge(
+      { mergeId, mergeSpec, fork = true, bubble = true }: GraphAddMergeData,
+      callback: Callback,
+      id: string
+    ) {
       call(
         graph,
         'addMerge',
         fork,
         bubble,
+        id,
         mergeSpec,
         mergeId,
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $removeMerge({
-      mergeId,
-      take,
-      fork = true,
-      bubble = true,
-    }: GraphRemoveMergeData) {
-      call(graph, 'removeMerge', fork, bubble, mergeId, undefined, take)
+    $removeMerge(
+      { mergeId, take, fork = true, bubble = true }: GraphRemoveMergeData,
+      callback: Callback,
+      id: string
+    ) {
+      call(graph, 'removeMerge', fork, bubble, id, mergeId, undefined, take)
+
+      callback && callback()
     },
 
-    $addPinToMerge({
-      mergeId,
-      unitId,
-      type,
-      pinId,
-      fork = true,
-      bubble = true,
-    }: GraphAddPinToMergeData): void {
+    $addPinToMerge(
+      {
+        mergeId,
+        unitId,
+        type,
+        pinId,
+        fork = true,
+        bubble = true,
+      }: GraphAddPinToMergeData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'addPinToMerge',
         fork,
         bubble,
+        id,
         mergeId,
         unitId,
         type,
@@ -628,22 +788,29 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         undefined,
         undefined
       )
+
+      callback && callback()
     },
 
-    $removePinFromMerge({
-      mergeId,
-      unitId,
-      type,
-      pinId,
-      take,
-      fork = true,
-      bubble = true,
-    }: GraphRemovePinFromMergeData): void {
+    $removePinFromMerge(
+      {
+        mergeId,
+        unitId,
+        type,
+        pinId,
+        take,
+        fork = true,
+        bubble = true,
+      }: GraphRemovePinFromMergeData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'removePinFromMerge',
         fork,
         bubble,
+        id,
         mergeId,
         unitId,
         type,
@@ -651,98 +818,140 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         true,
         take
       )
+
+      callback && callback()
     },
 
-    $setMetadata({
-      path_,
-      value,
-      fork = true,
-      bubble = true,
-    }: GraphSetMetadataData): void {
-      call(graph, 'setMetadata', fork, bubble, path_, value)
+    $setMetadata(
+      { path_, value, fork = true, bubble = true }: GraphSetMetadataData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(graph, 'setMetadata', fork, bubble, id, path_, value)
+
+      callback && callback()
     },
 
-    $setUnitMetadata({
-      unitId,
-      path_,
-      value,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitMetadataData): void {
-      call(graph, 'setUnitMetadata', fork, bubble, unitId, path_, value)
+    $setUnitMetadata(
+      {
+        unitId,
+        path_,
+        value,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitMetadataData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(graph, 'setUnitMetadata', fork, bubble, id, unitId, path_, value)
+
+      callback && callback()
     },
 
-    $setUnitPinMetadata({
-      unitId,
-      type,
-      pinId,
-      path_,
-      value,
-      fork = true,
-      bubble = true,
-    }: GraphSetUnitPinMetadataData): void {
+    $setUnitPinMetadata(
+      {
+        unitId,
+        type,
+        pinId,
+        path_,
+        value,
+        fork = true,
+        bubble = true,
+      }: GraphSetUnitPinMetadataData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'setUnitPinMetadata',
         fork,
         bubble,
+        id,
         unitId,
         type,
         pinId,
         path_,
         value
       )
+
+      callback && callback()
     },
 
-    $setPinMetadata({
-      type,
-      pinId,
-      path_,
-      value,
-      fork = true,
-      bubble = true,
-    }: GraphSetPinMetadataData): void {
-      call(graph, 'setPinMetadata', fork, bubble, type, pinId, path_, value)
+    $setPinMetadata(
+      {
+        type,
+        pinId,
+        path_,
+        value,
+        fork = true,
+        bubble = true,
+      }: GraphSetPinMetadataData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(graph, 'setPinMetadata', fork, bubble, id, type, pinId, path_, value)
+
+      callback && callback()
     },
 
-    $reorderSubComponent({
-      parentId,
-      childId,
-      to,
-      fork = true,
-      bubble = true,
-    }: {
-      parentId: string | null
-      childId: string
-      to: number
-      fork?: boolean
-      bubble?: boolean
-    }) {
-      call(graph, 'reorderSubComponent', fork, bubble, parentId, childId, to)
+    $reorderSubComponent(
+      {
+        parentId,
+        childId,
+        to,
+        fork = true,
+        bubble = true,
+      }: GraphReorderSubComponentData,
+      callback: Callback,
+      id: string
+    ) {
+      call(
+        graph,
+        'reorderSubComponent',
+        fork,
+        bubble,
+        id,
+        parentId,
+        childId,
+        to
+      )
+
+      callback && callback()
     },
 
-    $moveSubComponentRoot({
-      parentId,
-      children,
-      slotMap,
-      index,
-      fork = true,
-      bubble = true,
-    }: GraphMoveSubComponentRootData): void {
+    $moveSubComponentRoot(
+      {
+        parentId,
+        children,
+        slotMap,
+        index,
+        fork = true,
+        bubble = true,
+      }: GraphMoveSubComponentRootData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'moveSubComponentRoot',
         fork,
         bubble,
+        id,
         parentId,
         children,
         slotMap,
         index,
         undefined
       )
+
+      callback && callback()
     },
 
-    $moveSubgraphInto(data: GraphMoveSubGraphIntoData): void {
+    $moveSubgraphInto(
+      data: GraphMoveSubGraphIntoData,
+      callback: Callback,
+      id: string
+    ): void {
       const { specs, classes } = graph.__system
 
       evalMoveSubgraph(specs, classes, data)
@@ -761,14 +970,21 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         'moveSubgraphInto',
         fork,
         bubble,
+        id,
         selection,
         graphId,
         moves,
         mapping
       )
+
+      callback && callback()
     },
 
-    $moveSubgraphOutOf(data: GraphMoveSubGraphIntoData): void {
+    $moveSubgraphOutOf(
+      data: GraphMoveSubGraphIntoData,
+      callback: Callback,
+      id: string
+    ): void {
       const { specs, classes } = graph.__system
 
       evalMoveSubgraph(specs, classes, data)
@@ -787,24 +1003,33 @@ export const AsyncGCall = (graph: Graph): $G_C => {
         'moveSubgraphOutOf',
         fork,
         bubble,
+        id,
         selection,
         graphId,
         moves,
         mapping
       )
+
+      callback && callback()
     },
 
-    $bulkEdit(data: GraphBulkEditData) {
+    $bulkEdit(data: GraphBulkEditData, callback: Callback, id: string) {
       const { specs, classes } = graph.__system
 
       evalBulkEdit(specs, classes, data)
 
       const { actions, fork = true, bubble = true } = data
 
-      call(graph, 'bulkEdit', fork, bubble, actions, undefined)
+      call(graph, 'bulkEdit', fork, bubble, id, actions, undefined)
+
+      callback && callback()
     },
 
-    $setMergeData({ mergeId, data }: GraphSetMergeDataData): void {
+    $setMergeData(
+      { mergeId, data }: GraphSetMergeDataData,
+      callback: Callback,
+      id: string
+    ): void {
       const system = graph.__system
 
       const { specs, classes } = system
@@ -812,45 +1037,78 @@ export const AsyncGCall = (graph: Graph): $G_C => {
       const _data = evaluate(data, specs, classes)
 
       graph.setMergeData(mergeId, _data)
+
+      callback && callback()
     },
 
-    $removeMergeData({ mergeId }: GraphRemoveMergeDataData): void {
+    $removeMergeData(
+      { mergeId }: GraphRemoveMergeDataData,
+      callback: Callback,
+      id: string
+    ): void {
       graph.removeMergeData(mergeId)
+
+      callback && callback()
     },
 
-    $takeUnitErr({ unitId }: GraphTakeUnitErrData): void {
+    $takeUnitErr(
+      { unitId }: GraphTakeUnitErrData,
+      callback: Callback,
+      id: string
+    ): void {
       graph.takeUnitErr(unitId)
+
+      callback && callback()
     },
 
-    $setPinSetDefaultIgnored({
-      type,
-      pinId,
-      defaultIgnored,
-      fork,
-      bubble,
-    }: GraphSetPinSetDefaultIgnoredData): void {
+    $setPinSetDefaultIgnored(
+      {
+        type,
+        pinId,
+        defaultIgnored,
+        fork,
+        bubble,
+      }: GraphSetPinSetDefaultIgnoredData,
+      callback: Callback,
+      id: string
+    ): void {
       call(
         graph,
         'setPinSetDefaultIgnored',
         fork,
         bubble,
+        id,
         type,
         pinId,
         defaultIgnored
       )
+
+      callback && callback()
     },
 
-    $setFork: function ({ fork }: GraphSetForkData): void {
-      call(graph, 'setFork', undefined, undefined, fork)
+    $setFork: function (
+      { fork }: GraphSetForkData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(graph, 'setFork', undefined, undefined, id, fork)
+
+      callback && callback()
     },
 
-    $setSlotId: function ({
-      subComponentId,
-      slotName,
-      fork = true,
-      bubble = true,
-    }: GraphSetSlotIdData): void {
-      call(graph, 'setSlotId', fork, bubble, subComponentId, slotName)
+    $setSlotId: function (
+      {
+        subComponentId,
+        slotName,
+        fork = true,
+        bubble = true,
+      }: GraphSetSlotIdData,
+      callback: Callback,
+      id: string
+    ): void {
+      call(graph, 'setSlotId', fork, bubble, id, subComponentId, slotName)
+
+      callback && callback()
     },
   }
 
@@ -1022,7 +1280,11 @@ export function evalMoveSubgraph(
   })
 }
 
-export function stringifyBulkEdit(data: GraphBulkEditData) {
+export function stringifyBulkEdit(
+  data: GraphBulkEditData,
+  callback: Callback,
+  id: string
+) {
   data.actions = stringifyBulkEditActions(data.actions)
 }
 

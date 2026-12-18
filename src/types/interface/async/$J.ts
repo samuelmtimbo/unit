@@ -15,12 +15,21 @@ export interface $J_G {
 }
 
 export interface $J_C {
-  $set(data: { name: string; data: any }, callback: Callback<any>): void
-  $delete(data: { name: string }, callback: Callback<any>): void
-  $deepSet(data: { path: string[]; data: any }, callback: Callback<any>): void
+  $set(
+    data: { name: string; data: any },
+    callback: Callback<any>,
+    id?: string
+  ): void
+  $delete(data: { name: string }, callback: Callback<any>, id: string): void
+  $deepSet(
+    data: { path: string[]; data: any },
+    callback: Callback<any>,
+    id?: string
+  ): void
   $deepDelete(
     data: { name: string; path: string[] },
-    callback: Callback<any>
+    callback: Callback<any>,
+    id?: string
   ): void
 }
 
