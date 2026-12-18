@@ -53,7 +53,9 @@ export class EventEmitter_<
     this.__listeners[event] = this.__listeners[event] || []
     this.__listeners[event].unshift(listener)
 
-    this.emit('listen', { event })
+    if (this.__listeners[event].length === 1) {
+      this.emit('listen', { event })
+    }
 
     return () => {
       this._removeListener(event, listener)
@@ -74,7 +76,9 @@ export class EventEmitter_<
     this.__listeners[event] = this.__listeners[event] || []
     this.__listeners[event].push(listener)
 
-    this.emit('listen', { event })
+    if (this.__listeners[event].length === 1) {
+      this.emit('listen', { event })
+    }
 
     return () => {
       this._removeListener(event, listener)
