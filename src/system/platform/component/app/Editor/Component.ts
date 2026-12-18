@@ -1733,7 +1733,7 @@ export default class Editor extends Element<HTMLDivElement, Props> {
   )
 
   private _on_fullwindow = (fullwindow: boolean) => {
-    this._set('fullwidnow', fullwindow)
+    this._set('fullwindow', fullwindow)
   }
 
   private _set = (name: string, value: any) => {
