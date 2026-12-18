@@ -200,4 +200,11 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
 
     setParent(this.$$context, null)
   }
+
+  onPropChanged(prop: any, current: any, prev: any): void {
+    if (prop === 'style') {
+      this._refresh_sub_context_theme()
+      this._refresh_sub_context_color()
+    }
+  }
 }

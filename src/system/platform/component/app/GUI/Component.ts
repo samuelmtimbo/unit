@@ -26,7 +26,6 @@ import { Unlisten } from '../../../../../types/Unlisten'
 import { ID_SWITCH } from '../../../../_ids'
 import Div from '../../Div/Component'
 import Frame from '../../Frame/Component'
-import Parent from '../../Parent/Component'
 import Color from '../../value/Color/Component'
 import Cabinet from '../Cabinet/Component'
 import IconButton from '../IconButton/Component'
@@ -324,7 +323,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     )
     this._background = background
 
-    const main = new Parent(
+    const main = new Frame(
       {
         className: 'gui-main',
         style: {},
@@ -573,6 +572,10 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   private _refresh_color = (): void => {
     const color = this._get_color()
     const backgroundColor = this._control_background_color()
+
+    mergePropStyle(this._main, {
+      color,
+    })
 
     mergePropStyle(this._cabinet, {
       backgroundColor,
