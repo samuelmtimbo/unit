@@ -32,7 +32,7 @@ export function stringifySetPinMetadataEventData(
 export function watchGraphSetPinMetadataEvent(
   event: 'set_pin_metadata',
   graph: Graph,
-  callback: (moment) => void
+  callback: (moment: GraphSetPinMetadataMoment) => void
 ): () => void {
   const listener = (...args: G_EE['set_pin_metadata']) => {
     const data = stringifySetPinMetadataEventData(

@@ -13,7 +13,7 @@ export interface $BC_C {
   $writeValue(
     { value }: { value: string },
     callback: Callback<void>,
-    id?: string,
+    id?: string
   ): void
 }
 

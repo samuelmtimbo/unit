@@ -42,13 +42,15 @@ export default class SetUnitPinData<T> extends Functional<I<T>, O<T>> {
     graph = Async(graph, ['G'], this.__system.async)
 
     try {
-      graph.$setUnitPinData({
-        unitId: id,
-        type,
-        pinId: name,
-        data: stringify(data),
-      },
-        NOOP)
+      graph.$setUnitPinData(
+        {
+          unitId: id,
+          type,
+          pinId: name,
+          data: stringify(data),
+        },
+        NOOP
+      )
     } catch (err) {
       fail(err.message)
 
