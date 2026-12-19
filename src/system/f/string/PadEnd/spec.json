@@ -1,0 +1,27 @@
+{
+  "name": "pad end",
+  "inputs": {
+    "str": {
+      "type": "string"
+    },
+    "length": {
+      "type": "number"
+    },
+    "fill": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "str": {
+      "type": "string"
+    }
+  },
+  "metadata": {
+    "icon": "tilde",
+    "description": "fill input `str` end with `fill` until it has given `length`",
+    "tags": ["f", "string"]
+  },
+  "id": "bcda5c8a-710c-4cc4-ae32-ab09a4f291c2",
+  "base": true,
+  "type": "`U`"
+}
