@@ -3498,7 +3498,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       this._branch
     )
 
-    this.addUnit(unitId, unit, bundle, parentId, emit, fork, bubble)
+    this.addUnit(unitId, unit, bundle, parentId, emit, fork, bubble, id)
 
     return unit
   }
