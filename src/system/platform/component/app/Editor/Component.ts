@@ -61604,8 +61604,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   private _refresh_color = (): void => {
-    console.log('Graph', '_refresh_color')
-
     const { parent } = this.$props
 
     const color = this._color()
