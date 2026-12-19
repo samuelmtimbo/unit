@@ -1,0 +1,28 @@
+{
+  "name": "svg title",
+  "inputs": {
+    "style": {
+      "type": "object",
+      "optional": true
+    },
+    "attr": {
+      "type": "object",
+      "optional": true,
+      "defaultIgnored": true
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "square",
+    "description": "SVG title",
+    "tags": ["platform", "component", "svg"]
+  },
+  "id": "99700f63-2bc7-404a-9c01-868646f62b86",
+  "base": true,
+  "component": {
+    "defaultWidth": 120,
+    "defaultHeight": 120
+  },
+  "type": "`U`&`C`&`V`&`J`",
+  "render": true
+}
