@@ -1,3 +1,6 @@
+import { NOOP } from '@_unit/unit/NOOP'
+import { $G } from '@_unit/unit/types/interface/async/$G'
+import { $U } from '@_unit/unit/types/interface/async/$U'
 import { $ } from '../../../../../Class/$'
 import { Element_ } from '../../../../../Class/Element'
 import { Graph } from '../../../../../Class/Graph'
@@ -177,7 +180,7 @@ export default class Editor<T> extends Element_<I<T>, O<T>> {
       })
 
       if (this._input.graph.embodied()) {
-        data.$play()
+        ;(data as $U).$play({}, NOOP)
       }
 
       this._output.graph.push(data)

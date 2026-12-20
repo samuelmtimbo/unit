@@ -1,4 +1,5 @@
 import { $_ } from '../$_'
+import { Spec } from '../..'
 import { BundleOpt, Unit } from '../../../Class/Unit'
 import {
   UnitDestroyData,
@@ -34,7 +35,7 @@ import { Async } from './Async'
 
 export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
   return {
-    $getSpec(data, callback) {
+    $getSpec(data, callback: Callback<Spec>) {
       const spec = unit.getSpec()
 
       callback(spec)
