@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { watchUnitAndLog } from '../../../../debug'
 import Memory from '../../../../system/f/control/Memory'
 import { system } from '../../../util/system'

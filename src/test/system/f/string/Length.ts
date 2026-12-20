@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { watchUnitAndLog } from '../../../../debug'
 import ToUpperCase from '../../../../system/f/string/Length'
 import { system } from '../../../util/system'

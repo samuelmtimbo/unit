@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import Append from '../../../../system/f/array/Append'
 import { system } from '../../../util/system'
 

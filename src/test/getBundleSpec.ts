@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { ID_IDENTITY } from '../system/_ids'
 import Identity from '../system/f/control/Identity'
 import { system } from './util/system'

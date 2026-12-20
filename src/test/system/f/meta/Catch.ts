@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { watchUnitAndLog } from '../../../../debug'
 import Throw from '../../../../system/f/control/Throw'
 import Catch from '../../../../system/f/meta/Catch'

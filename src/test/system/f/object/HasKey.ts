@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { watchUnitAndLog } from '../../../../debug'
 import HasKey from '../../../../system/f/object/HasKey'
 import { system } from '../../../util/system'

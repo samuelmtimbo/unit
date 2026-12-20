@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { Pin } from '../Pin'
 import { system } from './util/system'
 

@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { UNTITLED } from '../../constant/STRING'
 import { TreeNodeType } from '../../spec/parser'
 import {

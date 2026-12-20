@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { Primitive } from '../Primitive'
 import { system } from './util/system'
 

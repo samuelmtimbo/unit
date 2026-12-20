@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import Equals from '../../../../system/f/comparison/Equals'
 import { system } from '../../../util/system'
 

@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { evaluate } from '../../spec/evaluate'
 import { bundleFromId } from '../../spec/fromId'
 import { stringify } from '../../spec/stringify'

@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import Merge from '../Class/Merge'
 import { Pin } from '../Pin'
 import { watchUnitAndLog } from '../debug'
