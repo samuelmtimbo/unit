@@ -13,9 +13,9 @@ export const AsyncVGet: (value: V) => $V_G = (value) => {
 
         const data_ = stringify(data)
 
-        callback(data_)
+        callback && callback(data_)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
       }
     },
   }
@@ -27,9 +27,9 @@ export const AsyncVCall: (value: V) => $V_C = (value) => {
       try {
         value.write(data, undefined, id)
 
-        callback(undefined, undefined)
+        callback && callback(undefined, undefined)
       } catch (err) {
-        callback(undefined, err)
+        callback && callback(undefined, err)
       }
     },
   }

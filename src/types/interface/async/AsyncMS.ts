@@ -6,7 +6,7 @@ export const AsyncMSGet = (stream: MS): $MS_G => {
     async $mediaStream(data: {}, callback) {
       const mediaStream = await stream.mediaStream()
 
-      callback(mediaStream)
+      callback && callback(mediaStream)
     },
   }
 }

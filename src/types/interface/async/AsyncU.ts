@@ -38,13 +38,13 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
     $getSpec(data, callback: Callback<Spec>) {
       const spec = unit.getSpec()
 
-      callback(spec)
+      callback && callback(spec)
     },
 
     $paused(data: {}, callback: Callback<boolean>): void {
       const paused = unit.paused()
 
-      callback(paused)
+      callback && callback(paused)
     },
 
     async $snapshot(data: {}, callback: (state: Memory) => void) {
@@ -52,7 +52,7 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
 
       stringifyMemorySpecData(memory)
 
-      callback(memory)
+      callback && callback(memory)
     },
 
     $getPinData(
@@ -63,7 +63,7 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
 
       const __data = stringify(_data)
 
-      callback(__data)
+      callback && callback(__data)
     },
 
     $getAllPinData(
@@ -74,12 +74,12 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
 
       const __data = stringifyPinData(_data)
 
-      callback(__data)
+      callback && callback(__data)
     },
 
     $getAllInputData(data: {}, callback: (data: Dict<any>) => void): void {
       const _data = unit.getInputData()
-      callback(_data)
+      callback && callback(_data)
     },
 
     $getAllRefInputData(
@@ -95,7 +95,7 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
         return { globalId, __ }
       })
 
-      callback(__data)
+      callback && callback(__data)
     },
 
     $getUnitBundleSpec(
@@ -108,7 +108,7 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
 
       const $unitBundleSpec = clone(unitBundleSpec)
 
-      callback($unitBundleSpec)
+      callback && callback($unitBundleSpec)
     },
 
     $hasPin(data: UnitHasPinData, callback: Callback<boolean>) {
@@ -116,7 +116,7 @@ export const AsyncUGet = (unit: Unit<any, any, any>): $U_G => {
 
       const has = unit.hasPinNamed(type, pinId)
 
-      callback(has)
+      callback && callback(has)
     },
   }
 }
@@ -126,19 +126,19 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
     $play(data: {}, callback: Callback, id?: string) {
       unit.play()
 
-      callback()
+      callback && callback()
     },
 
     $pause(data: {}, callback: Callback, id?: string) {
       unit.pause()
 
-      callback()
+      callback && callback()
     },
 
     $reset(data: {}, callback: Callback, id?: string): void {
       unit.reset()
 
-      callback()
+      callback && callback()
     },
 
     $push(
@@ -152,7 +152,7 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
       unit.push(pinId, _data)
 
-      callback()
+      callback && callback()
     },
 
     $takeInput(data: { pinId: string }, callback: Callback, id?: string): void {
@@ -160,13 +160,13 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
       unit.takeInput(pinId)
 
-      callback()
+      callback && callback()
     },
 
     $takeErr(data: {}, callback: Callback, id?: string): void {
       unit.takeErr()
 
-      callback()
+      callback && callback()
     },
 
     $setPinData(
@@ -190,7 +190,7 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
       unit.setPinData(type, pinId, _data)
 
-      callback()
+      callback && callback()
     },
 
     $removePinData(
@@ -202,7 +202,7 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
       unit.removePinData(type, pinId)
 
-      callback()
+      callback && callback()
     },
 
     $pullInput(data: { pinId: string }, callback: Callback, id?: string): void {
@@ -212,7 +212,7 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
       input.pull()
 
-      callback()
+      callback && callback()
     },
     $restore: function (
       data: UnitRestoreData,
@@ -225,7 +225,7 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
       unit.restore(memory)
 
-      callback()
+      callback && callback()
     },
     $destroy: function (
       data: UnitDestroyData,
@@ -234,7 +234,7 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
     ): void {
       unit.destroy()
 
-      callback()
+      callback && callback()
     },
   }
 }

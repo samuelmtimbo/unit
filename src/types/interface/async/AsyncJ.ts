@@ -14,12 +14,12 @@ export const AsyncJGet: (value: J) => $J_G = (value) => {
       try {
         data = value.get(name)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback(data)
+      callback && callback(data)
     },
     $deepGet: function (
       { path }: { path: string[] },
@@ -30,12 +30,12 @@ export const AsyncJGet: (value: J) => $J_G = (value) => {
       try {
         data = value.deepGet(path)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback(data)
+      callback && callback(data)
     },
     $hasKey: function (
       { name }: { name: string },
@@ -46,12 +46,12 @@ export const AsyncJGet: (value: J) => $J_G = (value) => {
       try {
         data = value.hasKey(name)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback(data)
+      callback && callback(data)
     },
     $keys: function ({}: {}, callback: Callback<string[]>): void {
       let data: any
@@ -59,12 +59,12 @@ export const AsyncJGet: (value: J) => $J_G = (value) => {
       try {
         data = value.keys()
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback(data)
+      callback && callback(data)
     },
     $deepHas: function (
       { path }: { path: string[] },
@@ -75,12 +75,12 @@ export const AsyncJGet: (value: J) => $J_G = (value) => {
       try {
         data = value.deepHas(path)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback(data)
+      callback && callback(data)
     },
   }
 
@@ -99,12 +99,12 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
 
         value.set(name, _data, undefined, undefined, id)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback()
+      callback && callback()
     },
     $delete: function (
       { name }: { name: string },
@@ -114,12 +114,12 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
       try {
         value.delete(name, undefined, id)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback()
+      callback && callback()
     },
     $deepSet: function (
       { path, data }: { name: string; path: string[]; data: any },
@@ -129,12 +129,12 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
       try {
         value.deepSet(path, data, undefined, id)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback()
+      callback && callback()
     },
     $deepDelete: function (
       { path }: { name: string; path: string[] },
@@ -144,12 +144,12 @@ export const AsyncJCall: (value: J) => $J_C = (value) => {
       try {
         value.deepDelete(path, undefined, id)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }
 
-      callback()
+      callback && callback()
     },
   }
 
@@ -169,15 +169,16 @@ export const AsyncJWatch: (value: J) => $J_W = (value) => {
     ): void {
       try {
         value.subscribe(path, key, (type, path, key, data) => {
-          callback({
-            type,
-            path,
-            key,
-            data,
-          })
+          callback &&
+            callback({
+              type,
+              path,
+              key,
+              data,
+            })
         })
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
 
         return
       }

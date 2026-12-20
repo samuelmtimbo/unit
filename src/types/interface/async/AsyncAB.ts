@@ -7,7 +7,7 @@ export const AsyncABGet = (buffer: AB): $AB_G => ({
     void (async () => {
       const buffer_ = await buffer.arrayBuffer()
 
-      callback(buffer_)
+      callback && callback(buffer_)
     })()
   },
 })

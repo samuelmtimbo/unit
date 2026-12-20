@@ -11,7 +11,7 @@ export const AsyncEEGet = (emitter: EE): $EE_G => {
     $eventNames(data: {}, callback: Callback<string[]>) {
       const eventNames = emitter.eventNames()
 
-      callback(eventNames)
+      callback && callback(eventNames)
     },
   }
 }
@@ -52,7 +52,7 @@ export const AsyncEEWatch = (emitter: EE): $EE_W => {
 
         const data = args.map(deref)
 
-        callback(data)
+        callback && callback(data)
       })
     },
   }

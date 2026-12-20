@@ -6,12 +6,12 @@ export const Async$Get = (ref: $): $$_G => ({
   $getInterface: function (data: {}, callback: Callback<string[]>): void {
     const _ = ref.getInterface()
 
-    callback(_)
+    callback && callback(_)
   },
   $getGlobalId: function (data: {}, callback: Callback<string>) {
     const _ = ref.getGlobalId()
 
-    callback(_)
+    callback && callback(_)
   },
 })
 

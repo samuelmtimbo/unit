@@ -11,9 +11,9 @@ export const AsyncBCGet = (characteristic: BC): $BC_G => ({
     try {
       const value = await characteristic.readValue()
 
-      callback(value)
+      callback && callback(value)
     } catch (err) {
-      callback(undefined, err.message)
+      callback && callback(undefined, err.message)
     }
   },
 })
@@ -24,9 +24,9 @@ export const AsyncBCCall = (characteristic: BC): $BC_C => {
       try {
         await characteristic.writeValue(value)
 
-        callback()
+        callback && callback()
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
       }
     },
   }

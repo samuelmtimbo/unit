@@ -142,7 +142,7 @@ export const AsyncGGet = (graph: Graph): $G_G => {
 
       stringifyGraphSpecData(spec)
 
-      callback(bundle)
+      callback && callback(bundle)
     },
 
     $getUnitPinData(
@@ -150,7 +150,7 @@ export const AsyncGGet = (graph: Graph): $G_G => {
       callback: (data: { input: Dict<any>; output: Dict<any> }) => void
     ): void {
       const state = graph.getUnitData(unitId, type, pinId)
-      callback(state)
+      callback && callback(state)
     },
 
     $getGraphData(
@@ -190,17 +190,17 @@ export const AsyncGGet = (graph: Graph): $G_G => {
         }
       }
 
-      callback({ children, err, pin, merge })
+      callback && callback({ children, err, pin, merge })
     },
 
     $getGraphChildren({}: {}, callback: (state: Dict<any>) => void) {
       const children = graph.getGraphChildren()
-      callback(children)
+      callback && callback(children)
     },
 
     $getGraphErr({}: {}, callback: (data: Dict<string | null>) => void): void {
       const state = graph.getGraphErr()
-      callback(state)
+      callback && callback(state)
     },
 
     $getGraphPinData({}: {}, callback: (data: Dict<any>) => void): void {
@@ -216,13 +216,13 @@ export const AsyncGGet = (graph: Graph): $G_G => {
         pinData[unitId] = _unitPinData
       })
 
-      callback(pinData)
+      callback && callback(pinData)
     },
 
     $getGraphMergeInputData({}: {}, callback: (data: Dict<any>) => void): void {
       const mergeData = graph.getGraphMergeInputData()
       const _mergeData = stringifyDataObj(mergeData)
-      callback(_mergeData)
+      callback && callback(_mergeData)
     },
 
     $getUnitInputData(
@@ -230,7 +230,7 @@ export const AsyncGGet = (graph: Graph): $G_G => {
       callback: (data: Dict<any>) => void
     ): void {
       const state = graph.getUnitInputData(unitId)
-      callback(state)
+      callback && callback(state)
     },
   }
 

@@ -7,7 +7,7 @@ export const AsyncADBGet = (buffer: ADB): $ADB_G => ({
     void (async () => {
       const buffer_ = await buffer.audioBuffer()
 
-      callback(buffer_)
+      callback && callback(buffer_)
     })()
   },
 })

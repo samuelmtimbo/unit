@@ -6,12 +6,12 @@ export const AsyncDGet = (date: D): $D_G => ({
   $getTime: function ({}: {}, callback: Callback<number>): void {
     const time = date.getTime()
 
-    callback(time)
+    callback && callback(time)
   },
   $getDate: function (data: {}, callback: Callback<number>): void {
     const day = date.getDate()
 
-    callback(day)
+    callback && callback(day)
   },
 })
 

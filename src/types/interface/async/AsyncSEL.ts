@@ -11,9 +11,9 @@ export const AsyncSELGet = (selectable: SEL): $SEL_G => {
       try {
         const selection = selectable.getSelection()
 
-        callback(selection)
+        callback && callback(selection)
       } catch (err) {
-        callback(undefined, err.message)
+        callback && callback(undefined, err.message)
       }
     },
   }
