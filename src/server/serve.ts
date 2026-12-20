@@ -18,7 +18,6 @@ import { $G } from '../types/interface/async/$G'
 import { Async } from '../types/interface/async/Async'
 import { uuid } from '../util/id'
 import { LOCAL_IP_ADDRESS } from './ip'
-import { files } from './middleware'
 import { PORT } from './port'
 
 import { createServer, IncomingMessage, ServerResponse } from 'http'
@@ -38,12 +37,6 @@ export type ServerOpt = {
   persistent?: boolean
   debug?: boolean
 }
-
-type Middleware = (
-  req: IncomingMessage,
-  res: ServerResponse,
-  next: (error?: Error | null) => void
-) => void
 
 type Logger = (...args: any[]) => void
 
@@ -260,8 +253,6 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
     persistent: opt.persistent,
   })
 
-  const fileMiddleware = files() as Middleware
-
   const server = createServer(async (req, res) => {
     const { url, method } = req
     const startTime = Date.now()
@@ -328,28 +319,8 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
       return
     }
 
-    log('http: delegating to fileMiddleware', { method, url })
-
-    fileMiddleware(req, res, (error) => {
-      if (res.writableEnded || res.destroyed) {
-        return
-      }
-
-      if (error) {
-        console.error(error)
-
-        sendText(res, 500, 'Internal Server Error')
-
-        return
-      }
-
-      if (serveStatic(req, res, PATH_PUBLIC, log)) {
-        return
-      }
-
-      log('http: not found', { method, url })
-      sendText(res, 404, 'Not Found')
-    })
+    log('http: not found', { method, url })
+    sendText(res, 404, 'Not Found')
   })
 
   function onListening() {
