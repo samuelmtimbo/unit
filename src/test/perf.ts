@@ -5,7 +5,9 @@ import { ID_RANGE } from '../system/_ids'
 import _specs from '../system/_specs'
 import Identity from '../system/f/control/Identity'
 import { system } from './util/system'
-const now = require('performance-now')
+import { performance } from 'perf_hooks'
+
+const now = () => performance.now()
 
 function log(...args) {
   // eslint-disable-next-line no-console
@@ -38,7 +40,7 @@ t1 = now()
 log('const range = new Range()', (t1 - t0).toFixed(3))
 
 t0 = now()
-for (let i = 0; i < 1000; i++) {}
+for (let i = 0; i < 1000; i++) { }
 t1 = now()
 const t_for = t1 - t0
 log('for (let i = 0; i < 1000; i++) {}', t_for.toFixed(3))
