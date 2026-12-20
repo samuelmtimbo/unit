@@ -844,7 +844,6 @@ export function buildMoveMap(
                       type,
                       nextPinId,
                       { ref },
-                      pinData
                     ),
                   },
                 ])
