@@ -2,7 +2,10 @@ import { draw } from '../../../../../client/canvas/draw'
 import { getElementSize } from '../../../../../client/getSize'
 import HTMLElement_ from '../../../../../client/html'
 import { parseRelativeUnit } from '../../../../../client/parseRelativeUnit'
-import { applyDynamicStyle, applyStyle, reactToFrameSize } from '../../../../../client/style'
+import {
+  applyDynamicStyle,
+  reactToFrameSize,
+} from '../../../../../client/style'
 import { COLOR_WHITE, defaultThemeColor } from '../../../../../client/theme'
 import { APINotSupportedError } from '../../../../../exception/APINotImplementedError'
 import { isRelativeValue } from '../../../../../isRelative'

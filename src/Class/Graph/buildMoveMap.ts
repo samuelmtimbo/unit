@@ -840,11 +840,7 @@ export function buildMoveMap(
                 exposePinSetTask = newTask([
                   {
                     in: true,
-                    action: makeExposePinSetAction(
-                      type,
-                      nextPinId,
-                      { ref },
-                    ),
+                    action: makeExposePinSetAction(type, nextPinId, { ref }),
                   },
                 ])
 
