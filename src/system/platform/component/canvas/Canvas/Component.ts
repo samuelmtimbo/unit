@@ -2,7 +2,7 @@ import { draw } from '../../../../../client/canvas/draw'
 import { getElementSize } from '../../../../../client/getSize'
 import HTMLElement_ from '../../../../../client/html'
 import { parseRelativeUnit } from '../../../../../client/parseRelativeUnit'
-import { applyStyle, reactToFrameSize } from '../../../../../client/style'
+import { applyDynamicStyle, applyStyle, reactToFrameSize } from '../../../../../client/style'
 import { COLOR_WHITE, defaultThemeColor } from '../../../../../client/theme'
 import { APINotSupportedError } from '../../../../../exception/APINotImplementedError'
 import { isRelativeValue } from '../../../../../isRelative'
@@ -56,7 +56,7 @@ export default class Canvas_
 
           const color = this._get_fill_style().toLowerCase()
 
-          applyStyle(this.$element, final_style)
+          applyDynamicStyle(this, this.$element, final_style)
 
           if (
             this._ctx.fillStyle !== color ||

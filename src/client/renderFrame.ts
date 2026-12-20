@@ -1,5 +1,4 @@
 import { System } from '../system'
-import { removeChildren } from '../util/element'
 import { Context, resize } from './context'
 import { stopByPropagation } from './stopPropagation'
 import { defaultThemeColor } from './theme'
@@ -15,8 +14,6 @@ export function renderFrame(
       document: { ResizeObserver, PositionObserver },
     },
   } = $system
-
-  removeChildren($root)
 
   const $element = $root
 

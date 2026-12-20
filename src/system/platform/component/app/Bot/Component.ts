@@ -18,7 +18,7 @@ import { randomBetween } from '../../../../../client/math'
 import { Mode } from '../../../../../client/mode'
 import { parseLayoutValue } from '../../../../../client/parseLayoutValue'
 import { parentElement } from '../../../../../client/platform/web/parentElement'
-import { applyStyle } from '../../../../../client/style'
+import { applyDynamicStyle } from '../../../../../client/style'
 import { getThemeModeColor } from '../../../../../client/theme'
 import {
   describeEllipseArc,
@@ -1206,8 +1206,13 @@ export default class Bot extends Element<HTMLDivElement, Props> {
 
   onPropChanged(prop: string, current: any) {
     // console.log('Bot', prop, current)
+
     if (prop === 'style') {
-      applyStyle(this._container.$element, { ...DEFAULT_STYLE, ...current })
+      applyDynamicStyle(this, this._container.$element, {
+        ...DEFAULT_STYLE,
+        ...current,
+      })
+
       this._tick_color()
     }
     if (prop === 'disabled') {

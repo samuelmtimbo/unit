@@ -10,7 +10,110 @@ import { camelToDashed } from './id'
 import { cssTextToObj, objToCssText } from './rawExtractStyle'
 
 export const isVValue = (value: string) => {
-  return value.endsWith('vh') || value.endsWith('vw')
+  return (
+    typeof value === 'string' && (value.endsWith('vh') || value.endsWith('vw'))
+  )
+}
+
+function isScopeKey(key: string, value: any): boolean {
+  return (
+    (typeof value === 'object' && value !== null) ||
+    key.startsWith(':') ||
+    key.startsWith('&') ||
+    key.startsWith('.') ||
+    key.startsWith('#') ||
+    key.startsWith('[') ||
+    key.startsWith('@')
+  )
+}
+
+function normalizeSelector(selector: string): string {
+  if (selector.startsWith(':') && !selector.startsWith(':scope')) {
+    return `:scope${selector}`
+  }
+  if (selector.startsWith('&')) {
+    return `:scope${selector.slice(1)}`
+  }
+  return selector
+}
+
+function buildScopeCss(baseStyle: Dict<string>, rules: Dict<any>): string {
+  const blocks: string[] = []
+
+  const baseCss = objToCssText(baseStyle)
+  if (baseCss) {
+    blocks.push(`:scope {\n  ${baseCss}\n}`)
+  }
+
+  const pseudoBlocks: string[] = []
+  const otherBlocks: string[] = []
+
+  for (const selector in rules) {
+    const rule = rules[selector]
+
+    if (typeof rule === 'object' && rule !== null) {
+      const inner = objToCssText(rule)
+      if (!inner) continue
+
+      const normalized = normalizeSelector(selector)
+      const block = `${normalized} {\n  ${inner}\n}`
+
+      if (normalized.startsWith(':scope:')) {
+        pseudoBlocks.push(block)
+      } else {
+        otherBlocks.push(block)
+      }
+    }
+  }
+
+  blocks.push(...otherBlocks, ...pseudoBlocks)
+
+  if (blocks.length === 0) {
+    return ''
+  }
+
+  return `@scope {\n${blocks.join('\n')}\n}`
+}
+
+function getStyleTag(
+  $element: HTMLElement | SVGElement
+): HTMLStyleElement | null {
+  const firstChild = $element.firstElementChild
+  return firstChild && firstChild.tagName === 'STYLE'
+    ? (firstChild as HTMLStyleElement)
+    : null
+}
+
+function updateStyleTag(
+  component: Component<any>,
+  $element: HTMLElement | SVGElement,
+  css: string
+) {
+  let styleTag = getStyleTag($element)
+
+  if (!css) {
+    if (styleTag) {
+      styleTag.remove()
+    }
+    return
+  }
+
+  if (!styleTag) {
+    const {
+      api: { document },
+    } = component.$system
+
+    styleTag = document.createElement('style')
+
+    styleTag.textContent = css
+
+    $element.prepend(styleTag)
+    return
+  }
+
+  if (styleTag.textContent !== css) {
+    styleTag.textContent = css
+  }
 }
 
 export function reactToFrameSize(
@@ -86,10 +189,25 @@ export function reactToFrameSize(
 
 export function applyDynamicStyle(
   component: Component<any>,
-  $element: any,
-  style: Dict<string>
+  $element: HTMLElement | SVGElement,
+  style: Dict<any>
 ): Unlisten {
-  let { fontSize, width, height } = style
+  const baseStyle: Dict<string> = {}
+  const scopeRules: Dict<any> = {}
+  let hasScopeRules = false
+
+  for (const key in style) {
+    const value = style[key]
+
+    if (isScopeKey(key, value)) {
+      scopeRules[key] = value
+      hasScopeRules = true
+    } else {
+      baseStyle[key] = value
+    }
+  }
+
+  let { fontSize, width, height } = baseStyle
 
   let styleUnlisten = component.$propUnlisten['style']
 
@@ -99,10 +217,11 @@ export function applyDynamicStyle(
     delete component.$propUnlisten['style']
   }
 
-  const unlistenAll = []
+  const unlistenAll: Unlisten[] = []
 
   if (typeof fontSize === 'number') {
     fontSize = `${fontSize}px`
+    baseStyle.fontSize = fontSize
   }
 
   const set = (name: string, value: number) => {
@@ -113,12 +232,17 @@ export function applyDynamicStyle(
     const px = value + 'px'
 
     style[name] = px
+    baseStyle[name] = px
 
-    component.$element.style[name] = px
+    if (hasScopeRules) {
+      updateStyleTag(component, $element, buildScopeCss(baseStyle, scopeRules))
+    } else {
+      component.$element.style[name] = px
+    }
   }
 
   if (fontSize && isVValue(fontSize)) {
-    delete style.fontSize
+    delete baseStyle.fontSize
 
     unlistenAll.push(
       reactToFrameSize(fontSize, component, (value) => {
@@ -128,7 +252,7 @@ export function applyDynamicStyle(
   }
 
   if (width && isVValue(width)) {
-    delete style.width
+    delete baseStyle.width
 
     unlistenAll.push(
       reactToFrameSize(width, component, (value) => {
@@ -138,7 +262,7 @@ export function applyDynamicStyle(
   }
 
   if (height && isVValue(height)) {
-    delete style.height
+    delete baseStyle.height
 
     unlistenAll.push(
       reactToFrameSize(height, component, (value) => {
@@ -147,7 +271,15 @@ export function applyDynamicStyle(
     )
   }
 
-  applyStyle($element, style)
+  if (hasScopeRules) {
+    if ($element.style.cssText) {
+      removeStyle($element)
+    }
+    updateStyleTag(component, $element, buildScopeCss(baseStyle, scopeRules))
+  } else {
+    updateStyleTag(component, $element, '')
+    applyStyle($element, baseStyle)
+  }
 
   styleUnlisten = callAll(unlistenAll)
 

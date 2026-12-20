@@ -16,7 +16,7 @@ import { makePointerMoveListener } from '../../../../../client/event/pointer/poi
 import { makePointerUpListener } from '../../../../../client/event/pointer/pointerup'
 import { makeResizeListener } from '../../../../../client/event/resize'
 import { parentElement } from '../../../../../client/platform/web/parentElement'
-import { applyStyle, mergeStyle } from '../../../../../client/style'
+import { applyDynamicStyle, applyStyle, mergeStyle } from '../../../../../client/style'
 import { COLOR_NONE } from '../../../../../client/theme'
 import { System } from '../../../../../system'
 import { Dict } from '../../../../../types/Dict'
@@ -366,7 +366,7 @@ export default class Drawer extends Element<HTMLDivElement, Props> {
     } else if (prop === 'style') {
       const style = this._drawer_style()
 
-      applyStyle(this.drawer.$element, style)
+      applyDynamicStyle(this, this.drawer.$element, style)
 
       const { backgroundColor = COLOR_NONE } = style
 

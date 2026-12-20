@@ -13,7 +13,7 @@ import { makeCustomListener } from '../../../../client/event/custom'
 import HTMLElement_ from '../../../../client/html'
 import { isTextField } from '../../../../client/isTextField'
 import { renderFrame } from '../../../../client/renderFrame'
-import { applyStyle } from '../../../../client/style'
+import { applyDynamicStyle } from '../../../../client/style'
 import { Theme } from '../../../../client/theme'
 import { userSelect } from '../../../../client/util/style/userSelect'
 import { System } from '../../../../system'
@@ -59,7 +59,7 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
       }
     )
 
-    const { className, color } = $props
+    const { className, color, style = {} } = $props
 
     this.$element.classList.add('frame')
 
@@ -121,6 +121,8 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
       this.$element,
       $$init
     )
+
+    applyDynamicStyle(this, this.$element, { ...DEFAULT_STYLE, ...style })
   }
 
   mountChild(child: Component, commit: boolean = true): void {
@@ -204,7 +206,7 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
 
   onPropChanged(prop: any, current: any, prev: any): void {
     if (prop === 'style') {
-      applyStyle(this.$element, { ...DEFAULT_STYLE, ...current })
+      applyDynamicStyle(this, this.$element, { ...DEFAULT_STYLE, ...current })
 
       this._refresh_sub_context_theme()
       this._refresh_sub_context_color()
