@@ -572,12 +572,9 @@ export default class GUI extends Element<HTMLDivElement, Props> {
 
   private _refresh_color = (): void => {
     const color = this._color()
+
     const backgroundColor = this._control_background_color()
 
-    mergePropStyle(this._container, {
-      backgroundColor,
-      color,
-    })
     mergePropStyle(this._cabinet, {
       backgroundColor,
       color,
@@ -603,12 +600,10 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     // console.log('GUI', 'onPropChanged', prop, current)
 
     if (prop === 'style') {
-      const backgroundColor = this._background_color()
       const color = this._color()
 
       this._container.setProp('style', {
         ...DEFAULT_STYLE,
-        backgroundColor,
         color,
         ...current,
       })
