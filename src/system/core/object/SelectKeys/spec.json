@@ -1,0 +1,558 @@
+{
+  "type": "`U`&`G`",
+  "name": "select keys",
+  "units": {
+    "get": {
+      "id": "9414421d-3376-4438-aa03-7afcd860972c",
+      "input": {
+        "obj": {},
+        "key": {}
+      },
+      "output": {
+        "value": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 334,
+          "y": 109
+        }
+      }
+    },
+    "if": {
+      "id": "06bc3983-44b0-43d6-b041-2e9218ea89c8",
+      "input": {
+        "a": {},
+        "b": {}
+      },
+      "output": {
+        "a if b": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 244,
+          "y": 66
+        }
+      }
+    },
+    "haskey": {
+      "id": "ad2ae8b9-9674-4b22-bed4-4458e0030b1a",
+      "input": {
+        "obj": {},
+        "key": {}
+      },
+      "output": {
+        "has": {
+          "metadata": {
+            "position": {
+              "x": 83.14369747899161,
+              "y": 6.649579831932769
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 230,
+          "y": 25
+        }
+      }
+    },
+    "set": {
+      "id": "c4784b05-1f50-44ad-b812-545b3ed77614",
+      "input": {
+        "obj": {},
+        "key": {},
+        "value": {}
+      },
+      "output": {
+        "obj": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 242,
+          "y": 131
+        }
+      }
+    },
+    "looprepeat": {
+      "id": "ba8d655b-6014-4eae-bce1-fb8fef9ee535",
+      "input": {
+        "init": {
+          "metadata": {
+            "position": {
+              "x": 238,
+              "y": -58
+            }
+          }
+        },
+        "test": {}
+      },
+      "output": {
+        "local": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 259,
+              "y": -40
+            }
+          }
+        },
+        "current": {},
+        "final": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 185,
+              "y": -63
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 207,
+          "y": -19
+        }
+      }
+    },
+    "ifelse": {
+      "id": "92760dd2-ecd9-46db-851f-70950a5b6bc3",
+      "input": {
+        "a": {},
+        "b": {}
+      },
+      "output": {
+        "if": {},
+        "else": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 159,
+          "y": 114
+        }
+      }
+    },
+    "foreach": {
+      "id": "e2da2ac1-26bd-4c91-b8ad-a0395d9c8857",
+      "input": {
+        "a": {
+          "metadata": {
+            "position": {
+              "x": 89,
+              "y": -30
+            }
+          }
+        }
+      },
+      "output": {
+        "a[i]": {},
+        "a": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 112,
+              "y": -51
+            }
+          }
+        },
+        "i": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 80,
+              "y": -7
+            }
+          }
+        },
+        "test": {
+          "ignored": false
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 134,
+          "y": -7
+        }
+      }
+    },
+    "loop": {
+      "id": "3432494e-fab6-4e9d-a846-0c48a7c429cd",
+      "input": {
+        "next": {},
+        "test": {},
+        "init": {}
+      },
+      "output": {
+        "current": {
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": -224.8563025210084,
+              "y": 65.64957983193277
+            }
+          }
+        },
+        "local": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 127,
+              "y": 126
+            }
+          }
+        },
+        "final": {
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 83,
+              "y": 94
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 129,
+          "y": 75
+        }
+      }
+    },
+    "emptyobject": {
+      "id": "dc6e6bc0-081b-11eb-baf7-b7383b70c236",
+      "input": {
+        "any": {
+          "metadata": {
+            "position": {
+              "x": -35,
+              "y": 64
+            }
+          }
+        }
+      },
+      "output": {
+        "{}": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 14,
+          "y": 66
+        }
+      }
+    },
+    "if0": {
+      "id": "06bc3983-44b0-43d6-b041-2e9218ea89c8",
+      "input": {
+        "a": {},
+        "b": {}
+      },
+      "output": {
+        "a if b": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 275,
+          "y": 44
+        }
+      }
+    }
+  },
+  "merges": {
+    "0": {
+      "haskey": {
+        "input": {
+          "obj": true
+        }
+      },
+      "looprepeat": {
+        "output": {
+          "current": true
+        }
+      },
+      "if0": {
+        "input": {
+          "a": true
+        }
+      }
+    },
+    "1": {
+      "ifelse": {
+        "input": {
+          "a": true
+        }
+      },
+      "loop": {
+        "output": {
+          "current": true
+        }
+      }
+    },
+    "2": {
+      "ifelse": {
+        "input": {
+          "b": true
+        }
+      },
+      "if": {
+        "input": {
+          "b": true
+        }
+      },
+      "haskey": {
+        "output": {
+          "has": true
+        }
+      },
+      "if0": {
+        "input": {
+          "b": true
+        }
+      }
+    },
+    "3": {
+      "looprepeat": {
+        "input": {
+          "test": true
+        }
+      },
+      "loop": {
+        "input": {
+          "test": true
+        }
+      },
+      "foreach": {
+        "output": {
+          "test": true
+        }
+      }
+    },
+    "4": {
+      "haskey": {
+        "input": {
+          "key": true
+        }
+      },
+      "if": {
+        "input": {
+          "a": true
+        }
+      },
+      "foreach": {
+        "output": {
+          "a[i]": true
+        }
+      }
+    },
+    "5": {
+      "set": {
+        "input": {
+          "obj": true
+        }
+      },
+      "ifelse": {
+        "output": {
+          "if": true
+        }
+      }
+    },
+    "6": {
+      "loop": {
+        "input": {
+          "init": true
+        }
+      },
+      "emptyobject": {
+        "output": {
+          "{}": true
+        }
+      }
+    },
+    "7": {
+      "loop": {
+        "input": {
+          "next": true
+        }
+      },
+      "set": {
+        "output": {
+          "obj": true
+        }
+      },
+      "ifelse": {
+        "output": {
+          "else": true
+        }
+      }
+    },
+    "8": {
+      "set": {
+        "input": {
+          "key": true
+        }
+      },
+      "get": {
+        "input": {
+          "key": true
+        }
+      },
+      "if": {
+        "output": {
+          "a if b": true
+        }
+      }
+    },
+    "9": {
+      "set": {
+        "input": {
+          "value": true
+        }
+      },
+      "get": {
+        "output": {
+          "value": true
+        }
+      }
+    },
+    "10": {
+      "get": {
+        "input": {
+          "obj": true
+        }
+      },
+      "if0": {
+        "output": {
+          "a if b": true
+        }
+      }
+    }
+  },
+  "inputs": {
+    "obj": {
+      "plug": {
+        "0": {
+          "unitId": "looprepeat",
+          "pinId": "init",
+          "kind": "input"
+        },
+        "1": {
+          "unitId": "emptyobject",
+          "pinId": "any",
+          "kind": "input"
+        }
+      },
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 245,
+              "y": -82
+            }
+          },
+          "1": {
+            "ext": {
+              "x": -58,
+              "y": 63
+            }
+          }
+        }
+      },
+      "functional": true
+    },
+    "keys": {
+      "plug": {
+        "0": {
+          "unitId": "foreach",
+          "pinId": "a",
+          "kind": "input"
+        }
+      },
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 76,
+              "y": -51
+            }
+          }
+        }
+      },
+      "functional": true
+    }
+  },
+  "outputs": {
+    "final": {
+      "plug": {
+        "0": {
+          "unitId": "loop",
+          "pinId": "final",
+          "kind": "output"
+        }
+      },
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 65,
+              "y": 112
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "icon": "object-get",
+    "description": "",
+    "position": {
+      "merge": {
+        "0": {
+          "x": 261,
+          "y": -3
+        },
+        "1": {
+          "x": 110,
+          "y": 118
+        },
+        "2": {
+          "x": 208,
+          "y": 68
+        },
+        "3": {
+          "x": 161,
+          "y": 22
+        },
+        "4": {
+          "x": 189,
+          "y": 27
+        },
+        "5": {
+          "x": 196,
+          "y": 147
+        },
+        "6": {
+          "x": 69,
+          "y": 67
+        },
+        "7": {
+          "x": 191,
+          "y": 104
+        },
+        "8": {
+          "x": 284,
+          "y": 103
+        },
+        "9": {
+          "x": 295,
+          "y": 138
+        },
+        "10": {
+          "x": 327,
+          "y": 63
+        }
+      }
+    },
+    "tags": ["core", "object"]
+  },
+  "id": "92c28b48-7c8e-46eb-9fcd-4631e6c65f47",
+  "description": "build `obj` by getting all the present `keys` from input `obj`"
+}
