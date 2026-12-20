@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import Subtract from '../../../../system/f/arithmetic/Subtract'
 import { system } from '../../../util/system'
 

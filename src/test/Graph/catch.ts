@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { Graph } from '../../Class/Graph'
 import { SELF } from '../../constant/SELF'
 import { watchGraphAndLog, watchUnitAndLog } from '../../debug'

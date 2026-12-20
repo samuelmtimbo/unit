@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { SharedObject } from '../SharedObject'
 import { countEvent } from './util'
 

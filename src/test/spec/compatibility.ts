@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { compatibleInterface } from '../../spec/compatibility'
 import { system } from '../util/system'
 

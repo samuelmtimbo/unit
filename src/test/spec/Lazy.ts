@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import { watchUnitAndLog } from '../../debug'
 import { lazyFromSpec } from '../../spec/Lazy'
 import { fromSpec } from '../../spec/fromSpec'

@@ -1,4 +1,4 @@
-import assert from 'assert'
+import assert = require('assert')
 import XOr from '../../../../system/f/bitwise/XOr'
 import { system } from '../../../util/system'
 
