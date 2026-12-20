@@ -8,7 +8,8 @@
           "pinId": "style"
         },
         "1": {
-          "unitId": "propifhaskey",
+          "unitId": "selectkeys",
+          "kind": "input",
           "pinId": "obj"
         }
       },
@@ -18,16 +19,16 @@
             "x": -372,
             "y": -232,
             "ext": {
-              "x": -498,
-              "y": -162
+              "x": -447,
+              "y": -226
             }
           },
           "1": {
             "x": -59,
             "y": 45,
             "ext": {
-              "x": -166,
-              "y": 85
+              "x": -8,
+              "y": 86
             }
           }
         }
@@ -50,16 +51,16 @@
             "x": -372,
             "y": -304,
             "ext": {
-              "x": -498,
-              "y": -240
+              "x": -447,
+              "y": -304
             }
           },
           "1": {
             "x": 183,
             "y": 16,
             "ext": {
-              "x": 64,
-              "y": 29
+              "x": 132,
+              "y": -35
             }
           }
         }
@@ -79,8 +80,8 @@
             "x": 183,
             "y": 145,
             "ext": {
-              "x": 43,
-              "y": 227
+              "x": 109,
+              "y": 188
             }
           }
         }
@@ -98,8 +99,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 63,
-              "y": 63
+              "x": 133,
+              "y": -1
             }
           }
         }
@@ -117,8 +118,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 55,
-              "y": 275
+              "x": 120,
+              "y": 233
             }
           }
         }
@@ -138,8 +139,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 43,
-              "y": 185
+              "x": 108,
+              "y": 152
             }
           }
         }
@@ -152,7 +153,17 @@
           "pinId": "value"
         }
       },
-      "defaultIgnored": true
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 109,
+              "y": 113
+            }
+          }
+        }
+      }
     }
   },
   "outputs": {
@@ -169,8 +180,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 517,
-              "y": 122
+              "x": 578,
+              "y": 45
             }
           }
         }
@@ -189,8 +200,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 517,
-              "y": 221
+              "x": 591,
+              "y": 124
             }
           }
         }
@@ -203,7 +214,17 @@
           "pinId": "value"
         }
       },
-      "defaultIgnored": true
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 567,
+              "y": 190
+            }
+          }
+        }
+      }
     }
   },
   "units": {
@@ -213,8 +234,8 @@
         "style": {
           "metadata": {
             "position": {
-              "x": -480,
-              "y": -176
+              "x": -428,
+              "y": -240
             }
           }
         },
@@ -222,8 +243,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": -480,
-              "y": -226
+              "x": -428,
+              "y": -290
             }
           }
         }
@@ -231,8 +252,8 @@
       "output": {},
       "metadata": {
         "position": {
-          "x": -237,
-          "y": -201
+          "x": -185,
+          "y": -265
         }
       }
     },
@@ -243,16 +264,16 @@
         "graph": {
           "metadata": {
             "position": {
-              "x": 64,
-              "y": 215
+              "x": 130,
+              "y": 176
             }
           }
         },
         "disabled": {
           "metadata": {
             "position": {
-              "x": 68,
-              "y": 50
+              "x": 136,
+              "y": -14
             }
           },
           "ignored": true
@@ -261,8 +282,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 67,
-              "y": 86
+              "x": 135,
+              "y": 22
             }
           }
         },
@@ -270,8 +291,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 65,
-              "y": 253
+              "x": 131,
+              "y": 211
             }
           }
         },
@@ -279,8 +300,8 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": 67,
-              "y": 286
+              "x": 133,
+              "y": 242
             }
           }
         },
@@ -288,8 +309,8 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": 70,
-              "y": 112
+              "x": 137,
+              "y": 50
             }
           }
         },
@@ -297,8 +318,8 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": 58,
-              "y": 232
+              "x": 118,
+              "y": 158
             }
           }
         },
@@ -306,13 +327,19 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 64,
-              "y": 177
+              "x": 130,
+              "y": 144
             }
           }
         },
         "value": {
-          "ignored": false
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 132,
+              "y": 108
+            }
+          }
         }
       },
       "output": {
@@ -320,8 +347,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 495,
-              "y": 140
+              "x": 560,
+              "y": 68
             }
           }
         },
@@ -329,102 +356,71 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 495,
-              "y": 202
+              "x": 562,
+              "y": 122
             }
           }
         },
         "value": {
-          "ignored": false
-        }
-      },
-      "metadata": {
-        "position": {
-          "x": 276,
-          "y": 171
-        }
-      }
-    },
-    "tagcolor": {
-      "id": "dfba14dd-bd14-4fd2-bbfa-c910eadd9f7d",
-      "input": {
-        "color": {}
-      },
-      "output": {
-        "{color}": {}
-      },
-      "metadata": {
-        "position": {
-          "x": 1,
-          "y": 124
-        }
-      }
-    },
-    "propifhaskey": {
-      "id": "8c4f4d5e-2c98-4dfb-aeac-d1e6605a673e",
-      "input": {
-        "key": {
-          "constant": true,
-          "data": "'color'",
+          "ignored": false,
           "metadata": {
             "position": {
-              "x": -150,
-              "y": 139
+              "x": 554,
+              "y": 171
+            }
+          }
+        }
+      },
+      "metadata": {
+        "position": {
+          "x": 342,
+          "y": 120
+        }
+      }
+    },
+    "selectkeys": {
+      "id": "92c28b48-7c8e-46eb-9fcd-4631e6c65f47",
+      "input": {
+        "keys": {
+          "constant": true,
+          "data": {
+            "ref": [],
+            "data": ["backgroundColor", "background", "background-color"]
+          },
+          "metadata": {
+            "position": {
+              "x": 16,
+              "y": 41
             }
           }
         },
         "obj": {
-          "constant": false,
           "metadata": {
             "position": {
-              "x": -150,
-              "y": 102
-            }
-          }
-        }
-      },
-      "output": {
-        "value": {},
-        "has": {
-          "ignored": true,
-          "metadata": {
-            "position": {
-              "x": -83,
-              "y": 159
+              "x": 13,
+              "y": 75
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": -105,
-          "y": 121
+          "x": 62,
+          "y": 61
         }
       }
     }
   },
   "merges": {
     "0": {
-      "tagcolor": {
+      "selectkeys": {
         "output": {
-          "{color}": true
+          "final": true
         }
       },
       "editor": {
         "input": {
           "style": true
-        }
-      }
-    },
-    "1": {
-      "tagcolor": {
-        "input": {
-          "color": true
-        }
-      },
-      "propifhaskey": {
-        "output": {
-          "value": true
         }
       }
     }
@@ -456,12 +452,12 @@
     "position": {
       "merge": {
         "0": {
-          "x": 55,
-          "y": 132
+          "x": 120,
+          "y": 69
         },
         "1": {
-          "x": -53,
-          "y": 121
+          "x": -87,
+          "y": 63
         }
       }
     }

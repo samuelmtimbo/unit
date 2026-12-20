@@ -1,4 +1,4 @@
-import { isColorName, isHex, nameToColor } from '../../../../../client/color'
+import { colorNameToHex, isColorName, isHex } from '../../../../../client/color'
 import { Element } from '../../../../../client/element'
 import { makePointerEnterListener } from '../../../../../client/event/pointer/pointerenter'
 import { makePointerLeaveListener } from '../../../../../client/event/pointer/pointerleave'
@@ -45,7 +45,7 @@ export default class IconButton extends Element<HTMLDivElement, Props> {
     let { color = 'currentColor' } = style
 
     if (isColorName(color)) {
-      color = nameToColor(color)
+      color = colorNameToHex(color)
     }
 
     const hex = isHex(color)

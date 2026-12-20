@@ -1,4 +1,4 @@
-import { nameToColor } from '../../../../../client/color'
+import { colorNameToHex } from '../../../../../client/color'
 import { Field } from '../../../../../client/field'
 import { System } from '../../../../../system'
 import { Dict } from '../../../../../types/Dict'
@@ -23,7 +23,7 @@ export default class Color extends Field<HTMLInputElement, Props> {
       },
       parseValue(value) {
         if (value) {
-          value = nameToColor(value) ?? value
+          value = colorNameToHex(value) ?? value
         }
 
         return value

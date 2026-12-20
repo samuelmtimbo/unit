@@ -5,7 +5,11 @@ import {
   linearTransition,
 } from '../../../../../client/animation/animation'
 import { classnames } from '../../../../../client/classnames'
-import { colorToHex, setAlpha } from '../../../../../client/color'
+import {
+  colorNameToHex,
+  colorToHex,
+  setAlpha,
+} from '../../../../../client/color'
 import { mergePropStyle } from '../../../../../client/component/mergeStyle'
 import { Context, setColor, setTheme } from '../../../../../client/context'
 import { preventContextMenu } from '../../../../../client/contextMenu'
@@ -385,12 +389,14 @@ export default class GUI extends Element<HTMLDivElement, Props> {
 
     preventContextMenu(gui)
 
-    const container = new Div(
+    const container = new Frame(
       {
         className: classnames('gui-root', className),
         style: {
           ...DEFAULT_STYLE,
           ...style,
+          backgroundColor: '',
+          background: '',
         },
       },
       this.$system
@@ -537,6 +543,10 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   private _control_background_color = (): string => {
     const backgroundColor = this._background_color()
 
+    if (!backgroundColor) {
+      return ''
+    }
+
     const controlBackgroundColor = setAlpha(backgroundColor, 0.75)
 
     return controlBackgroundColor
@@ -547,7 +557,10 @@ export default class GUI extends Element<HTMLDivElement, Props> {
 
     const { $theme } = this.$context
 
-    const backgroundColor = style.background ?? themeBackgroundColor($theme)
+    let backgroundColor =
+      style.backgroundColor ?? style.background ?? themeBackgroundColor($theme)
+
+    backgroundColor = colorNameToHex(backgroundColor)
 
     const backgroundColorHex = colorToHex(backgroundColor)
 
@@ -592,10 +605,6 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     })
   }
 
-  private _refresh_background = () => {
-    this._container.$element.style.backgroundColor = this._background_color()
-  }
-
   onPropChanged(prop: string, current: any): void {
     // console.log('GUI', 'onPropChanged', prop, current)
 
@@ -606,6 +615,8 @@ export default class GUI extends Element<HTMLDivElement, Props> {
         ...DEFAULT_STYLE,
         color,
         ...current,
+        backgroundColor: '',
+        background: '',
       })
 
       this._refresh_pointer_events()
@@ -667,8 +678,6 @@ export default class GUI extends Element<HTMLDivElement, Props> {
       makeCustomListener('colorchanged', this._on_context_color_changed),
     ])
 
-    this._container.$element.style.backgroundColor = this._background_color()
-
     this._refresh_color()
   }
 
@@ -684,8 +693,6 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     const { $theme } = this.$context
 
     setTheme(this.$context, $theme)
-
-    this._container.$element.style.backgroundColor = this._background_color()
 
     if (!this._manually_changed_color) {
       const default_theme_color = defaultThemeColor($theme)

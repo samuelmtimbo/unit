@@ -86,6 +86,7 @@ import { classnames } from '../../../../../client/classnames'
 import {
   RGBA,
   TRANSPARENT_RGBA,
+  colorNameToHex,
   hexToRgba,
   rgbaToHex,
   setAlpha,
@@ -1137,6 +1138,7 @@ export default class Editor extends Element<HTMLDivElement, Props> {
           zoom,
           fullwindow,
           config,
+          style,
           specs: this._system.specs,
           system: this._system,
           typeCache: this._type_cache,
@@ -1632,7 +1634,6 @@ export default class Editor extends Element<HTMLDivElement, Props> {
 
     const editor = new Editor_(
       {
-        style,
         graph: this._pod,
         system: this._system,
         component: this._component,
@@ -1677,6 +1678,7 @@ export default class Editor extends Element<HTMLDivElement, Props> {
           width: '100%',
           height: '100%',
           overflow: 'hidden',
+          ...style,
         },
       },
       this.$system
@@ -1756,10 +1758,14 @@ export default class Editor extends Element<HTMLDivElement, Props> {
       this._root.setProp('style', {
         ...DEFAULT_STYLE,
         ...current,
+        background: '',
+        backgroundColor: '',
       })
 
       mergePropStyle(this._editor, {
         color: current?.color,
+        background: current?.background,
+        backgroundColor: current?.backgroundColor,
       })
     } else if (prop === 'attr') {
       const attr = current ?? {}
@@ -61600,10 +61606,12 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     const { style = {} } = this.$props
     const { $theme } = this.$context
 
+    let styleColor = style.backgroundColor ?? style.background
+
+    styleColor = colorNameToHex(styleColor)
+
     const backgroundColor =
-      style.backgroundColor ??
-      style.background ??
-      setAlpha(themeBackgroundColor($theme), 0.75)
+      styleColor ?? setAlpha(themeBackgroundColor($theme), 0.75)
 
     return backgroundColor
   }
@@ -61704,6 +61712,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         ..._DEFAULT_STYLE,
         color: this._color(),
         ...style,
+        background: '',
+        backgroundColor: '',
       })
 
       this._refresh_color()

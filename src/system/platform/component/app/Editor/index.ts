@@ -1,5 +1,4 @@
 import { NOOP } from '@_unit/unit/NOOP'
-import { $G } from '@_unit/unit/types/interface/async/$G'
 import { $U } from '@_unit/unit/types/interface/async/$U'
 import { $ } from '../../../../../Class/$'
 import { Element_ } from '../../../../../Class/Element'

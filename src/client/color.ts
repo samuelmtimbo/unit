@@ -148,8 +148,8 @@ export function isColorName(name: string): boolean {
   return _nameToColor[name]
 }
 
-export function nameToColor(name: string): string {
-  return _nameToColor[name]
+export function colorNameToHex(name: string): string {
+  return _nameToColor[name] ?? name
 }
 
 export function isHex(name: string): boolean {
@@ -184,7 +184,7 @@ export function colorToHex(color: string): string {
   } else if (isRgbaString(color)) {
     hex = rgbaStringToHex(color)
   } else {
-    hex = nameToColor(color) ?? color
+    hex = colorNameToHex(color) ?? color
   }
 
   return hex
