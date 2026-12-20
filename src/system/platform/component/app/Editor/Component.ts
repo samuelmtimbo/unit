@@ -22241,8 +22241,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       }
 
       for (const sub_component_id of ordered_sub_component_ids) {
-        this._append_sub_component_all_missing_root(sub_component_id)
         this._append_sub_component_root_base(sub_component_id)
+        this._append_sub_component_all_missing_root(sub_component_id)
       }
 
       for (const sub_component_id of sub_component_parent_root) {
@@ -24679,8 +24679,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     this._finish_component()
 
     for (const sub_component_id of ordered_sub_component_ids) {
-      this._append_sub_component_all_missing_root(sub_component_id)
       this._append_sub_component_root_base(sub_component_id)
+      this._append_sub_component_all_missing_root(sub_component_id)
     }
   }
 
@@ -26976,8 +26976,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
               }
 
               for (const sub_component_id of this._fullwindow_component_ids) {
-                this._append_sub_component_all_missing_root(sub_component_id)
                 this._append_sub_component_base(sub_component_id)
+                this._append_sub_component_all_missing_root(sub_component_id)
               }
 
               for (const sub_component_id of this._fullwindow_component_ids) {
@@ -29103,8 +29103,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
         this._enter_sub_component_frame(sub_component_id)
 
-        this._append_sub_component_all_missing_root(sub_component_id)
         this._append_sub_component_base(sub_component_id)
+
+        this._append_sub_component_all_missing_root(sub_component_id)
 
         callback()
       }
@@ -34027,11 +34028,15 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           this._cancel_layout_child_transfer_animation(child_id, false)
           this._cancel_sub_component_base_animation(child_id, false)
 
+          this._append_sub_component_root_base(child_id)
+
           this._insert_sub_component_child(parent_id, child_id)
         }
         for (const child_id of children) {
           this._cancel_layout_child_transfer_animation(child_id, false)
           this._cancel_sub_component_base_animation(child_id, false)
+
+          this._append_sub_component_root_base(child_id)
 
           this._insert_sub_component_child(parent_id, child_id)
         }
