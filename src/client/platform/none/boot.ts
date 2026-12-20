@@ -93,6 +93,11 @@ export function noneApi(): API {
         ) {
           throw new APINotSupportedError('Pointer Capture')
         },
+        isPointerCaptured(
+          pointerId: number
+        ) {
+          throw new APINotSupportedError('Pointer Capture')
+        },
       },
     },
     media: {

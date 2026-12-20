@@ -217,6 +217,9 @@ export type API = {
         element: HTMLElement | SVGElement,
         pointerId: number
       ) => Unlisten
+      isPointerCaptured: (
+        pointerId: number
+      ) => boolean
     }
   }
   url: {

@@ -759,7 +759,7 @@ export default class Bot extends Element<HTMLDivElement, Props> {
     }
 
     if (this._pointer_inside[pointerId]) {
-      // log('Bot', '__onContextPointerLeave', pointerId)
+      // console.log('Bot', '__onContextPointerLeave', pointerId)
 
       this._pointer_enter_count--
 
@@ -791,6 +791,11 @@ export default class Bot extends Element<HTMLDivElement, Props> {
   private _onContextPointerCancel = (event: UnitPointerEvent) => {
     const { pointerId } = event
     // console.log('Bot', '_onContextPointerCancel', pointerId)
+
+    if (this._container.hasPointerCapture(pointerId)) {
+      this._container.releasePointerCapture(pointerId)
+    }
+
     this.__onContextPointerLeave(event)
   }
 
@@ -836,10 +841,22 @@ export default class Bot extends Element<HTMLDivElement, Props> {
   }
 
   private _onContextPointerDown = (event: UnitPointerEvent) => {
+    const {
+      api: {
+        input: {
+          pointer: { isPointerCaptured },
+        },
+      },
+    } = this.$system
+
     const { pointerId, pointerType } = event
 
     if (!this._pointer_down[pointerId]) {
-      // log('Bot', '_onContextPointerDown', pointerId)
+      // console.log('Bot', '_onContextPointerDown', pointerId)
+
+      if (!isPointerCaptured(pointerId)) {
+        this._container.setPointerCapture(pointerId)
+      }
 
       const position = this._getXY(event)
 
@@ -905,6 +922,11 @@ export default class Bot extends Element<HTMLDivElement, Props> {
 
     if (this._pointer_down[pointerId]) {
       // console.log('Bot', '_onContextPointerUp', pointerId)
+
+      if (this._container.hasPointerCapture(pointerId)) {
+        this._container.releasePointerCapture(pointerId)
+      }
+
       this._remove_pointer_down(event)
 
       if (pointerType === 'pen') {

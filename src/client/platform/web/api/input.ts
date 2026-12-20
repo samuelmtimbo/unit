@@ -124,6 +124,9 @@ export function webInput(
           delete pointerCapture[pointerId]
         }
       },
+      isPointerCaptured(pointerId: number) {
+        return !!pointerCapture[pointerId]
+      },
     },
   }
 
