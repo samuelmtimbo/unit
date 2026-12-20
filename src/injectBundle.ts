@@ -8,7 +8,7 @@ export function injectUserBundle(
   registry: { lockSpec: RE['lockSpec']; injectSpecs: RE['injectSpecs'] },
   bundle: BundleSpec
 ) {
-  const { spec, specs = {} } = bundle
+  const { spec = {}, specs = {} } = bundle
 
   const specs_ = weakMerge(specs, { [spec.id]: spec })
 
