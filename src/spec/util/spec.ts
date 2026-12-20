@@ -793,7 +793,11 @@ export function isPinSpecRef(
   pinSpec: GraphPinSpec,
   visited: Set<string>
 ) {
-  const { plug = {} } = pinSpec
+  const { plug = {}, ref } = pinSpec
+
+  if (ref !== undefined) {
+    return ref
+  }
 
   for (const subPinId in plug) {
     const subPinSpec = plug[subPinId]
