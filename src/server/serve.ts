@@ -12,12 +12,11 @@ import { html } from '../html'
 import { injectUserBundle } from '../injectBundle'
 import { PATH_PUBLIC } from '../path'
 import { remapBundle } from '../spec/remapBundle'
-import _specs from '../system/_specs'
 import { BundleSpec } from '../types/BundleSpec'
 import { UCGJEE } from '../types/interface/UCGJEE'
 import { $G } from '../types/interface/async/$G'
 import { Async } from '../types/interface/async/Async'
-import { uuidNotIn } from '../util/id'
+import { uuid } from '../util/id'
 import { LOCAL_IP_ADDRESS } from './ip'
 import { files } from './middleware'
 import { PORT } from './port'
@@ -26,6 +25,7 @@ import { createServer, IncomingMessage, ServerResponse } from 'http'
 import { join, normalize, sep } from 'path'
 import { WebSocket, WebSocketServer } from 'ws'
 import { deepSet_ } from '../deepSet'
+import { emptySpec } from '../spec/util'
 import { clone } from '../util/clone'
 import BUNDLE_DEFAULT from './bundle.json'
 import BUNDLE_SERVER from './server.json'
@@ -397,8 +397,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
     let idleTimeout: number
 
-    let id: string = uuidNotIn(_specs)
-    let bundle: BundleSpec = { spec: { name: 'untitled', id }, specs: {} }
+    let bundle: BundleSpec = {}
     let graph: Graph
 
     const filename = `${port}.json`
@@ -441,6 +440,9 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
           HOSTNAME,
         },
       })
+
+      bundle.spec = bundle.spec || emptySpec()
+      bundle.spec.id = bundle.spec.id || uuid()
 
       const map = injectUserBundle(system, bundle)
 
