@@ -61596,7 +61596,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
-  private _background_color = (): string => {
+  private _gui_background_color = (): string => {
     const { style = {} } = this.$props
     const { $theme } = this.$context
 
@@ -61612,13 +61612,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     const { parent } = this.$props
 
     const color = this._color()
-    const backgroundColor = this._background_color()
 
     this._refresh_theme()
 
     mergePropStyle(this._graph, {
       color,
-      backgroundColor,
     })
 
     for (const unit_id in this._subgraph_cache) {
@@ -61633,7 +61631,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     if (!parent) {
       if (this._transcend) {
-        const backgroundColor = this._background_color()
+        const backgroundColor = this._gui_background_color()
 
         mergePropStyle(this._transcend, {
           backgroundColor,
@@ -61705,7 +61703,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       this._graph.setProp('style', {
         ..._DEFAULT_STYLE,
         color: this._color(),
-        backgroundColor: this._background_color(),
         ...style,
       })
 
