@@ -58,13 +58,13 @@
     "eventsource": "4.1.0",
     "fs-extra": "10.1.0",
     "glob": "14.0.6",
-    "jsdom": "24.0.0",
+    "jsdom": "31.3.0",
     "ws": "8.23.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/fs-extra": "9.0.13",
-    "@types/jsdom": "20.0.1",
+    "@types/jsdom": "30.0.0",
     "@types/node": "20.9.0",
     "@types/ws": "8.5.2",
     "@typescript-eslint/eslint-plugin": "8.73.0",
