@@ -1,5 +1,4 @@
 import { addListeners } from '../../../../../client/addListener'
-import { ANIMATION_C } from '../../../../../client/animation/ANIMATION_C'
 import { ANIMATION_T_S } from '../../../../../client/animation/ANIMATION_T_S'
 import { mergePropStyle } from '../../../../../client/component/mergeStyle'
 import { Element } from '../../../../../client/element'
@@ -399,51 +398,73 @@ export default class Transcend extends Element<HTMLDivElement, Props> {
     })
   }
 
+  private _cancel_y_animation = (): void => {
+    if (this._y_animation !== undefined) {
+      const {
+        api: {
+          animation: { cancelAnimationFrame },
+        },
+      } = this.$system
+
+      cancelAnimationFrame(this._y_animation)
+
+      this._y_animation = undefined
+    }
+  }
+
   private _animate_y = (target_y: number): void => {
     const {
       api: {
-        animation: { requestAnimationFrame, cancelAnimationFrame },
+        animation: { requestAnimationFrame },
       },
     } = this.$system
 
+    this._cancel_y_animation()
+
     this._y_target = target_y
 
-    if (this._y_animation) {
-      cancelAnimationFrame(this._y_animation)
+    const start_y = this._y
+    const dy = target_y - start_y
+    const duration_ms = ANIMATION_T_S * 1000
+
+    if (dy === 0 || duration_ms <= 0) {
+      this._y = target_y
+      mergePropStyle(this._container, {
+        top: `${this._y}px`,
+      })
+      return
     }
 
-    const dy0 = this._y_target - this._y
-
-    const k = ((dy0 / 12) * ANIMATION_T_S) / 0.2
+    const start_time = performance.now()
 
     const anim = () => {
-      const dy = this._y_target - this._y
+      const elapsed = performance.now() - start_time
+      const progress = Math.min(elapsed / duration_ms, 1)
 
-      const k = dy / (6 * ANIMATION_C)
-
-      if (Math.abs(dy) >= 1) {
-        this._y += k
-
-        this._y_animation = requestAnimationFrame(anim)
-      } else {
-        this._y = this._y_target
-      }
+      this._y = start_y + dy * progress
 
       mergePropStyle(this._container, {
         top: `${this._y}px`,
       })
+
+      if (progress < 1) {
+        this._y_animation = requestAnimationFrame(anim)
+      } else {
+        this._y_animation = undefined
+      }
     }
 
     this._y_animation = requestAnimationFrame(anim)
   }
 
   public hide(animate: boolean = true) {
-    // console.log('Transcend', 'hide', animate)
     this._hidden = true
 
     if (animate) {
       this._animate_y(-TRANSCEND_HEIGHT)
     } else {
+      this._cancel_y_animation()
+
       this._y = -TRANSCEND_HEIGHT
 
       mergePropStyle(this._container, {
@@ -453,12 +474,13 @@ export default class Transcend extends Element<HTMLDivElement, Props> {
   }
 
   public show(animate: boolean = true) {
-    // console.log('Transcend', 'show', animate)
     this._hidden = false
 
     if (animate) {
       this._animate_y(0)
     } else {
+      this._cancel_y_animation()
+
       this._y = 0
 
       mergePropStyle(this._container, {
