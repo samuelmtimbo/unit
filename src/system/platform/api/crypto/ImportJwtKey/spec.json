@@ -29,7 +29,7 @@
     }
   },
   "metadata": {
-    "icon": "lock",
+    "icon": "file-key",
     "description": "parse crypto jwk `key` given knowledge of `format`, `algorithm`, `extractable` and `keyUsages`",
     "link": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey",
     "tags": ["platform", "api", "crypto"]

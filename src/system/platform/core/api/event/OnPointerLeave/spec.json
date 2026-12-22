@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "mouse-pointer",
     "description": "listen to `element` pointerleave event",
     "tags": ["platform", "core", "api", "event"]
   },

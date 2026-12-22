@@ -39,7 +39,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "message-square",
     "description": "listen to `element` message event",
     "tags": ["platform", "core", "api", "event"]
   },

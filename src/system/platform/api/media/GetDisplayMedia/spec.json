@@ -19,7 +19,7 @@
   "id": "6705462c-5b47-11eb-9dfc-2f14c58b2789",
   "base": true,
   "metadata": {
-    "icon": "film",
+    "icon": "screen-share",
     "description": "prompts the user to capture the contents of a display or portion thereof",
     "tags": ["platform", "api", "media"],
     "globals": ["MediaDevices"],

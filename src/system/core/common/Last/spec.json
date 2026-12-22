@@ -125,7 +125,7 @@
     }
   },
   "metadata": {
-    "icon": "info-square",
+    "icon": "chevron-last",
     "description": "last element of `a`",
     "position": {
       "merge": {

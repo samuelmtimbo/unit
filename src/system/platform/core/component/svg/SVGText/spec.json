@@ -103,7 +103,7 @@
   "inputs": {},
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "type",
     "description": "SVG text"
   },
   "render": true,

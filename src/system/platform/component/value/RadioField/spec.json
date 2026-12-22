@@ -30,7 +30,7 @@
     }
   },
   "metadata": {
-    "icon": "form-input",
+    "icon": "circle-dot",
     "description": "form input of type radio",
     "tags": ["platform", "component", "value"]
   },

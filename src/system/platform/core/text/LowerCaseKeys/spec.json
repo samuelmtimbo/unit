@@ -424,8 +424,8 @@
     }
   },
   "metadata": {
-    "icon": null,
-    "description": "",
+    "icon": "case-lower",
+    "description": "output `obj` by lowercasing all keys of input `object`",
     "position": {
       "merge": {
         "0": {

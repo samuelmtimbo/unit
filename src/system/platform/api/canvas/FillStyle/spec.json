@@ -17,7 +17,7 @@
     }
   },
   "metadata": {
-    "icon": "edit-3",
+    "icon": "paint-bucket",
     "description": "set current fillStyle",
     "tags": ["platform", "api", "canvas"]
   },

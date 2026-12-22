@@ -11,7 +11,7 @@
     }
   },
   "metadata": {
-    "icon": "value-absolute",
+    "icon": "shapes",
     "description": "output system `icons` dictionary",
     "tags": ["f", "math"]
   },

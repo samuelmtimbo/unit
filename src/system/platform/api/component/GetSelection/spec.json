@@ -19,7 +19,7 @@
     }
   },
   "metadata": {
-    "icon": "space",
+    "icon": "text-select",
     "description": "get the selection object inside `component`",
     "tags": ["platform", "api", "component"]
   },

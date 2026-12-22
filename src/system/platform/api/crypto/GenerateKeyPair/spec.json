@@ -31,7 +31,7 @@
     }
   },
   "metadata": {
-    "icon": "lock",
+    "icon": "key-round",
     "description": "generate cryptographic public and private key pairs based on `algorithm`",
     "link": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey",
     "tags": ["platform", "api", "crypto"]

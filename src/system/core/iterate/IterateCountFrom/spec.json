@@ -71,7 +71,7 @@
     }
   },
   "metadata": {
-    "icon": "sort-desc",
+    "icon": "tally-5",
     "description": "iteratively increment `count` starting from `init`",
     "tags": ["core", "iterate"]
   },

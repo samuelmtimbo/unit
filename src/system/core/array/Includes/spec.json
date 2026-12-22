@@ -447,7 +447,7 @@
     }
   },
   "metadata": {
-    "icon": "info-square",
+    "icon": "search-check",
     "description": "find whether array `a[]` contains an element of value `a`",
     "tags": ["core", "array"],
     "position": {

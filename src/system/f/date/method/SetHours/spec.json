@@ -24,7 +24,7 @@
     }
   },
   "metadata": {
-    "icon": "calendar",
+    "icon": "clock",
     "description": "set `date` hours, minutes, seconds and milliseconds",
     "tags": ["f", "date"]
   },

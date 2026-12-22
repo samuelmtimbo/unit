@@ -20,7 +20,7 @@
     }
   },
   "metadata": {
-    "icon": "activity",
+    "icon": "clock",
     "description": "apply delay to audio signal",
     "tags": ["platform", "api", "media", "audio"],
     "globals": ["AudioContext"]

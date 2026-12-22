@@ -229,7 +229,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "search",
     "description": "find the first element index of `a` which equals to `b`",
     "position": {
       "merge": {

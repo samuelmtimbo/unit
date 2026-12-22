@@ -152,7 +152,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "keyboard",
     "description": "listen for \"Enter\" keydown",
     "position": {
       "merge": {

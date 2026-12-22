@@ -182,7 +182,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "search",
     "description": "find index `i` of last element in array `a` for which `test` is true after index `from` or `default` if not found",
     "tags": ["core", "array"]
   },

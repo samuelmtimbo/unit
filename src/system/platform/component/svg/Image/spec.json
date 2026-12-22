@@ -29,7 +29,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "image",
     "description": "SVG image element",
     "tags": ["platform", "component", "svg"]
   },

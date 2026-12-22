@@ -16,7 +16,7 @@
     }
   },
   "metadata": {
-    "icon": "server",
+    "icon": "cpu",
     "description": "remote control a new worker system",
     "tags": ["platform", "process"]
   },

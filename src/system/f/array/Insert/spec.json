@@ -17,7 +17,7 @@
     }
   },
   "metadata": {
-    "icon": "info-square",
+    "icon": "list-plus",
     "description": "insert `b` element into `a` at index `i`",
     "tags": ["f", "array"]
   },

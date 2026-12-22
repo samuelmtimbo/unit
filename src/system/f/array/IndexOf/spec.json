@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "info-square",
+    "icon": "search",
     "description": "find index `i` of the element `a` on array `a[]` or -1 if not found",
     "tags": ["f", "array"]
   },

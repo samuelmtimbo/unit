@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "ruler",
+    "icon": "case-upper",
     "description": "convert string to upper case",
     "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase",
     "tags": ["f", "string"]

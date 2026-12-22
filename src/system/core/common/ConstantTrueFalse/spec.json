@@ -34,6 +34,7 @@
   "merges": {},
   "component": {},
   "metadata": {
+    "icon": "toggle-left",
     "description": "output true and false, forever",
     "tags": ["core", "common"]
   },

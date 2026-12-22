@@ -1310,7 +1310,7 @@
     "defaultHeight": 180
   },
   "metadata": {
-    "icon": "square",
+    "icon": "columns-2",
     "description": "adjustable vertically split container",
     "tags": ["platform", "core", "component"],
     "position": {

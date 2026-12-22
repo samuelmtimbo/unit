@@ -285,7 +285,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "funnel",
     "description": "filter list `a` all elements with `key` `value`",
     "position": {
       "merge": {

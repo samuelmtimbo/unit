@@ -51,7 +51,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "align-center-vertical",
     "description": "column flexbox with centered content",
     "tags": ["platform", "core", "component"]
   },

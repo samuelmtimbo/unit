@@ -50,7 +50,7 @@
     }
   },
   "metadata": {
-    "icon": "send",
+    "icon": "key-round",
     "description": "build HTTP token auth header options",
     "tags": ["platform", "core", "rest"]
   },

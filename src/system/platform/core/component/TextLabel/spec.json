@@ -87,8 +87,8 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": null,
-    "description": ""
+    "icon": "tag",
+    "description": "text label"
   },
   "render": true,
   "component": {

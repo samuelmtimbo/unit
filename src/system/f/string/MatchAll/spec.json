@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "ruler",
+    "icon": "regex",
     "description": "match a string against a regular expression",
     "tags": ["f", "string"]
   },

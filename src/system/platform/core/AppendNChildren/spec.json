@@ -124,7 +124,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "square-plus",
     "description": "append the same `child` class `n` times"
   },
   "id": "c6896674-a9f9-4754-838e-5e3b71694d79"

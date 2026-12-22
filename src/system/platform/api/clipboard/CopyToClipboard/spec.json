@@ -7,7 +7,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "clipboard",
+    "icon": "clipboard-copy",
     "description": "copy `text` to clipboard",
     "tags": ["platform", "api", "clipboard"]
   },

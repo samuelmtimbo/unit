@@ -21,7 +21,7 @@
   },
   "merges": {},
   "metadata": {
-    "icon": "x",
+    "icon": "remove-formatting",
     "description": "remove all string `str` whitespace",
     "tags": ["core", "string"]
   },

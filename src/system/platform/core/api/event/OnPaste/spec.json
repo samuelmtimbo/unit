@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "clipboard-paste",
     "description": "listen to `element` paste event",
     "tags": ["platform", "core", "api", "event"]
   },

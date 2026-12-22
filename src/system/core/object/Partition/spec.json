@@ -216,7 +216,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets-curly",
+    "icon": "split",
     "description": "build `obj` by getting all `keys` from input `obj`",
     "tags": ["core", "object"]
   },

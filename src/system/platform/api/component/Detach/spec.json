@@ -19,7 +19,7 @@
   "outputs": {},
   "base": true,
   "metadata": {
-    "icon": "square",
+    "icon": "unlink",
     "description": "visually append `component` to `host` without affecting tree structure",
     "tags": ["platform", "api", "component"]
   },

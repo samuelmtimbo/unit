@@ -491,7 +491,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "search",
     "description": "find index `i` of first element in array `a` for which `test` is true",
     "tags": ["core", "array"],
     "position": {

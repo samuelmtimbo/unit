@@ -23,7 +23,7 @@
     }
   },
   "metadata": {
-    "icon": "form-input",
+    "icon": "file-input",
     "description": "single line text input",
     "tags": ["platform", "component", "value"]
   },

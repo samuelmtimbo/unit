@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "tilde",
+    "icon": "decimals-arrow-left",
     "description": "round the number `n` to the specified number of `digits`",
     "tags": ["f", "number"]
   },

@@ -11,7 +11,7 @@
     }
   },
   "metadata": {
-    "icon": "circle",
+    "icon": "zap",
     "description": "output `a` only once",
     "tags": ["f", "meta"]
   },

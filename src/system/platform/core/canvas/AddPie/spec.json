@@ -515,7 +515,7 @@
     }
   },
   "metadata": {
-    "icon": "edit-3",
+    "icon": "chart-pie",
     "description": "add a pie to current sub-path",
     "tags": ["platform", "core", "canvas"],
     "position": {

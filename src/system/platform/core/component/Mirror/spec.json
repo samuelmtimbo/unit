@@ -74,7 +74,7 @@
     }
   },
   "metadata": {
-    "icon": "video",
+    "icon": "mirror-rectangular",
     "description": "default user media",
     "tags": ["platform", "core", "component"]
   },

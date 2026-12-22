@@ -11,7 +11,7 @@
     }
   },
   "metadata": {
-    "icon": "circle",
+    "icon": "arrow-up-to-line",
     "description": "ceil of a number",
     "tags": ["f", "math"]
   },

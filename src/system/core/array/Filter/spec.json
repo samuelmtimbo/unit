@@ -117,7 +117,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "funnel",
     "description": "filter a list `a`",
     "tags": ["core", "array"]
   },

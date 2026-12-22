@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "door-closed",
     "description": "listen to `element` \"close\" event",
     "tags": ["platform", "core", "api", "event"]
   },

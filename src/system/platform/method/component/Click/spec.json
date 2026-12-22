@@ -17,7 +17,7 @@
   },
   "base": true,
   "metadata": {
-    "icon": "square",
+    "icon": "mouse-pointer-click",
     "description": "click on `component`",
     "tags": ["platform", "api", "component"]
   },

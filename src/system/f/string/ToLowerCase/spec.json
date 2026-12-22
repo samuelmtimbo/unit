@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "ruler",
+    "icon": "case-lower",
     "description": "convert string to lower case",
     "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase",
     "tags": ["f", "string"]

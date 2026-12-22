@@ -16,7 +16,7 @@
     }
   },
   "metadata": {
-    "icon": "server",
+    "icon": "power",
     "description": "boot a new sub system",
     "tags": ["platform", "method", "process"]
   },

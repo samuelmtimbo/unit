@@ -43,7 +43,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "chevron-last",
     "description": "last position of `a`",
     "tags": ["core", "common"]
   },

@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "circle-alert",
     "description": "listen to `element` \"error\" event",
     "tags": ["platform", "api", "notification"]
   },

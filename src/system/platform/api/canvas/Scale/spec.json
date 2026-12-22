@@ -20,7 +20,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "edit-3",
+    "icon": "scaling",
     "description": "scale a `canvas`",
     "tags": ["platform", "api", "canvas"]
   },

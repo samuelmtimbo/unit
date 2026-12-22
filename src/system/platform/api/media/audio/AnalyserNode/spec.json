@@ -20,7 +20,7 @@
     }
   },
   "metadata": {
-    "icon": "activity",
+    "icon": "audio-lines",
     "description": "provide real-time frequency and time-domain analysis information from input `node`",
     "tags": ["platform", "api", "media", "audio"],
     "globals": ["AudioAnalyser"]

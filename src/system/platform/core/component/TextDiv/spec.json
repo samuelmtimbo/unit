@@ -98,6 +98,7 @@
     "defaultHeight": 180
   },
   "metadata": {
+    "icon": "type",
     "description": "text inside a div",
     "tags": ["platform", "component", "app"]
   },

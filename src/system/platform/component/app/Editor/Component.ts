@@ -29278,9 +29278,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       datum_pin_node_id,
       datum_plug_node_id,
       {
-        removeMergeData: this._pod.$removeMergeData.bind(this._pod),
-        removeUnitPinData: this._pod.$removeUnitPinData.bind(this._pod),
-        removePinData: this._pod.$removePinData.bind(this._pod),
+        removeMergeData: this._pod.$removeMergeData.bind(this._pod, NOOP),
+        removeUnitPinData: this._pod.$removeUnitPinData.bind(this._pod, NOOP),
+        removePinData: this._pod.$removePinData.bind(this._pod, NOOP),
         removeData() {
           //
         },

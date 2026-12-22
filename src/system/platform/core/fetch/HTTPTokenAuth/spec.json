@@ -13,7 +13,7 @@
   },
   "merges": {},
   "metadata": {
-    "icon": "send",
+    "icon": "key-round",
     "description": "build HTTP token auth value",
     "tags": ["platform", "core", "rest"]
   },

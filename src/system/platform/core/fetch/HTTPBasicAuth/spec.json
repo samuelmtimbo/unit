@@ -65,7 +65,7 @@
     }
   },
   "metadata": {
-    "icon": "send",
+    "icon": "key-round",
     "description": "build HTTP basic auth header value",
     "tags": ["platform", "core", "rest"]
   },

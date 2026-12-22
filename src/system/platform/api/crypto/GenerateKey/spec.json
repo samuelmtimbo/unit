@@ -26,7 +26,7 @@
     }
   },
   "metadata": {
-    "icon": "lock",
+    "icon": "key-round",
     "description": "generate single cryptographic key based on `algorithm`",
     "link": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey",
     "tags": ["platform", "api", "crypto"]

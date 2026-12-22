@@ -17,7 +17,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "wand-sparkles",
     "description": "SVG feDiffuseLighting element",
     "tags": ["platform", "component", "svg"]
   },

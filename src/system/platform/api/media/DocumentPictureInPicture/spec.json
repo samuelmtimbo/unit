@@ -18,7 +18,7 @@
   "outputs": {},
   "metadata": {
     "complexity": 13,
-    "icon": "arrow-up-right",
+    "icon": "picture-in-picture-2",
     "description": "request picture in picture window for `media`",
     "tags": ["platform", "api", "media"],
     "globals": ["Video"]

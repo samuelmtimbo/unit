@@ -157,7 +157,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "arrow-left-right",
     "description": "swap elements at position `i` and `j` ",
     "tags": ["core", "array"]
   },

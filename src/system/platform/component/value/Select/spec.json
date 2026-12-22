@@ -21,7 +21,7 @@
     }
   },
   "metadata": {
-    "icon": "form-input",
+    "icon": "chevrons-up-down",
     "description": "select HTML element",
     "tags": ["platform", "component", "value"]
   },

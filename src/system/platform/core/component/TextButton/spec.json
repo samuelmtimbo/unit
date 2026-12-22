@@ -42,7 +42,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "rectangle-horizontal",
     "description": "text button"
   },
   "render": true,

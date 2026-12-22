@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "grab",
     "description": "listen to `element` dragstart event",
     "tags": ["platform", "core", "api", "event"]
   },

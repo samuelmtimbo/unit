@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "keyboard",
     "description": "listen to `element` keydown event",
     "tags": ["platform", "core", "api", "event"]
   },

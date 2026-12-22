@@ -51,8 +51,8 @@
     }
   },
   "metadata": {
-    "icon": "question",
-    "description": "NOT logic operator",
+    "icon": "bitwise-nor",
+    "description": "NOR logic operator",
     "tags": ["core", "common"]
   },
   "id": "561db4ce-1631-4d66-a047-140fb6e814a6",

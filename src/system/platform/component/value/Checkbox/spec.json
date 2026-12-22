@@ -22,7 +22,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "square-check",
     "description": "checkbox",
     "tags": ["platform", "component", "value"]
   },

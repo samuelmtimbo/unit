@@ -100,7 +100,7 @@
     }
   },
   "metadata": {
-    "icon": "plus",
+    "icon": "sigma",
     "description": "add `n` next numbers to `from`",
     "tags": ["core", "common"]
   },

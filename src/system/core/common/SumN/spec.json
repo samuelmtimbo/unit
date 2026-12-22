@@ -13,7 +13,7 @@
   },
   "merges": {},
   "metadata": {
-    "icon": "plus",
+    "icon": "sigma",
     "description": "sum the next `n` `a`",
     "tags": ["core", "common"]
   },

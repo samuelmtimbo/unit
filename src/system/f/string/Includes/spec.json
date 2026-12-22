@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "regex",
+    "icon": "search-check",
     "description": "check whether string `str` contains `search`",
     "tags": ["f", "string"]
   },

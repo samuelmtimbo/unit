@@ -23,7 +23,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "cast",
     "description": "request a stream containing a real-time video capture of the `media` element",
     "tags": ["platform", "api", "media"],
     "globals": ["MediaSource"]

@@ -20,7 +20,7 @@
     }
   },
   "metadata": {
-    "icon": "ruler",
+    "icon": "arrow-right-from-line",
     "description": "match a string against a regular expression",
     "tags": ["f", "string"]
   },

@@ -87,7 +87,7 @@
   },
   "component": {},
   "metadata": {
-    "icon": "object-set",
+    "icon": "object-get",
     "description": "read `unit` input `name`",
     "tags": ["platform", "core", "unit"]
   },

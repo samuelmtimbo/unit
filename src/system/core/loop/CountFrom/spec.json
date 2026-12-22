@@ -42,7 +42,7 @@
     }
   },
   "metadata": {
-    "icon": "sort-desc",
+    "icon": "tally-5",
     "description": "iteratively count `a`, starting from `init`",
     "tags": ["core", "loop"]
   },

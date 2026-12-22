@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "grab",
     "description": "listen to `element` dragend event",
     "tags": ["platform", "core", "api", "event"]
   },

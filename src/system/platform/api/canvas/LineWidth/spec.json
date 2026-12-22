@@ -20,7 +20,7 @@
     }
   },
   "metadata": {
-    "icon": "edit-3",
+    "icon": "stroke-width",
     "description": "set the color, gradient, or pattern to use for stroke",
     "tags": ["platform", "api", "canvas"]
   },

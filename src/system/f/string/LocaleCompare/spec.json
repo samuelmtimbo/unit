@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "plus",
+    "icon": "languages",
     "description": "compare two strings in alphabetical order",
     "tags": ["f", "string"]
   },

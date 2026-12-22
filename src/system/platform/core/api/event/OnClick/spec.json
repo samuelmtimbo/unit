@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "mouse-pointer-click",
     "description": "listen to `element` click event",
     "tags": ["platform", "core", "api", "event"]
   },

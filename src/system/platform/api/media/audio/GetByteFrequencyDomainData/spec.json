@@ -22,7 +22,7 @@
     }
   },
   "metadata": {
-    "icon": "activity",
+    "icon": "audio-lines",
     "description": "copies the current frequency data into a unsigned byte array",
     "tags": ["platform", "api", "media", "audio"],
     "globals": ["AudioAnalyser"]

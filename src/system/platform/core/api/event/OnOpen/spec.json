@@ -37,7 +37,7 @@
     }
   },
   "metadata": {
-    "icon": "square",
+    "icon": "door-open",
     "description": "listen to `element` \"open\" event",
     "tags": ["platform", "core", "api", "event"]
   },

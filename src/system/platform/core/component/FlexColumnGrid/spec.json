@@ -50,7 +50,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "layout-grid",
     "description": "grid flexbox",
     "tags": ["platform", "core", "component"]
   },

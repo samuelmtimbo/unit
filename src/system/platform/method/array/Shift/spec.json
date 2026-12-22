@@ -19,7 +19,7 @@
     }
   },
   "metadata": {
-    "icon": "info-square",
+    "icon": "arrow-left-from-line",
     "description": "remove `first` element of `a`",
     "tags": ["platform", "method", "array"]
   },

@@ -34,7 +34,7 @@
   },
   "base": true,
   "metadata": {
-    "icon": "square",
+    "icon": "square-plus",
     "description": "append `child` instance to `parent`",
     "tags": ["platform", "api", "component"]
   },

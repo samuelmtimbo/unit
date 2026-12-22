@@ -79,7 +79,7 @@
     }
   },
   "metadata": {
-    "icon": "plus",
+    "icon": "sigma",
     "description": "sum all elements of array `a`",
     "tags": ["core", "array"]
   },

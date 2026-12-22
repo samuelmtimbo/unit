@@ -20,7 +20,7 @@
     }
   },
   "metadata": {
-    "icon": "activity",
+    "icon": "volume-2",
     "description": "apply gain to audio signal",
     "tags": ["platform", "api", "media", "audio"],
     "globals": ["AudioContext"]

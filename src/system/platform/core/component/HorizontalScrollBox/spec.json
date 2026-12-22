@@ -79,7 +79,7 @@
     "defaultHeight": 180
   },
   "metadata": {
-    "icon": "square",
+    "icon": "gallery-horizontal",
     "description": "horizontal scroll container",
     "tags": ["platform", "core", "component"]
   },

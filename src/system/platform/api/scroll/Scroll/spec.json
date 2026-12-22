@@ -11,7 +11,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "send",
+    "icon": "scroll",
     "description": "scroll `component`",
     "tags": ["platform", "api"]
   },

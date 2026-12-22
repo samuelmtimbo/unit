@@ -19,7 +19,7 @@
   "id": "a6e30b43-9ab4-4206-bfba-3f2129faac30",
   "base": true,
   "metadata": {
-    "icon": "film",
+    "icon": "webcam",
     "description": "get user's default audio/video media stream",
     "tags": ["platform", "api", "media"],
     "globals": ["MediaDevices"]

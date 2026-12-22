@@ -71,7 +71,7 @@
     }
   },
   "metadata": {
-    "icon": "ruler",
+    "icon": "angle",
     "description": "convert angle in degrees to radians",
     "tags": ["platform", "core", "geometry", "trigonometry"]
   },

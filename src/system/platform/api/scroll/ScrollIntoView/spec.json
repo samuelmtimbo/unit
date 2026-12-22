@@ -16,7 +16,7 @@
     }
   },
   "metadata": {
-    "icon": "send",
+    "icon": "scroll",
     "description": "scroll parent until `component` is visible",
     "tags": ["platform", "api"]
   },

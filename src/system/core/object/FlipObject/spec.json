@@ -188,7 +188,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets-curly",
+    "icon": "arrow-left-right",
     "description": "flip object `obj` key-values"
   },
   "id": "c20eae57-35d5-40ce-a42c-42f6bae42ae6",

@@ -105,7 +105,7 @@
     }
   },
   "metadata": {
-    "icon": "brackets",
+    "icon": "funnel",
     "description": "filter `a` elements with prop `k` equal to `v`",
     "tags": ["core", "array"]
   },

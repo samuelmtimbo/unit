@@ -93,7 +93,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "brackets-curly",
+    "icon": "clipboard-copy",
     "description": "copy `graph` bundle to clipboard"
   },
   "id": "58ecd331-f5e8-4089-a2d0-b6ad8410d994"

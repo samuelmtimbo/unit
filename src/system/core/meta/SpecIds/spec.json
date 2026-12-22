@@ -68,7 +68,7 @@
   },
   "id": "4f8c249e-9bbf-11eb-b3ff-e3ecdde1acd1",
   "metadata": {
-    "icon": null,
+    "icon": "hash",
     "description": "all system spec ids",
     "tags": ["core", "meta"]
   },

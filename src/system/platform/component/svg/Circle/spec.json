@@ -25,7 +25,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "square",
+    "icon": "circle",
     "description": "SVG circle",
     "tags": ["platform", "component", "svg"]
   },

@@ -86,13 +86,13 @@
         "children": []
       }
     },
-    "metadata": {
-      "icon": "square",
-      "description": "container with y scroll snap",
-      "complexity": 109
-    },
     "defaultWidth": 240,
     "defaultHeight": 240
+  },
+  "metadata": {
+    "icon": "gallery-horizontal",
+    "description": "container with y scroll snap",
+    "complexity": 109
   },
   "id": "44a75416-9cc9-4889-b4c5-ad9b661a8cdf",
   "type": "`U`&`C`&`G`",

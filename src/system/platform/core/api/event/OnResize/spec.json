@@ -73,7 +73,7 @@
   },
   "merges": {},
   "metadata": {
-    "icon": "square",
+    "icon": "scaling",
     "description": "listen to `element` 'resize' event",
     "tags": ["platform", "core", "api", "event"]
   },

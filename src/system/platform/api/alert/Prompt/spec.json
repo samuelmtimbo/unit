@@ -20,7 +20,7 @@
     }
   },
   "metadata": {
-    "icon": "tilde",
+    "icon": "message-circle-question-mark",
     "description": "identify data type",
     "tags": ["platform", "api", "base64"]
   },

@@ -17,7 +17,7 @@
     }
   },
   "metadata": {
-    "icon": "edit-3",
+    "icon": "move",
     "description": "add a translation to the current transformation matrix",
     "link": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/translate",
     "tags": ["platform", "api", "canvas"]

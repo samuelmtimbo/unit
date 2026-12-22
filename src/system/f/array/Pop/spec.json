@@ -14,7 +14,7 @@
     }
   },
   "metadata": {
-    "icon": "axe",
+    "icon": "arrow-right-from-line",
     "description": "remove the `last` element from `a`",
     "tags": ["f", "array"]
   },

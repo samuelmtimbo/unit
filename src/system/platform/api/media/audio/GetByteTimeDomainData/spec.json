@@ -22,7 +22,7 @@
     }
   },
   "metadata": {
-    "icon": "activity",
+    "icon": "audio-waveform",
     "description": "copies the current time data into an unsigned byte array",
     "tags": ["platform", "api", "media", "audio"],
     "globals": ["AudioAnalyser"]

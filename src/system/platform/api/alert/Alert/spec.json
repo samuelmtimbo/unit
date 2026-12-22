@@ -7,7 +7,7 @@
   },
   "outputs": {},
   "metadata": {
-    "icon": "tilde",
+    "icon": "alert-triangle",
     "description": "display a dialog with an optional message and wait until user dismisses it",
     "tags": ["platform", "api", "base64"]
   },

@@ -38,7 +38,7 @@
   "id": "7e1b3a4c-be6b-11eb-b098-1b6b9db93f1e",
   "base": true,
   "metadata": {
-    "icon": "film",
+    "icon": "camcorder",
     "description": "provides functionality to record media",
     "tags": ["platform", "api", "media"],
     "globals": ["MediaRecorder"]
