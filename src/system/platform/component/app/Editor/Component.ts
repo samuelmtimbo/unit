@@ -26459,7 +26459,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     // console.log('Graph', '_pod_remove_pin_data', type, pinId)
 
     this._pod_remove_exposed_pin_datum__template(type, pinId, {
-      removePinData: this._pod.$removePinData.bind(this._pod),
+      removePinData: this._pod.$removePinData.bind(this._pod, NOOP),
     })
   }
 
