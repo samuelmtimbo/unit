@@ -8953,17 +8953,20 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     unit_id: string,
     new_unit_id: string,
     name: string,
-    new_spec_id: string
+    new_spec_id: string,
+    new_spec?: GraphSpec
   ): void => {
     const { newSpec } = this.$props
 
     const spec = this._get_unit_spec(unit_id) as GraphSpec
 
-    const new_spec = clone(spec)
+    if (!new_spec) {
+      new_spec = clone(spec)
 
-    new_spec.name = name
+      new_spec.name = name
 
-    newSpec(new_spec, new_spec_id)
+      newSpec(new_spec, new_spec_id)
+    }
 
     const unit_data = this._get_unit_data(unit_id)
 
@@ -10911,7 +10914,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     const should_unregister =
       unit_id !== this._search_unit_id && unit_spec.id !== bundle.unit.id
 
-    this._state_remove_unit(unit_id, should_unregister)
+    const should_unregister_deep = false
+
+    this._state_remove_unit(unit_id, should_unregister, should_unregister_deep)
 
     this._state_add_unit(
       new_unit_id,
@@ -58139,27 +58144,42 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (this._is_spec_updater(path)) {
       const spec =
         path.length === 0
-          ? this._spec
+          ? clone(this._spec)
           : clone(findSpecAtPath(specs, this._spec, path))
 
-      const prev_spec_id = getUnit(spec, unitId).id
+      const prev_unit_spec_id = getUnit(spec, unitId).id
+      const prev_unit_spec = getSpec(prev_unit_spec_id) as GraphSpec
 
-      setUnitId({ unitId, newUnitId }, spec)
+      let new_unit_spec: GraphSpec
 
-      if (!hasSpec(specId)) {
-        const prev_spec = clone(getSpec(prev_spec_id)) as GraphSpec
+      if (hasSpec(specId)) {
+        new_unit_spec = getSpec(specId) as GraphSpec
+      } else {
+        const prev_unit_spec_clone = clone(prev_unit_spec) as GraphSpec
 
-        prev_spec.name = name
+        prev_unit_spec_clone.name = name
 
-        newSpec(clone(prev_spec), specId)
+        new_unit_spec = newSpec(prev_unit_spec_clone, specId)
       }
 
-      this._register_spec(specId, specs, false)
-      this._unregister_spec(prev_spec_id, false)
+      if (path.length === 0) {
+        this._state_set_unit_name(
+          unitId,
+          newUnitId,
+          name,
+          specId,
+          new_unit_spec
+        )
+      } else {
+        setUnitId({ unitId, newUnitId }, spec)
 
-      deepSet_(spec, ['units', newUnitId, 'id'], specId)
+        this._register_spec(specId, specs, false)
+        this._unregister_spec(prev_unit_spec_id, false)
 
-      setSpec(spec.id, spec)
+        deepSet_(spec, ['units', newUnitId, 'id'], specId)
+
+        setSpec(spec.id, spec)
+      }
     }
   }
 
