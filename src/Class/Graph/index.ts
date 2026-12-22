@@ -6015,7 +6015,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     fork && graph.fork(spec.id, true, bubble)
 
-    moveSubgraph(this, graph, map, moves, false)
+    moveSubgraph(this, graph, map, moves, false, id)
   }
 
   public getUnitMergesSpec(unitId: string): GraphMergesSpec {
@@ -6096,7 +6096,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     fork && graph.fork(spec.id, true, bubble)
 
-    moveSubgraph(graph, this, map, moves, true)
+    moveSubgraph(graph, this, map, moves, true, id)
   }
 
   public getGraphUnitBundleSpec(graphId: string): BundleSpec {
@@ -6301,7 +6301,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     action: Action,
     fork: boolean,
     bubble: boolean,
-    propagate: boolean
+    propagate: boolean,
+    id: string = ''
   ): void {
     // console.log('act', action.type, action.data, propagate)
 

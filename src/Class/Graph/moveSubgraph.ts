@@ -13,7 +13,8 @@ export function moveSubgraph<T extends UCG<Dict<any>, Dict<any>, any>>(
   target: Graph<T>,
   map: MoveMapping,
   moves: Moves,
-  reverse: boolean
+  reverse: boolean,
+  id: string
 ) {
   let units: Dict<Unit> = {}
 
@@ -65,8 +66,8 @@ export function moveSubgraph<T extends UCG<Dict<any>, Dict<any>, any>>(
   }
 
   if (reverse) {
-    source.emit('bulk_edit', actions, [], '')
+    source.emit('bulk_edit', actions, [], id)
   } else {
-    target.emit('bulk_edit', actions, [], '')
+    target.emit('bulk_edit', actions, [], id)
   }
 }
