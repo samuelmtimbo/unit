@@ -258,7 +258,7 @@ export type API = {
     downloadText: (opt: IDownloadTextOpt) => Promise<void>
   }
   screen: {
-    devicePixelRatio?: number
+    devicePixelRatio: number
     wakeLock: {
       request: (type?: 'screen') => Promise<WakeLockSentinel>
     }

@@ -1,0 +1,22 @@
+{
+  "name": "device pixel ratio",
+  "inputs": {
+    "any": {
+      "type": "any"
+    }
+  },
+  "outputs": {
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "metadata": {
+    "icon": "lock",
+    "description": "get window device pixel ratio",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio",
+    "tags": ["platform", "api", "device"]
+  },
+  "id": "fe1f7c51-85f2-45ae-8940-27ef4c199c85",
+  "base": true,
+  "type": "`U`"
+}

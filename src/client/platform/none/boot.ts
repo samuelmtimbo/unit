@@ -115,6 +115,7 @@ export function noneApi(): API {
       },
     },
     screen: {
+      devicePixelRatio: 1,
       wakeLock: {
         request: () => {
           throw new APINotSupportedError('Screen Wake Lock')
