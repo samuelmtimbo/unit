@@ -1,13 +1,8 @@
 import { Graph } from '../../../Class/Graph'
+import { UCGJEE } from '../UCGJEE'
 import { $Graph } from './$Graph'
-import { AsyncComponent } from './AsyncComponent'
-import { AsyncG } from './AsyncG'
-import { AsyncJ } from './AsyncJ'
+import { Async } from './Async'
 
 export const AsyncGraph = (graph: Graph): $Graph => {
-  return {
-    ...AsyncComponent(graph),
-    ...AsyncG(graph),
-    ...AsyncJ(graph),
-  }
+  return Async(graph, UCGJEE, graph.__system.async)
 }
