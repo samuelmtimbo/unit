@@ -58842,8 +58842,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _get_core_icon_size = (unit_id: string): Size => {
     const { r } = this.get_node(unit_id)
 
-    const width = r
-    const height = width
+    const width = Math.min(r, 21)
+    const height = Math.min(width, 21)
 
     return {
       width,
