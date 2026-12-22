@@ -21,7 +21,7 @@
   "author": "Samuel Timbó <samuelmtimbo@gmail.com>",
   "license": "MIT",
   "engines": {
-    "node": ">=20.9"
+    "node": ">=22.22.2"
   },
   "scripts": {
     "v": "ts-node -T src/script/v.ts",
