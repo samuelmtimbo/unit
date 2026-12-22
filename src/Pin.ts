@@ -160,7 +160,7 @@ export class Pin<T = any> extends $<PinEvents<T>> implements V<T>, PI<T> {
     }
 
     if (data instanceof $) {
-      if (data.__.includes('U')) {
+      if (data.__.includes('U') && (data as Unit).play) {
         ;(data as Unit).play()
       }
 
