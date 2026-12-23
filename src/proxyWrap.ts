@@ -48,6 +48,10 @@ export function proxy<T extends object>(
 
             const $ref = value.call(target, data)
 
+            if (!$ref) {
+              return null
+            }
+
             if ($ref.__wrapped) {
               return $ref
             }
