@@ -39,7 +39,6 @@ export function graphComponentFromSpec(
 
 export function graphComponentFromId(
   system: System,
-
   specId: string,
   input: Dict<any> = {}
 ): { graph: G; component: Component } {
