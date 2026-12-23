@@ -708,6 +708,7 @@ import { $Component } from '../../../../../types/interface/async/$Component'
 import { $G } from '../../../../../types/interface/async/$G'
 import { $Graph } from '../../../../../types/interface/async/$Graph'
 import { $U } from '../../../../../types/interface/async/$U'
+import { $V } from '../../../../../types/interface/async/$V'
 import { AsyncGraph } from '../../../../../types/interface/async/AsyncGraph'
 import {
   randomTreeOfType,
@@ -33497,8 +33498,162 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   private _on_link_pin_long_click = (pin_node_id: string) => {
-    if (this._mode === 'change') {
-      // this._toggle_link_pin_memory(node_id)
+    const {
+      system,
+      specs,
+      typeCache,
+      container,
+      setSpec,
+      enterFullwindow,
+      leaveFullwindow,
+      dispatchEvent,
+    } = this.$props
+
+    const config = this._config()
+
+    if (this._mode === 'none') {
+      if (this._is_pin_node_ref(pin_node_id)) {
+        const { unitId, type, pinId } = segmentLinkPinNodeId(pin_node_id)
+
+        const type_tree = this._get_pin_type(pin_node_id)
+
+        if (type_tree.value.includes(`\`G\``)) {
+          const $unit: $Graph = (this._pod as $Graph).$refUnit({
+            unitId,
+            __: UCGJEE,
+          })
+
+          const $pin: $V = $unit.$refPin({ type, pinId, __: ['V'] })
+
+          const $graph = $pin.$refer({ __: UCGJEE })
+
+          const pod: $Graph = proxyWrap(AsyncGraph($graph), UCGJEE)
+
+          $graph.$getUnitBundleSpec({}, (unit_bundle: UnitBundleSpec) => {
+            const component = componentFromUnitBundle(system, unit_bundle)
+
+            for (const subComponentId in component.$subComponent) {
+              const sub_component = component.$subComponent[subComponentId]
+
+              sub_component.uncollapse(false)
+            }
+
+            component.removeAllRoot()
+
+            const animate = true
+
+            const editor = new Editor_(
+              {
+                graph: pod,
+                style: {
+                  transition: ifLinearTransition(animate, 'opacity'),
+                  opacity: '0',
+                },
+                disabled: true,
+                parent: null,
+                frame: this._frame,
+                leave: true,
+                frameOut: false,
+                container,
+                fullwindow: false,
+                component,
+                system,
+                typeCache,
+                specs,
+                config,
+                fork: true,
+                bubble: true,
+                ...([
+                  'hasSpec',
+                  'emptySpec',
+                  'getSpec',
+                  'setSpec',
+                  'newSpec',
+                  'deleteSpec',
+                  'forkSpec',
+                  'injectSpecs',
+                  'registerUnit',
+                  'shouldFork',
+                  'unregisterUnit',
+                  'newSpecId',
+                ].reduce((acc, name) => {
+                  return {
+                    ...acc,
+                    [name]: this.$props[name].bind(this.$props),
+                  }
+                }, {}) as RE),
+                dispatchEvent,
+                enterFullwindow,
+                leaveFullwindow,
+              },
+              this.$system
+            )
+
+            editor._graph.addEventListener(
+              makeCustomListener('leave', () => {
+                const {
+                  specs,
+                  api: {
+                    window: { setTimeout },
+                  },
+                } = this.$system
+
+                delete this._datum_sub_graph[pin_node_id]
+                delete this._datum_graph[pin_node_id]
+
+                editor.destroy()
+
+                this._show_transcend(animate)
+                this._enable_transcend()
+                this._enable_input()
+
+                this._main.$element.style.pointerEvents = 'inherit'
+                this._foreground.$element.style.pointerEvents = 'none'
+
+                this._unclear_main(animate)
+
+                mergePropStyle(editor, {
+                  transition: ifLinearTransition(animate, 'opacity'),
+                  opacity: '0',
+                })
+
+                if (animate) {
+                  setTimeout(() => {
+                    this._foreground.removeChild(editor)
+                  }, ANIMATION_T_MS)
+                } else {
+                  this._foreground.removeChild(editor)
+                }
+
+                this._pin_graph_editor = null
+
+                this.focus()
+              })
+            )
+
+            this._pin_graph_editor = editor
+
+            this._pin_sub_graph[pin_node_id] = editor
+            this._pin_graph[pin_node_id] = $graph
+
+            this._foreground.appendChild(editor)
+
+            this._clear_main(animate)
+
+            this._main.$element.style.pointerEvents = 'none'
+            this._foreground.$element.style.pointerEvents = 'inherit'
+
+            this._disable_input()
+            this._disable_transcend()
+
+            editor.setProp('disabled', false)
+            editor.focus()
+            editor.enter(animate, {}, false, false)
+
+            mergePropStyle(editor, { opacity: '1' })
+          })
+        }
+      }
     }
   }
 
@@ -33739,6 +33894,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _datum_sub_graph: Dict<Editor_> = {}
   private _datum_graph: Dict<Graph> = {}
   private _datum_graph_editor: Editor_ = null
+
+  private _pin_sub_graph: Dict<Editor_> = {}
+  private _pin_graph: Dict<$Graph> = {}
+  private _pin_graph_editor: Editor_ = null
 
   private _on_link_pin_long_press = (pin_node_id: string): void => {
     if (this._mode === 'none') {
