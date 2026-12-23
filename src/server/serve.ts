@@ -353,13 +353,13 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
   }
 
   if (opt.server) {
-    const { PERSISTANT: PERSISTENT_STR = 'true', HOSTNAME = 'localhost' } =
+    const { PERSISTENT: PERSISTENT_STR = 'true', HOSTNAME = 'localhost' } =
       process?.env as unknown as Record<string, string>
 
     const UNIT_DIR = getAppDataDir('unit')
-    const PERSISTANT = PERSISTENT_STR === 'true' ? true : false
+    const PERSISTENT = PERSISTENT_STR === 'true' ? true : false
 
-    let persistant = opt.persistent ?? PERSISTANT
+    let persistent = opt.persistent ?? PERSISTENT
 
     let connectedSockets = []
     let connectedUnlisten = []
@@ -375,7 +375,11 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
     const bundlePath = path.join(UNIT_DIR, filename)
 
-    log('server mode config', { bundlePath, persistant, hostname: HOSTNAME })
+    log('server mode config', {
+      bundlePath,
+      persistent,
+      hostname: HOSTNAME,
+    })
 
     try {
       bundle = await readJson(bundlePath)
@@ -421,7 +425,7 @@ export async function serve(opt: ServerOpt = { port: PORT }) {
 
       graph = new Graph(bundle.spec ?? {}, {}, system)
 
-      if (persistant) {
+      if (persistent) {
         graph.addListener('edit', () => {
           log('graph: edit detected, scheduling snapshot')
           const bundle = graph.getBundleSpec()
