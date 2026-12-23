@@ -32356,7 +32356,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           base,
           base_node,
           (leaf_id) => {
-            if (i === 0 && tree_changed) {
+            // if (i === 0 && tree_changed) {
+            if (i === 0) {
               const trait = extractTrait(this.$system, frame, measureText)
 
               base_trait = this._reflect_sub_component_base_trait(
