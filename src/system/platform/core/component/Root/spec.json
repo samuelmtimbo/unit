@@ -14,8 +14,8 @@
             "x": -208,
             "y": 27,
             "ext": {
-              "x": -393,
-              "y": 75
+              "x": -510,
+              "y": 33
             }
           }
         }
@@ -35,8 +35,8 @@
             "x": -234,
             "y": -81,
             "ext": {
-              "x": -384,
-              "y": -14
+              "x": -506,
+              "y": -37
             }
           }
         }
@@ -46,8 +46,9 @@
     "style": {
       "plug": {
         "0": {
-          "unitId": "io",
-          "pinId": "style"
+          "unitId": "mergedefault",
+          "pinId": "a",
+          "kind": "input"
         }
       },
       "metadata": {
@@ -56,8 +57,8 @@
             "x": -250,
             "y": -35,
             "ext": {
-              "x": -394,
-              "y": 34
+              "x": 288,
+              "y": 216
             }
           }
         }
@@ -66,8 +67,9 @@
     "graph": {
       "plug": {
         "0": {
-          "unitId": "graph",
-          "pinId": "graph"
+          "unitId": "io",
+          "pinId": "graph",
+          "kind": "input"
         }
       },
       "type": "`G`",
@@ -77,12 +79,13 @@
             "x": -310,
             "y": 67,
             "ext": {
-              "x": -512,
-              "y": 171
+              "x": -509,
+              "y": 69
             }
           }
         }
-      }
+      },
+      "ref": true
     },
     "config": {
       "plug": {
@@ -98,8 +101,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": -372,
-              "y": 199
+              "x": -506,
+              "y": 104
             }
           }
         }
@@ -112,7 +115,17 @@
           "pinId": "value"
         }
       },
-      "defaultIgnored": true
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": -493,
+              "y": -84
+            }
+          }
+        }
+      }
     },
     "d": {
       "plug": {
@@ -121,7 +134,37 @@
           "pinId": "d"
         }
       },
-      "defaultIgnored": true
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": -493,
+              "y": 150
+            }
+          }
+        }
+      }
+    },
+    "guiStyle": {
+      "plug": {
+        "0": {
+          "unitId": "io",
+          "pinId": "style",
+          "kind": "input"
+        }
+      },
+      "ref": false,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": -509,
+              "y": -2
+            }
+          }
+        }
+      }
     }
   },
   "outputs": {
@@ -138,8 +181,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 140,
-              "y": 40
+              "x": 23,
+              "y": -65
             }
           }
         }
@@ -158,8 +201,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 140,
-              "y": 139
+              "x": 37,
+              "y": 0
             }
           }
         }
@@ -172,7 +215,17 @@
           "pinId": "value"
         }
       },
-      "defaultIgnored": true
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 23,
+              "y": 49
+            }
+          }
+        }
+      }
     }
   },
   "units": {
@@ -180,11 +233,14 @@
       "id": "6f267de2-b02c-11ea-b55c-db553f4c6c45",
       "input": {
         "disabled": {
-          "data": "false",
+          "data": {
+            "ref": [],
+            "data": false
+          },
           "metadata": {
             "position": {
-              "x": -372,
-              "y": 83
+              "x": -485,
+              "y": 33
             }
           },
           "ignored": false
@@ -192,17 +248,24 @@
         "style": {
           "metadata": {
             "position": {
-              "x": -373,
-              "y": 45
+              "x": -485,
+              "y": 4
             }
           }
         },
-        "graph": {},
+        "graph": {
+          "metadata": {
+            "position": {
+              "x": -485,
+              "y": 63
+            }
+          }
+        },
         "fullwindow": {
           "metadata": {
             "position": {
-              "x": -373,
-              "y": 7
+              "x": -484,
+              "y": -27
             }
           },
           "ignored": false
@@ -210,8 +273,8 @@
         "frame": {
           "metadata": {
             "position": {
-              "x": 109,
-              "y": 89
+              "x": -6,
+              "y": -17
             }
           },
           "ignored": true
@@ -220,8 +283,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": -370,
-              "y": 207
+              "x": -482,
+              "y": 129
             }
           }
         },
@@ -229,13 +292,19 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": -370,
-              "y": 176
+              "x": -484,
+              "y": 94
             }
           }
         },
         "value": {
-          "ignored": false
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": -482,
+              "y": -62
+            }
+          }
         }
       },
       "output": {
@@ -243,8 +312,8 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 117,
-              "y": 58
+              "x": 6,
+              "y": -41
             }
           }
         },
@@ -252,56 +321,25 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 117,
-              "y": 120
+              "x": 8,
+              "y": 7
             }
           }
         },
         "value": {
-          "ignored": false
-        }
-      },
-      "metadata": {
-        "position": {
-          "x": -132,
-          "y": 89
-        }
-      }
-    },
-    "graph": {
-      "id": "324b9c5e-5810-11eb-bf7c-634b3bb07f8c",
-      "input": {
-        "graph": {
+          "ignored": false,
           "metadata": {
             "position": {
-              "x": -494,
-              "y": 155
-            }
-          }
-        },
-        "done": {
-          "metadata": {
-            "position": {
-              "x": -497,
-              "y": 121
-            }
-          }
-        }
-      },
-      "output": {
-        "graph": {
-          "metadata": {
-            "position": {
-              "x": -390,
-              "y": 129
+              "x": 0,
+              "y": 49
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": -450,
-          "y": 135
+          "x": -242,
+          "y": 33
         }
       }
     },
@@ -311,22 +349,198 @@
       "output": {},
       "metadata": {
         "position": {
-          "x": 411,
-          "y": -179
+          "x": 306,
+          "y": -263
+        }
+      }
+    },
+    "frame": {
+      "id": "d7c86a2a-489f-11eb-b83e-d3767f6d49b7",
+      "input": {
+        "style": {},
+        "attr": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 388,
+              "y": 111
+            }
+          }
+        }
+      },
+      "output": {},
+      "metadata": {
+        "position": {
+          "x": 567,
+          "y": 163
+        }
+      }
+    },
+    "mergedefault": {
+      "id": "304e98ac-bda1-11ea-b416-9746f024148c",
+      "input": {
+        "a": {
+          "metadata": {
+            "position": {
+              "x": 293,
+              "y": 193
+            }
+          }
+        },
+        "default": {}
+      },
+      "output": {
+        "a": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 330,
+          "y": 164
+        }
+      }
+    },
+    "get": {
+      "id": "9414421d-3376-4438-aa03-7afcd860972c",
+      "input": {
+        "obj": {
+          "constant": true,
+          "data": {
+            "ref": [],
+            "data": {
+              "light": "#f1f1f1",
+              "dark": "#1f1f1f"
+            }
+          },
+          "metadata": {
+            "position": {
+              "x": 95,
+              "y": 181
+            }
+          }
+        },
+        "key": {}
+      },
+      "output": {
+        "value": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 121,
+          "y": 146
+        }
+      }
+    },
+    "listen": {
+      "id": "367241d8-ad12-11ea-beed-9777f31699a8",
+      "input": {
+        "emitter": {},
+        "event": {
+          "constant": true,
+          "data": {
+            "ref": [],
+            "data": "_theme"
+          },
+          "metadata": {
+            "position": {
+              "x": -10,
+              "y": 162
+            }
+          }
+        },
+        "remove": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 56,
+              "y": 105
+            }
+          }
+        }
+      },
+      "output": {
+        "data": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 15,
+          "y": 126
+        }
+      }
+    },
+    "tagbackground-color": {
+      "id": "26dc94ea-347b-4dbb-a7d7-1dab60da8352",
+      "input": {
+        "color": {}
+      },
+      "output": {
+        "{bc}": {}
+      },
+      "metadata": {
+        "position": {
+          "x": 225,
+          "y": 145
         }
       }
     }
   },
   "merges": {
-    "0": {
-      "io": {
-        "input": {
-          "graph": true
+    "1": {
+      "mergedefault": {
+        "output": {
+          "a": true
         }
       },
-      "graph": {
+      "frame": {
+        "input": {
+          "style": true
+        }
+      }
+    },
+    "2": {
+      "listen": {
+        "input": {
+          "emitter": true
+        }
+      },
+      "io": {
         "output": {
-          "graph": true
+          "_self": true
+        }
+      }
+    },
+    "3": {
+      "get": {
+        "input": {
+          "key": true
+        }
+      },
+      "listen": {
+        "output": {
+          "data": true
+        }
+      }
+    },
+    "4": {
+      "tagbackground-color": {
+        "input": {
+          "color": true
+        }
+      },
+      "get": {
+        "output": {
+          "value": true
+        }
+      }
+    },
+    "5": {
+      "tagbackground-color": {
+        "output": {
+          "{bc}": true
+        }
+      },
+      "mergedefault": {
+        "input": {
+          "default": true
         }
       }
     }
@@ -342,16 +556,42 @@
       },
       "guikeyboard": {
         "children": []
+      },
+      "frame": {
+        "children": ["io"],
+        "childSlot": {
+          "io": "default"
+        }
       }
     },
-    "children": ["io"],
+    "children": ["frame"],
     "defaultWidth": 420,
     "defaultHeight": 360
   },
   "metadata": {
     "icon": "chalkboard",
     "description": "io + cloud",
-    "tags": ["platform", "core", "component"]
+    "tags": ["platform", "core", "component"],
+    "position": {
+      "merge": {
+        "1": {
+          "x": 382,
+          "y": 163
+        },
+        "3": {
+          "x": 68,
+          "y": 135
+        },
+        "4": {
+          "x": 173,
+          "y": 144
+        },
+        "5": {
+          "x": 278,
+          "y": 151
+        }
+      }
+    }
   },
   "id": "9aba266d-5200-4281-b477-749c9b3c5815",
   "type": "`U`&`C`&`G`",

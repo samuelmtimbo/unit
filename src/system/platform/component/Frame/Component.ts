@@ -147,16 +147,22 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
     this._refresh_sub_context_theme()
   }
   private _refresh_sub_context_theme() {
+    const theme = this._theme()
+
+    setTheme(this.$$context, theme)
+  }
+
+  private _theme = () => {
     const { $theme } = this.$context
 
     const { theme } = this.$props
 
-    const _theme = theme ?? $theme ?? 'dark'
+    const theme_ = theme ?? $theme ?? 'dark'
 
-    setTheme(this.$$context, _theme)
+    return theme_
   }
 
-  private _get_color = (): string => {
+  private _color = (): string => {
     const { color: color_, style = {} } = this.$props
 
     if (color_) {
@@ -180,7 +186,7 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
 
   private _refresh_sub_context_color = (): void => {
     // console.log('Frame', '_refresh_sub_context_color')
-    const color = this._get_color()
+    const color = this._color()
 
     setColor(this.$$context, color)
   }
@@ -193,9 +199,7 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
   private _on_context_theme_changed = (): void => {
     // console.log('Frame', '_on_context_theme_changed')
 
-    const { $theme } = this.$context
-
-    setTheme(this.$$context, $theme)
+    this._refresh_sub_context_theme()
   }
 
   onUnmount() {

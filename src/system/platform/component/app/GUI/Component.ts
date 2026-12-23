@@ -586,8 +586,10 @@ export default class GUI extends Element<HTMLDivElement, Props> {
 
     const { $theme } = this._container.$$context
 
+    const theme = this._manually_selected_theme ?? $theme
+
     let backgroundColor =
-      style.backgroundColor ?? style.background ?? themeBackgroundColor($theme)
+      style.backgroundColor ?? style.background ?? themeBackgroundColor(theme)
 
     backgroundColor = colorNameToHex(backgroundColor)
 
