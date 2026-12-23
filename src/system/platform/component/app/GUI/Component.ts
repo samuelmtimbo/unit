@@ -10,6 +10,7 @@ import {
   colorToHex,
   setAlpha,
 } from '../../../../../client/color'
+import { Component } from '../../../../../client/component'
 import { mergePropStyle } from '../../../../../client/component/mergeStyle'
 import { Context, setTheme } from '../../../../../client/context'
 import { preventContextMenu } from '../../../../../client/contextMenu'
@@ -66,6 +67,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   public _minimap: Minimap
   public _color_picker: Color
   public _color_palette: Div
+  public _theme_picker: Component<HTMLDivElement>
   public _share: Div
   public _import: IconButton
   public _folder: IconButton
@@ -75,6 +77,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   private _hidden = true
 
   private _manually_changed_color: boolean = false
+  private _manually_selected_theme: Theme
 
   private _dock_x: number = 0
   private _dock_y: number = 0
@@ -148,7 +151,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
 
     this._history = history_tree
 
-    const { component: color_theme } = graphComponentFromId(
+    const { component: theme_picker } = graphComponentFromId(
       this.$system,
       ID_SWITCH,
       {
@@ -169,13 +172,17 @@ export default class GUI extends Element<HTMLDivElement, Props> {
         },
       }
     )
-    color_theme.addEventListener(
+    theme_picker.addEventListener(
       makeInputListener((light: boolean) => {
         const theme: Theme = light ? 'light' : 'dark'
+
+        this._manually_selected_theme = theme
 
         this._set_frame_theme(theme)
       })
     )
+    this._theme_picker = theme_picker
+
     const color_picker = new Color(
       {
         value: '#ffffff',
@@ -217,7 +224,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
       },
       this.$system
     )
-    color_palette.appendChild(color_theme)
+    color_palette.appendChild(theme_picker)
     color_palette.appendChild(color_picker)
     this._color_palette = color_palette
 
@@ -545,6 +552,12 @@ export default class GUI extends Element<HTMLDivElement, Props> {
       if (color_from_picker) {
         return color_from_picker
       }
+    } else if (this._manually_selected_theme) {
+      const default_theme_color = defaultThemeColor(
+        this._manually_selected_theme
+      )
+
+      return default_theme_color
     }
 
     if ($color) {
@@ -730,24 +743,10 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   }
 
   private _on_context_theme_changed = (): void => {
-    console.log('GUI', '_on_context_theme_changed')
-
-    const { $theme } = this.$context
-
-    if (!this._manually_changed_color) {
-      // const default_theme_color = defaultThemeColor($theme)
-
-      // this._set_frame_color(default_theme_color)
-
-      // this._color_picker.setProp('value', default_theme_color)
-    }
-
     this._refresh_color()
   }
 
   private _on_context_color_changed = (): void => {
-    // console.log('GUI', 'colorchanged')
-
     this._refresh_color()
   }
 
