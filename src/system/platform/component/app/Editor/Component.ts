@@ -4417,6 +4417,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (!this._disabled) {
       this._disabled = true
     }
+
+    this._disable_transcend()
+    this._disable_input()
   }
 
   private _enable = (): void => {
@@ -33598,8 +33601,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
                   },
                 } = this.$system
 
-                delete this._datum_sub_graph[pin_node_id]
-                delete this._datum_graph[pin_node_id]
+                delete this._pin_sub_graph[pin_node_id]
+                delete this._pin_graph[pin_node_id]
+
+                editor.setProp('disabled', true)
 
                 editor.destroy()
 
