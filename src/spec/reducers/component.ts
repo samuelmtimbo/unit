@@ -251,8 +251,10 @@ export const removeSubComponentFromParent = (
       },
       component
     )
-  } else {
+  } else if (component.children?.includes(subComponentId)) {
     removeRoot({ childId: subComponentId }, component)
+  } else {
+    //
   }
 }
 
