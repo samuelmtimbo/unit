@@ -61786,6 +61786,19 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     }
   }
 
+  private _gui_color = (): string => {
+    const { style = {} } = this.$props
+    const { $theme, $color } = this.$context
+
+    let styleColor = style.color
+
+    styleColor = colorNameToHex(styleColor)
+
+    const color = styleColor ?? $color
+
+    return color
+  }
+
   private _gui_background_color = (): string => {
     const { style = {} } = this.$props
     const { $theme } = this.$context
@@ -61823,9 +61836,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     if (!parent) {
       if (this._transcend) {
+        const color = this._gui_color()
         const backgroundColor = this._gui_background_color()
 
         mergePropStyle(this._transcend, {
+          color,
           backgroundColor,
         })
       }

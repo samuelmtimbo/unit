@@ -11,7 +11,7 @@ import {
   setAlpha,
 } from '../../../../../client/color'
 import { mergePropStyle } from '../../../../../client/component/mergeStyle'
-import { Context, setColor, setTheme } from '../../../../../client/context'
+import { Context, setTheme } from '../../../../../client/context'
 import { preventContextMenu } from '../../../../../client/contextMenu'
 import { Element } from '../../../../../client/element'
 import { makeCustomListener } from '../../../../../client/event/custom'
@@ -21,6 +21,7 @@ import { parentElement } from '../../../../../client/platform/web/parentElement'
 import {
   COLOR_NONE,
   defaultThemeColor,
+  Theme,
   themeBackgroundColor,
 } from '../../../../../client/theme'
 import { LINK_DISTANCE } from '../../../../../constant/LINK_DISTANCE'
@@ -54,7 +55,7 @@ export const DEFAULT_STYLE = {
 }
 
 export default class GUI extends Element<HTMLDivElement, Props> {
-  public _container: Div
+  public _container: Frame
   public _control: Frame
   public _main: Div
   public _gui: Div
@@ -170,11 +171,9 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     )
     color_theme.addEventListener(
       makeInputListener((light: boolean) => {
-        if (light) {
-          setTheme(this.$context, 'light')
-        } else {
-          setTheme(this.$context, 'dark')
-        }
+        const theme: Theme = light ? 'light' : 'dark'
+
+        this._set_frame_theme(theme)
       })
     )
     const color_picker = new Color(
@@ -200,7 +199,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
       makeInputListener((data) => {
         this._manually_changed_color = true
 
-        setColor(this.$context, data)
+        this._set_frame_color(data)
 
         this._refresh_color()
       })
@@ -295,7 +294,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
         'draweractive',
         ({ drawerId }: { drawerId: string }) => {
           if (drawerId === 'theme') {
-            setTheme(this.$context, 'light')
+            setTheme(this._container.$$context, 'light')
           }
         }
       )
@@ -305,7 +304,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
         'drawerinactive',
         ({ drawerId }: { drawerId: string }) => {
           if (drawerId === 'theme') {
-            setTheme(this.$context, 'dark')
+            setTheme(this._container.$$context, 'dark')
           }
         }
       )
@@ -534,10 +533,27 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     const { $theme, $color } = this.$context
     const { style = {} } = this.$props
 
-    let { color = $color } = style
+    const { color } = style
+
+    if (color) {
+      return color
+    }
+
+    if (this._manually_changed_color) {
+      const color_from_picker = this._color_picker.getProp('value')
+
+      if (color_from_picker) {
+        return color_from_picker
+      }
+    }
+
+    if ($color) {
+      return $color
+    }
+
     // let { color = 'currentColor' } = style
 
-    return color
+    return 'currentColor'
   }
 
   private _control_background_color = (): string => {
@@ -555,7 +571,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
   private _background_color = (): string => {
     const { style = {} } = this.$props
 
-    const { $theme } = this.$context
+    const { $theme } = this._container.$$context
 
     let backgroundColor =
       style.backgroundColor ?? style.background ?? themeBackgroundColor($theme)
@@ -687,24 +703,46 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     this._context_unlisten()
   }
 
-  private _on_context_theme_changed = (): void => {
-    // console.log('GUI', '_on_context_theme_changed')
+  private _set_frame_color = (color: string) => {
+    this._container.setProp('color', color)
+    this._control.setProp('color', color)
 
-    const { $theme } = this.$context
+    this._refresh_color()
 
-    setTheme(this.$context, $theme)
+    this._gui.dispatchEvent('color', color)
+  }
+
+  private _set_frame_theme = (theme: Theme) => {
+    this._container.setProp('theme', theme)
+    this._control.setProp('theme', theme)
 
     if (!this._manually_changed_color) {
-      const default_theme_color = defaultThemeColor($theme)
+      const default_theme_color = defaultThemeColor(theme)
 
-      setColor(this.$context, default_theme_color)
+      this._set_frame_color(default_theme_color)
 
       this._color_picker.setProp('value', default_theme_color)
     }
 
     this._refresh_color()
 
-    this._gui.dispatchEvent('theme', $theme)
+    this._gui.dispatchEvent('theme', theme)
+  }
+
+  private _on_context_theme_changed = (): void => {
+    console.log('GUI', '_on_context_theme_changed')
+
+    const { $theme } = this.$context
+
+    if (!this._manually_changed_color) {
+      // const default_theme_color = defaultThemeColor($theme)
+
+      // this._set_frame_color(default_theme_color)
+
+      // this._color_picker.setProp('value', default_theme_color)
+    }
+
+    this._refresh_color()
   }
 
   private _on_context_color_changed = (): void => {

@@ -157,18 +157,24 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
   }
 
   private _get_color = (): string => {
-    const { color: _color, style = {} } = this.$props
+    const { color: color_, style = {} } = this.$props
+
+    if (color_) {
+      return color_
+    }
+
     const { color } = style
+
     if (color) {
       return color
     }
-    if (_color) {
-      return _color
-    }
+
     if (this.$context) {
       const { $color } = this.$context
+
       return $color
     }
+
     return 'currentColor'
   }
 
@@ -208,6 +214,12 @@ export default class Frame extends HTMLElement_<HTMLDivElement, Props> {
     if (prop === 'style') {
       applyDynamicStyle(this, this.$element, { ...DEFAULT_STYLE, ...current })
 
+      this._refresh_sub_context_theme()
+      this._refresh_sub_context_color()
+    } else if (prop === 'color') {
+      this._refresh_sub_context_theme()
+      this._refresh_sub_context_color()
+    } else if (prop === 'theme') {
       this._refresh_sub_context_theme()
       this._refresh_sub_context_color()
     }

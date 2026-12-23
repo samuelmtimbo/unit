@@ -112,11 +112,15 @@ export function resize($context: Context, width: number, height: number): void {
   dispatchContextEvent($context, 'resize', { width, height })
 }
 
-export function setTheme($context: Context, $theme: Theme): void {
+export function _setTheme($context: Context, $theme: Theme): void {
   if ($context.$theme === $theme) {
     return
   }
   $context.$theme = $theme
+}
+
+export function setTheme($context: Context, $theme: Theme): void {
+  _setTheme($context, $theme)
   dispatchContextEvent($context, 'themechanged', {})
 }
 
