@@ -114,6 +114,8 @@ import {
 } from '../../types/interface/G'
 import { J } from '../../types/interface/J'
 import { U, U_EE } from '../../types/interface/U'
+import { UCGJEE } from '../../types/interface/UCGJEE'
+import { Async } from '../../types/interface/async/Async'
 import { forEach, insert, remove } from '../../util/array'
 import { callAll } from '../../util/call/callAll'
 import { clone } from '../../util/clone'
@@ -3795,15 +3797,17 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
           return
         }
 
-        const bundle = data.getBundleSpec()
+        const $data = Async(data, UCGJEE, this.__system.async)
 
-        const Class = fromBundle(
-          bundle,
-          weakMerge(specs, bundle.specs ?? {}),
-          classes
-        )
+        $data.$getBundle({}, (bundle: BundleSpec) => {
+          const Class = fromBundle(
+            bundle,
+            weakMerge(specs, bundle.specs ?? {}),
+            classes
+          )
 
-        set(Class)
+          set(Class)
+        })
       }
 
       const unlisten = []
