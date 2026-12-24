@@ -19927,14 +19927,14 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const { animate } = this._config()
 
-    leaveFullwindow()
-
     _animate = _animate ?? animate
 
     this._is_fullwindow = false
 
     if (!this._frame_out) {
       this._set_fullwindow_frame_off(_animate)
+
+      leaveFullwindow()
     }
 
     if (this._unlisten_fullwindow_escape) {
@@ -26833,8 +26833,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const { animate } = this._config()
 
-    enterFullwindow()
-
     _animate = _animate ?? animate
 
     this._is_fullwindow = true
@@ -26847,6 +26845,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           this._hide_control(_animate)
         }
       }
+
+      enterFullwindow()
     }
 
     const animating_sub_component_set =
