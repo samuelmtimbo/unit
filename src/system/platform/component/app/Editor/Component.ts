@@ -30703,7 +30703,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     this._search_start_unit_parent_slot_name =
       (is_component && this._spec_get_sub_component_slot_name(unit_id)) || null
     this._search_start_unit_parent_index =
-      (is_component && this._spec_get_sub_component_index(unit_id)) || null
+      (is_component && this._spec_get_sub_component_index(unit_id)) ?? null
     this._search_start_unit_children =
       (is_component && clone(this._spec_get_sub_component_children(unit_id))) ||
       null
