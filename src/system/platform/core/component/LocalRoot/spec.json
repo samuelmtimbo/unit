@@ -14,8 +14,8 @@
         "position": {
           "0": {
             "ext": {
-              "x": 23,
-              "y": 210
+              "x": 0,
+              "y": 97
             }
           }
         }
@@ -29,7 +29,59 @@
           "kind": "input"
         }
       },
-      "ref": false
+      "ref": false,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 23,
+              "y": -4
+            }
+          }
+        }
+      }
+    },
+    "guiStyle": {
+      "plug": {
+        "0": {
+          "unitId": "root",
+          "pinId": "guiStyle",
+          "kind": "input"
+        }
+      },
+      "ref": false,
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 11,
+              "y": 141
+            }
+          }
+        }
+      }
+    },
+    "iconStyle": {
+      "plug": {
+        "0": {
+          "unitId": "root",
+          "pinId": "iconStyle",
+          "kind": "input"
+        }
+      },
+      "ref": false,
+      "defaultIgnored": true,
+      "metadata": {
+        "position": {
+          "0": {
+            "ext": {
+              "x": 25,
+              "y": -93
+            }
+          }
+        }
+      }
     }
   },
   "outputs": {},
@@ -41,8 +93,8 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": 22,
-              "y": 216
+              "x": 23,
+              "y": 102
             }
           }
         },
@@ -50,28 +102,72 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": 22,
-              "y": 1
+              "x": 499,
+              "y": 25
             }
           }
         },
         "style": {
           "metadata": {
             "position": {
-              "x": 23,
-              "y": 186
+              "x": 19,
+              "y": 84
             }
           }
         },
-        "graph": {}
+        "graph": {},
+        "config": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 18,
+              "y": -9
+            }
+          }
+        },
+        "value": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 18,
+              "y": 152
+            }
+          }
+        },
+        "d": {
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 17,
+              "y": 17
+            }
+          }
+        },
+        "guiStyle": {
+          "metadata": {
+            "position": {
+              "x": 16,
+              "y": 119
+            }
+          }
+        },
+        "iconStyle": {
+          "ignored": false,
+          "metadata": {
+            "position": {
+              "x": 22,
+              "y": -69
+            }
+          }
+        }
       },
       "output": {
         "graph": {
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 6,
-              "y": 52
+              "x": -7,
+              "y": 59
             }
           }
         },
@@ -79,27 +175,45 @@
           "ignored": false,
           "metadata": {
             "position": {
-              "x": 12,
-              "y": -62
+              "x": 0,
+              "y": -42
+            }
+          }
+        },
+        "value": {
+          "ignored": true,
+          "metadata": {
+            "position": {
+              "x": 499,
+              "y": 79
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": 258,
-          "y": 76
+          "x": 256,
+          "y": 52
         }
       }
     },
     "localstorage": {
       "id": "c8f3faa8-09f4-11eb-a3b1-477aa3ec4193",
       "input": {},
-      "output": {},
+      "output": {
+        "obj": {
+          "metadata": {
+            "position": {
+              "x": -236,
+              "y": -219
+            }
+          }
+        }
+      },
       "metadata": {
         "position": {
-          "x": -241,
-          "y": -227
+          "x": -291,
+          "y": -219
         }
       }
     },
@@ -109,11 +223,14 @@
         "obj": {},
         "name": {
           "constant": true,
-          "data": "\"bundle\"",
+          "data": {
+            "ref": [],
+            "data": "bundle"
+          },
           "metadata": {
             "position": {
-              "x": -146,
-              "y": -251
+              "x": -139,
+              "y": -242
             },
             "data": {
               "position": {
@@ -130,16 +247,16 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": -135,
-              "y": -230
+              "x": -130,
+              "y": -221
             }
           }
         }
       },
       "metadata": {
         "position": {
-          "x": -183,
-          "y": -225
+          "x": -179,
+          "y": -218
         }
       }
     },
@@ -156,19 +273,28 @@
       },
       "metadata": {
         "position": {
-          "x": -245,
-          "y": 200
+          "x": -234,
+          "y": 239
         }
       }
     },
     "localstorage0": {
       "id": "c8f3faa8-09f4-11eb-a3b1-477aa3ec4193",
       "input": {},
-      "output": {},
+      "output": {
+        "obj": {
+          "metadata": {
+            "position": {
+              "x": -277,
+              "y": 275
+            }
+          }
+        }
+      },
       "metadata": {
         "position": {
-          "x": -290,
-          "y": 233
+          "x": -328,
+          "y": 295
         }
       }
     },
@@ -177,11 +303,14 @@
       "input": {
         "a": {
           "constant": true,
-          "data": "\"bundle\"",
+          "data": {
+            "ref": [],
+            "data": "bundle"
+          },
           "metadata": {
             "position": {
-              "x": -397,
-              "y": 174
+              "x": -378,
+              "y": 188
             },
             "data": {
               "position": {
@@ -197,8 +326,8 @@
       },
       "metadata": {
         "position": {
-          "x": -348,
-          "y": 177
+          "x": -330,
+          "y": 196
         }
       }
     },
@@ -210,8 +339,8 @@
       "output": {},
       "metadata": {
         "position": {
-          "x": -203,
-          "y": 167
+          "x": -189,
+          "y": 207
         }
       }
     },
@@ -225,8 +354,8 @@
       },
       "metadata": {
         "position": {
-          "x": -91,
-          "y": -177
+          "x": -93,
+          "y": -163
         }
       }
     },
@@ -240,8 +369,8 @@
       },
       "metadata": {
         "position": {
-          "x": -137,
-          "y": 206
+          "x": -125,
+          "y": 248
         }
       }
     },
@@ -255,8 +384,8 @@
       },
       "metadata": {
         "position": {
-          "x": -36,
-          "y": 177
+          "x": -25,
+          "y": 221
         }
       }
     },
@@ -272,8 +401,8 @@
           },
           "metadata": {
             "position": {
-              "x": -89,
-              "y": 73
+              "x": -107,
+              "y": 91
             },
             "data": {
               "position": {
@@ -287,8 +416,8 @@
           "ignored": true,
           "metadata": {
             "position": {
-              "x": -16,
-              "y": 25
+              "x": -86,
+              "y": 106
             }
           }
         }
@@ -298,8 +427,8 @@
       },
       "metadata": {
         "position": {
-          "x": -51,
-          "y": 49
+          "x": -69,
+          "y": 66
         }
       }
     },
@@ -314,8 +443,8 @@
           },
           "metadata": {
             "position": {
-              "x": -206,
-              "y": 29
+              "x": -226,
+              "y": 48
             },
             "data": {
               "position": {
@@ -332,8 +461,8 @@
       },
       "metadata": {
         "position": {
-          "x": -156,
-          "y": 21
+          "x": -176,
+          "y": 38
         }
       }
     },
@@ -348,8 +477,8 @@
       },
       "metadata": {
         "position": {
-          "x": -38,
-          "y": -94
+          "x": -55,
+          "y": -73
         }
       }
     },
@@ -364,8 +493,8 @@
           },
           "metadata": {
             "position": {
-              "x": -192,
-              "y": -72
+              "x": -211,
+              "y": -59
             },
             "data": {
               "position": {
@@ -382,8 +511,8 @@
       },
       "metadata": {
         "position": {
-          "x": -142,
-          "y": -65
+          "x": -162,
+          "y": -49
         }
       }
     }
@@ -576,40 +705,40 @@
     "position": {
       "merge": {
         "1": {
-          "x": -136,
-          "y": -202
+          "x": -135,
+          "y": -193
         },
         "3": {
-          "x": -190,
-          "y": 209
+          "x": -178,
+          "y": 249
         },
         "5": {
-          "x": -297,
-          "y": 185
+          "x": -281,
+          "y": 214
         },
         "7": {
-          "x": -55,
-          "y": -141
+          "x": -67,
+          "y": -121
         },
         "8": {
-          "x": -104,
-          "y": 36
+          "x": -124,
+          "y": 55
         },
         "9": {
-          "x": -85,
-          "y": 195
+          "x": -74,
+          "y": 239
         },
         "10": {
-          "x": 11,
-          "y": 151
+          "x": 15,
+          "y": 190
         },
         "11": {
-          "x": -170,
-          "y": -25
+          "x": -189,
+          "y": -8
         },
         "13": {
-          "x": -90,
-          "y": -80
+          "x": -110,
+          "y": -63
         }
       }
     }
