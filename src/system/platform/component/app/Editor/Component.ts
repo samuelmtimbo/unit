@@ -751,6 +751,7 @@ import {
   revertObj,
 } from '../../../../../util/object'
 import { domToBundle } from '../../../../../util/parser/domToUnit'
+import { TopoNode, topoSort } from '../../../../../util/sort/topoSort'
 import { localeCompare, removeWhiteSpace } from '../../../../../util/string'
 import { getDivTextSize } from '../../../../../util/text/getDivTextSize'
 import { getTextWidth } from '../../../../../util/text/getPlainTextWidth'
@@ -6726,19 +6727,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     return makeRemoveMergeAction(mergeId, clone(merge), position)
   }
 
-  private _get_ordered_sub_component_ids = () => {
-    const sub_component_ids = keys(this._component.$subComponent)
-
-    const ordered_sub_component_ids =
-      this._order_sub_component_ids(sub_component_ids)
-
-    return ordered_sub_component_ids
-  }
-
   private _enter_all_sub_component_frame(): void {
-    const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       this._enter_sub_component_frame(sub_component_id)
     }
   }
@@ -19648,14 +19638,28 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _order_sub_component_ids = (
     sub_component_ids: string[]
   ): string[] => {
-    const sorted = [...sub_component_ids].sort((a, b) => {
-      const a_index = this._get_sub_component_tree_index(a)
-      const b_index = this._get_sub_component_tree_index(b)
+    const nodes: TopoNode[] = sub_component_ids.map((sub_component_id) => {
+      const id = sub_component_id
 
-      return a_index - b_index
+      let position = this._get_sub_component_parent_index(sub_component_id)
+      let parentId = this._spec_get_sub_component_parent_id(sub_component_id)
+
+      while (parentId && !sub_component_ids.includes(parentId)) {
+        parentId = this._spec_get_sub_component_parent_id(parentId)
+      }
+
+      parentId = parentId ?? ''
+
+      return {
+        id,
+        parentId,
+        position,
+      }
     })
 
-    return sorted
+    const sorted = topoSort(nodes)
+
+    return sorted.map((node) => node.id)
   }
 
   private _enter_default_fullwindow = (animate: boolean = true): void => {
@@ -21340,9 +21344,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._force_all_layout_node_traits()
 
-    const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       let { width, height } =
         this._get_unit_component_layout_size(sub_component_id)
 
@@ -21351,11 +21353,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       this._sim_layout_resize_sub_component(sub_component_id, width, height)
     }
 
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       this._measure_sub_component_base(sub_component_id)
     }
 
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       const visible = this._is_layout_component_layer_visible(sub_component_id)
       const parent_id = this._spec_get_sub_component_parent_id(sub_component_id)
       const children = this._spec_get_sub_component_children(sub_component_id)
@@ -21377,7 +21379,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._animate_zoom_opacity(LAYER_OPACITY_MULTIPLIER)
 
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       const layout_core = this._layout_core[sub_component_id]
 
       this._listen_layout_core(sub_component_id, layout_core)
@@ -22828,9 +22830,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       }
     }
 
-    const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       if (this._fullwindow_component_set.has(sub_component_id)) {
         continue
       }
@@ -23252,9 +23252,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _build_animating_sub_component_set = () => {
     const animating_sub_component_set = new Set()
 
-    const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       const animating_sub_component =
         this._is_sub_component_animating(sub_component_id)
 
@@ -23324,15 +23322,13 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       layer_layer.children.$element.style.opacity = '0'
     }
 
-    const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
     if (animate) {
-      for (const sub_component_id of ordered_sub_component_ids) {
+      for (const sub_component_id in this._component.$subComponent) {
         this._measure_sub_component_base(sub_component_id)
       }
     }
 
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       const children = this._spec_get_sub_component_children(sub_component_id)
 
       if (
@@ -23354,7 +23350,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       }
     }
 
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       const parent_id = this._spec_get_sub_component_parent_id(sub_component_id)
 
       if (animate) {
@@ -32207,9 +32203,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       this._decouple_all_fullwindow_component()
       this._leave_component_frame()
     } else {
-      const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-      for (const sub_component_id of ordered_sub_component_ids) {
+      for (const sub_component_id in this._component.$subComponent) {
         if (!this._is_sub_component_animating(sub_component_id)) {
           this._leave_sub_component_frame(sub_component_id)
         }
@@ -32517,9 +32511,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const sub_component_animating_set = new Set()
 
-    const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-    for (const sub_component_id in ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       if (this._is_sub_component_animating(sub_component_id)) {
         sub_component_animating_set.add(sub_component_id)
       }
@@ -32560,9 +32552,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           leaf_trait.height /= this.$context.$sy
         }
 
-        const ordered_sub_component_ids = this._get_ordered_sub_component_ids()
-
-        for (const sub_component_id of ordered_sub_component_ids) {
+        for (const sub_component_id in this._component.$subComponent) {
           if (this._is_sub_component_animating(sub_component_id)) {
             this._unplug_sub_component_root_base_frame(sub_component_id)
           }
@@ -32587,10 +32577,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
           this._decouple_all_fullwindow_component()
           this._leave_component_frame()
         } else {
-          const ordered_sub_component_ids =
-            this._get_ordered_sub_component_ids()
-
-          for (const sub_component_id of ordered_sub_component_ids) {
+          for (const sub_component_id in this._component.$subComponent) {
             if (!sub_component_animating_set.has(sub_component_id)) {
               this._leave_sub_component_frame(sub_component_id)
             }
@@ -36166,12 +36153,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   }
 
   public move_all_core_content_graph_to_layout = (): void => {
-    const sub_component_ids = keys(this._component.$subComponent)
-
-    const ordered_sub_component_ids =
-      this._order_sub_component_ids(sub_component_ids)
-
-    for (const sub_component_id of ordered_sub_component_ids) {
+    for (const sub_component_id in this._component.$subComponent) {
       this._move_core_content_graph_to_layout(sub_component_id)
     }
   }
