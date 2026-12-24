@@ -44,7 +44,7 @@ export function componentClassFromSpec<
         let childComponent = sub_component_map[unitId]
 
         if (!childComponent) {
-          const specs_ = weakMerge($system.specs, specs)
+          const specs_ = weakMerge(specs, $system.specs)
 
           const Class = componentClassFromSpecId(
             $system.components,

@@ -16,7 +16,7 @@ export function localComponentClassFromSpec<
   P = any,
   U extends $Component | $Graph = any,
 >(spec: GraphSpec): typeof Component<E, P, U> {
-  const Class = componentClassFromSpec(spec as GraphSpec, {}, {})
+  const Class = componentClassFromSpec(spec as GraphSpec, { [spec.id]: spec })
 
   return class Component_ extends Class {
     constructor($props, $system, $element?) {
