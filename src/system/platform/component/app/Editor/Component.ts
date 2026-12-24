@@ -22253,10 +22253,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         this._unplug_base_frame(sub_component_id, extra_base)
       }
 
-      for (const sub_component_id of sub_component_root) {
-        this._enter_sub_component_frame(sub_component_id)
-      }
-
       for (const sub_component_id of ordered_sub_component_ids) {
         this._append_sub_component_root_base(sub_component_id)
         this._append_sub_component_all_missing_root(sub_component_id)
@@ -22287,6 +22283,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
             leaf_parent.insertRootAt(leaf_comp, i)
           }
         )
+      }
+
+      for (const sub_component_id of sub_component_root) {
+        this._enter_sub_component_frame(sub_component_id)
       }
     }
 
@@ -29118,11 +29118,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
         this._unplug_sub_component_base_frame(sub_component_id)
 
-        this._enter_sub_component_frame(sub_component_id)
-
         this._append_sub_component_base(sub_component_id)
 
         this._append_sub_component_all_missing_root(sub_component_id)
+
+        this._enter_sub_component_frame(sub_component_id)
 
         callback()
       }
@@ -32214,14 +32214,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _end_sub_component_enter_base_animation = (
     sub_component_id: string
   ) => {
-    // console.log(
-    //   'Graph',
-    //   '_end_sub_component_enter_base_animation',
-    //   sub_component_id
-    // )
-
     this._unplug_sub_component_root_base_frame(sub_component_id)
-    // this._append_sub_component_all_root(sub_component_id)
     this._append_sub_component_root_base(sub_component_id)
 
     if (this._in_component_control) {
@@ -33285,6 +33278,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
         this._unplug_sub_component_root_base_frame(sub_component_id)
 
+        this._append_sub_component_root_base(sub_component_id)
+
         this._enter_sub_component_frame(sub_component_id)
 
         this._layout_sub_components_commit_base(children)
@@ -33292,8 +33287,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         for (const child_id of children) {
           this._insert_sub_component_child(sub_component_id, child_id)
         }
-
-        this._append_sub_component_root_base(sub_component_id)
       }
 
       const slot_count = keyCount(all_slot_children)
