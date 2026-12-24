@@ -1433,7 +1433,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
   ): void {
     // console.log('Graph', 'exposePinSet', type, pinId, pinSpec, data)
 
-    this._exposePinSet(type, pinId, pinSpec, data, propagate, fork, bubble)
+    this._exposePinSet(type, pinId, pinSpec, data, propagate, fork, bubble, id)
 
     data = this.getPin(type, pinId).peak()
 
@@ -3126,10 +3126,15 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     bubble: boolean = true,
     id: string = ''
   ) {
-    this._fork(specId, emit)
+    this._fork(specId, emit, bubble, id)
   }
 
-  private _fork(specId?: string, emit: boolean = true, bubble: boolean = true) {
+  private _fork(
+    specId?: string,
+    emit: boolean = true,
+    bubble: boolean = true,
+    id_: string = ''
+  ) {
     if (this.__system.shouldFork(this.id)) {
       const prevSpecId = this.id
 
@@ -3142,7 +3147,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
       this.__system.registerUnit(id)
 
-      emit && this.edit('fork', prevSpecId, clone(spec), bubble, [], '')
+      emit && this.edit('fork', prevSpecId, clone(spec), bubble, [], id_)
     }
   }
 
@@ -3609,7 +3614,10 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
   private _unitBubble(unitId: string, event: keyof G_EE, ...data: any[]) {
     const data_ = data
       .slice(0, -2)
-      .concat([[unitId, ...(data[data.length - 2] ?? [])], ''])
+      .concat([
+        [unitId, ...(data[data.length - 2] ?? [])],
+        data[data.length - 1],
+      ])
 
     this.edit(event, ...data_)
   }
@@ -6000,7 +6008,16 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
       id = '',
     ]: G_MoveSubgraphIntoArgs
   ): void {
-    this._moveSubgraphInto(graphId, specId, selection, map, moves, fork, bubble)
+    this._moveSubgraphInto(
+      graphId,
+      specId,
+      selection,
+      map,
+      moves,
+      fork,
+      bubble,
+      id
+    )
 
     emit && this.edit('move_subgraph_into', graphId, moves, map, [], id)
   }
@@ -6017,7 +6034,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
   ) {
     const graph = this.getUnit(graphId) as Graph
 
-    fork && graph.fork(spec.id, true, bubble)
+    fork && graph.fork(spec.id, true, bubble, id)
 
     moveSubgraph(this, graph, map, moves, false, id)
   }
@@ -6098,7 +6115,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     const graph = this.getUnit(graphId) as Graph
 
-    fork && graph.fork(spec.id, true, bubble)
+    fork && graph.fork(spec.id, true, bubble, id)
 
     moveSubgraph(graph, this, map, moves, true, id)
   }
@@ -6296,7 +6313,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     bubble: boolean = true,
     id: string = ''
   ): void {
-    this._bulkEdit(actions, propagate, fork, bubble)
+    this._bulkEdit(actions, propagate, fork, bubble, id)
 
     this.edit('bulk_edit', actions, [], id)
   }
@@ -6313,14 +6330,14 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     const addUnit = (data: GraphAddUnitData) => {
       const { unitId, bundle, parentId, merges, plugs } = data
 
-      this._addUnitSpec(unitId, bundle, parentId, fork, bubble)
+      this._addUnitSpec(unitId, bundle, parentId, fork, bubble, id)
 
       if (merges) {
-        this._addUnitMerges(merges, propagate, fork, bubble)
+        this._addUnitMerges(merges, propagate, fork, bubble, id)
       }
 
       if (plugs) {
-        this._addUnitPlugs(unitId, plugs, propagate, fork, bubble)
+        this._addUnitPlugs(unitId, plugs, propagate, fork, bubble, id)
       }
     }
 
@@ -6331,7 +6348,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         setName: function (data: GraphSetNameData) {
           const { name } = data
 
-          this._setName(name, fork, bubble)
+          this._setName(name, fork, bubble, id)
         },
         addUnitSpec: function (data: GraphAddUnitData) {
           addUnit(data)
@@ -6346,7 +6363,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
           data.bundle = data.bundle ?? clone(unit.getUnitBundleSpec())
 
-          this._removeUnit(unitId, propagate, true, fork, bubble)
+          this._removeUnit(unitId, propagate, true, fork, bubble, id)
         },
         exposePinSet: function (data: GraphExposePinSetData) {
           const { type, pinId, pinSpec, data: data_ } = data
@@ -6358,13 +6375,22 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
             data_,
             propagate,
             fork,
-            bubble
+            bubble,
+            id
           )
         },
         exposePin: function (data: GraphExposePinData) {
           const { type, pinId, subPinId, subPinSpec, pinSpec } = data
 
-          this._exposePin(type, pinId, subPinId, subPinSpec, pinSpec, propagate)
+          this._exposePin(
+            type,
+            pinId,
+            subPinId,
+            subPinSpec,
+            pinSpec,
+            propagate,
+            false
+          )
         },
         coverPin: function (data: GraphCoverPinData) {
           const { type, pinId, subPinId } = data
@@ -6387,7 +6413,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
             undefined,
             propagate,
             fork,
-            bubble
+            bubble,
+            id
           )
         },
         unplugPin: function (data: GraphUnplugPinData) {
@@ -6412,7 +6439,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
             pinId,
             propagate,
             fork,
-            bubble
+            bubble,
+            id
           )
         },
         addMerge: function (data: GraphAddMergeData) {
@@ -6460,7 +6488,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
             data,
             propagate,
             fork,
-            bubble
+            bubble,
+            id
           )
         },
         setUnitPinSetId: function (data: GraphSetUnitPinSetIdData) {
@@ -6498,7 +6527,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
             index,
             true,
             fork,
-            bubble
+            bubble,
+            id
           )
         },
         reorderSubComponent: function (data: GraphReorderSubComponentData) {
@@ -6509,12 +6539,30 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         moveSubgraphInto: function (data: GraphMoveSubGraphIntoData) {
           const { graphId, spec, selection, mapping, moves } = data
 
-          this._moveSubgraphInto(graphId, spec, selection, mapping, moves, fork)
+          this._moveSubgraphInto(
+            graphId,
+            spec,
+            selection,
+            mapping,
+            moves,
+            fork,
+            bubble,
+            id
+          )
         },
         moveSubgraphOutOf: function (data: GraphMoveSubGraphOutOfData) {
           const { graphId, spec, selection, moves, mapping } = data
 
-          this._moveSubgraphOutOf(graphId, spec, selection, mapping, moves)
+          this._moveSubgraphOutOf(
+            graphId,
+            spec,
+            selection,
+            mapping,
+            moves,
+            fork,
+            bubble,
+            id
+          )
         },
         removePinData: function (data: UnitRemovePinDataData) {
           const { type, pinId } = data
@@ -6585,7 +6633,8 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
     actions: Action[],
     propagate: boolean,
     fork: boolean,
-    bubble: boolean
+    bubble: boolean,
+    id: string = ''
   ): void {
     // console.log('Graph', 'bulkEdit', actions, propagate)
 
@@ -6600,7 +6649,7 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         target = this.getUnitByPath(path) as Graph
       }
 
-      target.act(action, fork, bubble, propagate)
+      target.act(action, fork, bubble, propagate, id)
     }
   }
 

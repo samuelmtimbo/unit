@@ -50976,6 +50976,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._refresh_compatible()
 
+    if (graph_spec.id !== init_unit_spec_id) {
+      this._state_fork_unit(init_unit_id, graph_spec.id)
+    }
+
     const moves = buildMoves(selection, clone(map))
 
     actions.push(
@@ -50990,8 +50994,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     const bulkEdit = makeBulkEditAction(actions)
 
-    this._dispatch_action(clone(bulkEdit))
-
     this._pod.$bulkEdit(
       {
         actions: clone(actions),
@@ -51000,6 +51002,8 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       },
       NOOP
     )
+
+    this._dispatch_action(clone(bulkEdit))
 
     return stop
   }
@@ -58624,8 +58628,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         return
       }
 
-      this._spec_fork_unit(unitId, forked_unit_spec.id)
-      this._sim_fork_unit(unitId, forked_unit_spec.id)
+      this._state_fork_unit(unitId, forked_unit_spec.id)
     } else {
       const spec = this._get_unit_spec(unitId) as GraphSpec
 
@@ -58700,6 +58703,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._register_spec(next_spec_id, specs, false)
     this._unregister_spec(unit_spec_id, false)
+  }
+
+  private _state_fork_unit = (unitId: string, forkSpecId: string) => {
+    this._spec_fork_unit(unitId, forkSpecId)
+    this._sim_fork_unit(unitId, forkSpecId)
   }
 
   private _is_spec_updater = (path: string[]): boolean => {
