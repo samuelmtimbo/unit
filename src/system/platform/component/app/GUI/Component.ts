@@ -76,7 +76,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
 
   private _hidden = true
 
-  private _manually_changed_color: boolean = false
+  private _manually_selected_color: string
   private _manually_selected_theme: Theme
 
   private _dock_x: number = 0
@@ -203,8 +203,8 @@ export default class GUI extends Element<HTMLDivElement, Props> {
       this.$system
     )
     color_picker.addEventListener(
-      makeInputListener((data) => {
-        this._manually_changed_color = true
+      makeInputListener((data: string) => {
+        this._manually_selected_color = data
 
         this._set_frame_color(data)
 
@@ -546,12 +546,8 @@ export default class GUI extends Element<HTMLDivElement, Props> {
       return color
     }
 
-    if (this._manually_changed_color) {
-      const color_from_picker = this._color_picker.getProp('value')
-
-      if (color_from_picker) {
-        return color_from_picker
-      }
+    if (this._manually_selected_color) {
+      return this._manually_selected_color
     } else if (this._manually_selected_theme) {
       const default_theme_color = defaultThemeColor(
         this._manually_selected_theme
@@ -731,7 +727,7 @@ export default class GUI extends Element<HTMLDivElement, Props> {
     this._container.setProp('theme', theme)
     this._control.setProp('theme', theme)
 
-    if (!this._manually_changed_color) {
+    if (!this._manually_selected_color) {
       const default_theme_color = defaultThemeColor(theme)
 
       this._set_frame_color(default_theme_color)
