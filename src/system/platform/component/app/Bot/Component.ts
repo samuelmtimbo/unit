@@ -57,9 +57,7 @@ export interface Props {
 }
 
 export const DEFAULT_STYLE = {
-  position: 'absolute',
-  top: '0',
-  left: '0',
+  position: 'relative',
   width: '100%',
   height: '100%',
   color: 'current-color',
