@@ -33943,7 +33943,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     for (const sub_component_id of sub_component_ids) {
       const slot_name = this._spec_get_sub_component_slot_name(sub_component_id)
 
-      slot_map[slot_name] = sub_component_id
+      slot_map[sub_component_id] = slot_name
     }
 
     return slot_map
@@ -35933,6 +35933,11 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     if (parent_layout_layer.children.$children.includes(layout_core)) {
       parent_layout_layer.children.removeChild(layout_core)
     }
+
+    if (layout_core.$domParent) {
+      layout_core.$domParent.removeChild(layout_core)
+    }
+
     if (!next_parent_layout_layer.children.$children.includes(layout_core)) {
       next_parent_layout_layer.children.insertChild(
         layout_core,
