@@ -1,11 +1,11 @@
 import { build } from '../../build'
 
 build({
-  minify: true,
+  minify: false,
   sourcemap: false,
   bundle: true,
   logLevel: 'warning',
-  entryPoints: ['src/worker/system.ts'],
+  entryPoints: ['src/client/platform/web/worker/system.ts'],
   define: {
     'globalThis.env': '{"NODE_ENV": "production"}',
   },

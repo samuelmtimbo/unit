@@ -40,7 +40,6 @@ export default class Worker_ extends Functional<I, O> {
 
   f({ init }: I, done: Done<O>, fail: Fail) {
     const {
-      specs,
       api: {
         worker: { start },
       },

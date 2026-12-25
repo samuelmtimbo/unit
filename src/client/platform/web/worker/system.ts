@@ -1,7 +1,7 @@
-import { boot } from '../boot'
-import { RemoteRef } from '../client/RemoteRef'
-import { makeRemoteObjectAPI } from '../client/makeRemoteUnitAPI'
-import { workerApi } from '../client/platform/worker/boot'
+import { boot } from '../../../../boot'
+import { RemoteRef } from '../../../RemoteRef'
+import { makeRemoteObjectAPI } from '../../../makeRemoteUnitAPI'
+import { workerApi } from '../../worker/boot'
 
 const system = boot(null, workerApi())
 

@@ -2,7 +2,7 @@ import { writeFile } from 'fs-extra';
 import { build } from '../build';
 (async () => {
   const result = await build({
-    minify: true,
+    minify: false,
     sourcemap: false,
     bundle: true,
     logLevel: 'warning',

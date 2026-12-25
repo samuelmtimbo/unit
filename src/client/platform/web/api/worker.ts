@@ -1,4 +1,5 @@
 import { API } from '../../../../API'
+import { APINotSupportedError } from '../../../../exception/APINotImplementedError'
 import { BootOpt } from '../../../../system'
 
 export function webWorker(window: Window, opt: BootOpt): API['worker'] {
@@ -8,7 +9,11 @@ export function webWorker(window: Window, opt: BootOpt): API['worker'] {
 
       const url = `${origin}/_worker.js`
 
-      const worker = new Worker(url)
+      if (!globalThis.worker) {
+        throw new APINotSupportedError('Worker')
+      }
+
+      const worker = new globalThis.Worker(url)
 
       return worker
     },

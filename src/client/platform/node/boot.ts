@@ -3,9 +3,11 @@ import * as fs from 'fs/promises'
 import * as http from 'http'
 import { JSDOM } from 'jsdom'
 import { ReadableStream as ReadableStream_ } from 'node:stream/web'
+import { Worker as NodeWorker } from 'node:worker_threads'
 import * as path from 'path'
 import { MessageEvent, WebSocket, WebSocketServer } from 'ws'
 import {
+  API,
   Server,
   ServerHandler,
   ServerOpt,
@@ -13,6 +15,7 @@ import {
   ServerResponse,
   ServerSocket,
 } from '../../../API'
+import { PATH_UNIT } from '../../../path'
 import { BootOpt, IFilePickerOpt, System } from '../../../system'
 import { Callback } from '../../../types/Callback'
 import { Dict } from '../../../types/Dict'
@@ -73,6 +76,99 @@ export function serverResponseBodyToReadableStream(
   }
 }
 
+class NodeWebWorkerAdapter implements Worker {
+  private _worker: NodeWorker
+  private _listeners = new Map<
+    EventListenerOrEventListenerObject,
+    (...args: any[]) => void
+  >()
+
+  onmessage: Worker['onmessage'] = null
+  onmessageerror: Worker['onmessageerror'] = null
+  onerror: Worker['onerror'] = null
+
+  constructor(filename: string | URL) {
+    this._worker = new NodeWorker(filename, {})
+
+    this._worker.on('message', (data) => {
+      this.onmessage?.({ data } as any)
+    })
+
+    this._worker.on('messageerror', (error) => {
+      this.onmessageerror?.({ data: error } as any)
+    })
+
+    this._worker.on('error', (error) => {
+      this.onerror?.({ error, message: error.message } as any)
+    })
+  }
+
+  postMessage(
+    message: any,
+    transfer?: Transferable[] | StructuredSerializeOptions
+  ): void {
+    if (Array.isArray(transfer)) {
+      this._worker.postMessage(message, transfer as any)
+    } else if (transfer?.transfer) {
+      this._worker.postMessage(message, transfer.transfer as any)
+    } else {
+      this._worker.postMessage(message)
+    }
+  }
+
+  terminate(): void {
+    void this._worker.terminate()
+  }
+
+  addEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject
+  ): void {
+    const wrapped = (payload: any) => {
+      const event =
+        type === 'error'
+          ? ({ error: payload, message: payload?.message } as ErrorEvent)
+          : ({ data: payload } as MessageEvent)
+
+      if (typeof listener === 'function') {
+        listener.call(this, event)
+      } else {
+        listener.handleEvent(event as any)
+      }
+    }
+
+    this._listeners.set(listener, wrapped)
+    this._worker.on(type, wrapped)
+  }
+
+  removeEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject
+  ): void {
+    const wrapped = this._listeners.get(listener)
+    if (wrapped) {
+      this._worker.off(type, wrapped)
+      this._listeners.delete(listener)
+    }
+  }
+
+  dispatchEvent(_event: Event): boolean {
+    return false
+  }
+}
+
+export function nodeWorker(opt: BootOpt): API['worker'] {
+  const worker: API['worker'] = {
+    start() {
+      const workerPath = path.resolve(PATH_UNIT, 'public/_node_worker.js')
+
+      return new NodeWebWorkerAdapter(workerPath)
+    },
+  }
+
+  return worker
+}
+
 export function boot(opt?: BootOpt): [System, Unlisten] {
   let { window } = new JSDOM(`<div id="${SYSTEM_ROOT_ID}"></div>`, {
     url: 'http://localhost',
@@ -112,6 +208,8 @@ export function boot(opt?: BootOpt): [System, Unlisten] {
 
     return null
   }
+
+  window.Worker = NodeWebWorkerAdapter
 
   // @ts-ignore
   window.WebSocket = WebSocket
@@ -318,6 +416,8 @@ export function boot(opt?: BootOpt): [System, Unlisten] {
     const fileName = pickerOpt?.suggestedName || pickerOpt?.id || 'untitled'
     return path.join(startDir, fileName)
   }
+
+  system.api.worker = nodeWorker(opt)
 
   system.api.file = {
     ...system.api.file,
