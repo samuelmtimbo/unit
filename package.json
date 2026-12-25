@@ -47,11 +47,13 @@
     "build:bundle": "ts-node -T src/script/build/client.ts",
     "build:client": "npm run build:bundle && npm run build:worker",
     "build:system": "ts-node -T src/script/build/system.ts",
-    "build:worker": "ts-node -T src/script/build/worker/system.ts",
+    "build:worker": "npm run build:worker:web && npm run build:worker:node",
+    "build:worker:web": "ts-node -T src/script/build/worker/web.ts",
+    "build:worker:node": "ts-node -T src/script/build/worker/node.ts",
     "build:web": "ts-node -T src/script/build/web.ts",
     "lint": "eslint src --ext .ts -f unix",
     "format": "prettier --config .prettierrc 'src/**/*.ts' 'src/**/*.json' --write",
-    "prepublishOnly": "npm run lib && npm run build"
+    "prepublishOnly": "npm run setup && npm run type && npm test"
   },
   "dependencies": {
     "esbuild": "0.25.0",
