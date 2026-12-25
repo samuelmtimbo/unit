@@ -50974,8 +50974,10 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._refresh_compatible()
 
-    if (graph_spec.id !== init_unit_spec_id) {
-      this._state_fork_unit(init_unit_id, graph_spec.id)
+    if (init_unit_id) {
+      if (graph_spec.id !== init_unit_spec_id) {
+        this._state_fork_unit(init_unit_id, graph_spec.id)
+      }
     }
 
     const moves = buildMoves(selection, clone(map))
