@@ -9,7 +9,7 @@ export function webWorker(window: Window, opt: BootOpt): API['worker'] {
 
       const url = `${origin}/_worker.js`
 
-      if (!globalThis.worker) {
+      if (!globalThis.Worker) {
         throw new APINotSupportedError('Worker')
       }
 
