@@ -106,11 +106,13 @@ function call(
 
     delete all[graph.__global_id]
 
-    const spec = graph.getSpec()
+    const specBefore = graph.getSpec()
 
-    const spec_ = clone(spec)
+    const spec_ = clone(specBefore)
 
     result = graph[method].call(graph, ...args, fork, bubble, id)
+
+    const specAfter = graph.getSpec()
 
     for (const globalId in all) {
       const sibling = all[globalId] as Graph
@@ -121,13 +123,14 @@ function call(
         }),
         ...args,
         fork,
-        bubble
+        bubble,
+        id
       )
 
-      sibling.setSpec(spec)
+      sibling.setSpec(specAfter)
     }
 
-    graph.__system.setSpec(spec.id, spec)
+    graph.__system.setSpec(specAfter.id, specAfter)
   }
 
   return result
