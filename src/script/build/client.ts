@@ -1,6 +1,6 @@
-import { writeFile } from 'fs-extra';
-import { build } from '../build';
-(async () => {
+import { writeFile } from 'fs-extra'
+import { build } from '../build'
+;(async () => {
   const result = await build({
     minify: false,
     sourcemap: false,
