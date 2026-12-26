@@ -4016,6 +4016,16 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
 
     const { input = {} } = unit
 
+    const specs_ = weakMerge(bundle.specs ?? {}, this.__system.specs)
+
+    for (const specId in bundle.specs) {
+      const spec = bundle.specs[specId]
+
+      this.__system.setSpec(spec.id, spec)
+
+      this.__system.registerUnit(spec.id)
+    }
+
     for (const name in input) {
       const { data } = input[name]
 
@@ -4027,12 +4037,13 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         for (const path of dataRef.ref ?? []) {
           let bundle = deepGet(dataRef.data, path) as UnitBundleSpec
 
-          bundle = unitBundleSpec(
-            bundle.unit,
-            weakMerge(specs_, bundle.specs ?? {})
-          )
+          bundle = unitBundleSpec(bundle.unit, specs_)
 
           for (const specId in bundle.specs ?? {}) {
+            const spec = bundle.specs[specId]
+
+            this.__system.setSpec(specId, spec)
+
             this.__system.registerUnit(specId)
           }
         }
