@@ -18,6 +18,7 @@ import {
   _updateNodeAt,
   getParentPath,
   getTree,
+  isCompositeType,
 } from '../../../../../spec/parser'
 import { stringify } from '../../../../../spec/stringify'
 import { System } from '../../../../../system'
@@ -288,14 +289,19 @@ export class Datum extends Element<HTMLDivElement, Props> {
 
     const nextSelectionEnd = nextSelectionStart
 
-    let nextFocus = _getLastLeafPath(nextRoot)
-    const nextFocusNode = _getNodeAtPath(nextRoot, nextFocus)
-    // {} and [] first input should be focused
-    if (
-      nextFocusNode.type === TreeNodeType.ObjectLiteral ||
-      nextFocusNode.type === TreeNodeType.ArrayLiteral
-    ) {
-      nextFocus.push(0)
+    let nextFocus = path
+    let nextFocusNode = _getNodeAtPath(nextRoot, nextFocus)
+
+    if (!nextFocusNode || isCompositeType(nextFocusNode.type)) {
+      nextFocus = _getLastLeafPath(nextRoot)
+      nextFocusNode = _getNodeAtPath(nextRoot, nextFocus)
+
+      if (
+        nextFocusNode.type === TreeNodeType.ObjectLiteral ||
+        nextFocusNode.type === TreeNodeType.ArrayLiteral
+      ) {
+        nextFocus.push(0)
+      }
     }
 
     this._onChange(
