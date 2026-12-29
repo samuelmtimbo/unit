@@ -140,11 +140,6 @@ export const ROOT_STYLE = `
 export const HTML_STYLE = `
   @font-face {
     font-family: 'Inconsolata';
-    /* 
-    src: local('Inconsolata Regular'),
-      url('fonts/Inconsolata-Regular.woff2') format('woff2'),
-      url('fonts/Inconsolata-Regular.woff') format('woff');
-    */
     src: url('${FONT_DATA_URI}');
     font-style: normal;
     font-weight: 400;
