@@ -195,8 +195,8 @@ export const AsyncUCall = (unit: Unit<any, any, any>): $U_C => {
 
     $removePinData(
       data: { type: IO; pinId: string },
+      callback: Callback,
       id: string,
-      callback: Callback
     ) {
       const { type, pinId } = data
 

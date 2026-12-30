@@ -88,8 +88,8 @@ export interface $U_C {
   $setPinData(data: UnitSetPinDataData, callback: Callback, id?: string): void
   $removePinData(
     data: UnitRemovePinDataData,
-    id: string,
-    callback: Callback
+    callback: Callback,
+    id?: string,
   ): void
   $reset(data: UnitResetData, callback: Callback, id?: string): void
   $restore(data: UnitRestoreData, callback: Callback, id?: string): void

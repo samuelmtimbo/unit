@@ -26471,7 +26471,9 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     // console.log('Graph', '_pod_remove_pin_data', type, pinId)
 
     this._pod_remove_exposed_pin_datum__template(type, pinId, {
-      removePinData: this._pod.$removePinData.bind(this._pod, NOOP),
+      removePinData: (data) => {
+        return this._pod.$removePinData(data, NOOP)
+      },
     })
   }
 
@@ -29290,9 +29292,15 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       datum_pin_node_id,
       datum_plug_node_id,
       {
-        removeMergeData: this._pod.$removeMergeData.bind(this._pod, NOOP),
-        removeUnitPinData: this._pod.$removeUnitPinData.bind(this._pod, NOOP),
-        removePinData: this._pod.$removePinData.bind(this._pod, NOOP),
+        removeMergeData: (data) => {
+          return this._pod.$removeMergeData(data, NOOP)
+        },
+        removeUnitPinData: (data) => {
+          return this._pod.$removeUnitPinData(data, NOOP)
+        },
+        removePinData: (data) => {
+          return this._pod.$removePinData.bind(data, NOOP)
+        },
         removeData() {
           //
         },
