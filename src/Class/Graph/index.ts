@@ -3824,12 +3824,12 @@ export class Graph<I extends Dict<any> = any, O extends Dict<any> = any>
         const pin_data_unlisten = pin.addListener('data', set)
 
         unlisten.push(pin_data_unlisten)
-      }
 
-      if (pin.ref()) {
-        const pin_edit_unlisten = pin.addListener('edit', edit)
+        if (pin.ref()) {
+          const pin_edit_unlisten = pin.addListener('edit', edit)
 
-        unlisten.push(pin_edit_unlisten)
+          unlisten.push(pin_edit_unlisten)
+        }
       }
 
       const pin_unlisten = callAll(unlisten)
