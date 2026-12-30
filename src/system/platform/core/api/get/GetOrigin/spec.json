@@ -73,6 +73,5 @@
     "description": "get `obj` \"origin\" property",
     "tags": ["platform", "core", "api", "get"]
   },
-  "id": "3a8a68cc-2ec7-11eb-a2b8-df0a171f0ba5",
-  "type": "`U`&`G`"
+  "id": "3a8a68cc-2ec7-11eb-a2b8-df0a171f0ba5"
 }

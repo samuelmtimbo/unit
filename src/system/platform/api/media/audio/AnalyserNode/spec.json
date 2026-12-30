@@ -26,6 +26,5 @@
     "globals": ["AudioAnalyser"]
   },
   "id": "210632fc-f85b-4f13-a2a9-f689ff85da78",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

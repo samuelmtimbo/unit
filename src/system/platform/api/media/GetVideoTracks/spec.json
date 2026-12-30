@@ -25,6 +25,5 @@
     "description": "get `stream` video tracks",
     "tags": ["platform", "api", "media"],
     "globals": ["MediaStreamTrack"]
-  },
-  "type": "`U`"
+  }
 }

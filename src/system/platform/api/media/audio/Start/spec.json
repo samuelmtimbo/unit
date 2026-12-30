@@ -20,6 +20,5 @@
     "globals": ["AudioContext"]
   },
   "id": "766e8fb5-b78e-4266-8571-54238eb1636b",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

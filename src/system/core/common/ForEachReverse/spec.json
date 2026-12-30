@@ -136,6 +136,5 @@
     "description": "output every element `a[i]` of `a` in decreasing order",
     "tags": ["core", "common"]
   },
-  "id": "dd7ae700-3016-4aba-a45f-5fa2c21cb00f",
-  "type": "`U`&`G`"
+  "id": "dd7ae700-3016-4aba-a45f-5fa2c21cb00f"
 }

@@ -73,6 +73,5 @@
     "description": "false if `a` is false",
     "tags": ["core", "common"]
   },
-  "id": "bbbe75ed-d436-47d7-a9a0-59bcfa41dfda",
-  "type": "`U`&`G`"
+  "id": "bbbe75ed-d436-47d7-a9a0-59bcfa41dfda"
 }

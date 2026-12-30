@@ -18,6 +18,5 @@
     "description": "download whatever is at the given `url`",
     "tags": ["platform", "api", "media"]
   },
-  "type": "`U`",
   "base": true
 }

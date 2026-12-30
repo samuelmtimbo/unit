@@ -82,6 +82,5 @@
     "description": "set context color",
     "tags": ["platform", "core", "api", "set"]
   },
-  "id": "7b067f38-e437-11ea-ad36-13112ed6b20b",
-  "type": "`U`&`G`"
+  "id": "7b067f38-e437-11ea-ad36-13112ed6b20b"
 }

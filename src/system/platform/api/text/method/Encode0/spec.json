@@ -29,6 +29,5 @@
     "tags": ["platform", "array", "typed"]
   },
   "id": "56125930-6819-4c03-87c6-3fa042824715",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

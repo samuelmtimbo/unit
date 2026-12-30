@@ -102,6 +102,5 @@
     "description": "set value at `key` to `value` if `test` is defined and true or to `default` otherwise",
     "tags": ["platform", "core"]
   },
-  "id": "c0b85780-7e99-11ea-9a99-879f3f411ebd",
-  "type": "`U`&`G`"
+  "id": "c0b85780-7e99-11ea-9a99-879f3f411ebd"
 }

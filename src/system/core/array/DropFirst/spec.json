@@ -51,6 +51,5 @@
     "description": "output list `a` containing all but the first `n` elements of the given list `ab`",
     "tags": ["core", "array"]
   },
-  "id": "cdffb1ec-0790-11eb-96fc-97a33d06261b",
-  "type": "`U`&`G`"
+  "id": "cdffb1ec-0790-11eb-96fc-97a33d06261b"
 }

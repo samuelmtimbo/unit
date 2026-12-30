@@ -1,6 +1,5 @@
 {
   "name": "span",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

@@ -122,6 +122,5 @@
     "description": "set `graph` `id` unit `name` input pin `data`",
     "tags": ["core", "graph"]
   },
-  "id": "8a1ca6c0-af60-48cc-86bb-01e4e59598db",
-  "type": "`U`&`G`"
+  "id": "8a1ca6c0-af60-48cc-86bb-01e4e59598db"
 }

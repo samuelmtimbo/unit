@@ -1,6 +1,5 @@
 {
   "name": "child set",
-  "type": "`U`&`G`",
   "inputs": {
     "parent": {
       "plug": {

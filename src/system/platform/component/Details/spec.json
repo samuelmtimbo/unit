@@ -1,6 +1,5 @@
 {
   "name": "details",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

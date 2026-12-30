@@ -73,6 +73,5 @@
     "description": "random natural `i` less than `max`",
     "tags": ["core", "common"]
   },
-  "id": "9569f78e-18d3-40a3-9373-c56afa0214f6",
-  "type": "`U`&`G`"
+  "id": "9569f78e-18d3-40a3-9373-c56afa0214f6"
 }

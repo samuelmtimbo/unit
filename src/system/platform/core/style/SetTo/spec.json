@@ -50,6 +50,5 @@
     "description": "set `obj` property \"to\" to `value`",
     "tags": ["platform", "core", "style"]
   },
-  "id": "aab4ce68-49a6-4c84-a7f8-87359c453be9",
-  "type": "`U`&`G`"
+  "id": "aab4ce68-49a6-4c84-a7f8-87359c453be9"
 }

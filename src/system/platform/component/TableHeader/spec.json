@@ -1,6 +1,5 @@
 {
   "name": "table header",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

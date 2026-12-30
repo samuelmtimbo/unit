@@ -41,6 +41,5 @@
     "description": "listen to Bluetooth GATT `characteristic` value changed event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "7b1eebd2-e8eb-11ea-a986-af42b73b3719",
-  "type": "`U`&`G`"
+  "id": "7b1eebd2-e8eb-11ea-a986-af42b73b3719"
 }

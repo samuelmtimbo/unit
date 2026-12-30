@@ -9,6 +9,7 @@ import {
   isLiteralType,
   isTypeMatch,
 } from '../../spec/parser'
+import { getSpecType } from '../../spec/util'
 import { rangeArray } from '../../util/array'
 import { randomInArray } from '../../util/array/randomInArray'
 import { values } from '../../util/object'
@@ -251,7 +252,9 @@ export function randomTreeOfType(specs: Specs, typeTree: TreeNode): TreeNode {
     return randomTreeOfTypeExpression(specs, typeTree, '{', '}')
   } else if (type === TreeNodeType.Class) {
     const filteredSpecs = values(specs).filter((spec) => {
-      return isTypeMatch(specs, spec.type ?? `G`, typeTree.value)
+      const type = getSpecType(spec)
+
+      return isTypeMatch(specs, type, typeTree.value)
     })
 
     const randomSpec = randomInArray(filteredSpecs)

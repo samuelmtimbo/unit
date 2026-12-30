@@ -1,6 +1,5 @@
 {
   "name": "on drag delta",
-  "type": "`U`&`G`",
   "inputs": {
     "element": {
       "plug": {

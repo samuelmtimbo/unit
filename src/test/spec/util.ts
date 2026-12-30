@@ -311,7 +311,6 @@ assert(
 assert(
   sameSpec(
     {
-      type: '`U`&`G`',
       name: 'if equals',
       units: {
         if: {
@@ -360,7 +359,6 @@ assert(
       id: 'ade642cd-2a15-4945-a9be-843da59530e6',
     },
     {
-      type: '`U`&`G`',
       name: 'if equals',
       units: {
         if: {

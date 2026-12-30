@@ -41,6 +41,5 @@
     "description": "listen to `element` load event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "6340cbb4-effc-4831-ac12-e9c00e685685",
-  "type": "`U`&`G`"
+  "id": "6340cbb4-effc-4831-ac12-e9c00e685685"
 }

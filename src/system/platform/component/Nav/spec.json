@@ -1,6 +1,5 @@
 {
   "name": "nav",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

@@ -41,6 +41,5 @@
     "description": "listen to `element` ended event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "b1c25165-f0dd-4f83-8fb1-1364b349da25",
-  "type": "`U`&`G`"
+  "id": "b1c25165-f0dd-4f83-8fb1-1364b349da25"
 }

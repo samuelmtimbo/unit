@@ -41,6 +41,5 @@
     "description": "listen to `gamepad` \"axischange\" event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "1448dd43-3e1e-4709-a9e1-3562d61cc6f1",
-  "type": "`U`&`G`"
+  "id": "1448dd43-3e1e-4709-a9e1-3562d61cc6f1"
 }

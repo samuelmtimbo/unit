@@ -100,6 +100,5 @@
     "description": "split array `a` at index `at`",
     "tags": ["core", "array"]
   },
-  "id": "de2d5ba8-ac0f-461e-849b-f4aa84d2736a",
-  "type": "`U`&`G`"
+  "id": "de2d5ba8-ac0f-461e-849b-f4aa84d2736a"
 }

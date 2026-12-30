@@ -41,6 +41,5 @@
     "description": "extract offsetX from `obj`",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "cd7cfbb3-c86b-401d-a6b7-9de912672d96",
-  "type": "`U`&`G`"
+  "id": "cd7cfbb3-c86b-401d-a6b7-9de912672d96"
 }

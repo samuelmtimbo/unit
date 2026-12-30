@@ -75,6 +75,5 @@
     "description": "output every element of array `a`",
     "tags": ["core", "array"]
   },
-  "id": "e2da2ac1-26bd-4c91-b8ad-a0395d9c8857",
-  "type": "`U`&`G`"
+  "id": "e2da2ac1-26bd-4c91-b8ad-a0395d9c8857"
 }

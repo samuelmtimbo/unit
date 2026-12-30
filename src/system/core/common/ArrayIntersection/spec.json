@@ -173,6 +173,5 @@
     "description": "build a list of size n",
     "tags": ["core", "common"]
   },
-  "id": "625b208c-80e8-49bc-981c-dc69cfbc429d",
-  "type": "`U`&`G`"
+  "id": "625b208c-80e8-49bc-981c-dc69cfbc429d"
 }

@@ -574,6 +574,7 @@ import {
   getSpecOutputs,
   getSpecRender,
   getSpecRenderById,
+  getSpecType,
   hasSpec,
   hasSubComponent,
   hasSubComponents,
@@ -27735,7 +27736,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
   private _get_unit_type = (unit_id: string): TreeNode => {
     const unit_spec = this._get_unit_spec(unit_id)
 
-    const { type: unit_type = '`U`' } = unit_spec
+    const unit_type = getSpecType(unit_spec)
 
     const unit_type_tree = getTree(unit_type)
 
@@ -37712,7 +37713,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
     const spec = this._get_unit_spec(unit_id)
 
     const new_name = spec.name
-    const new_type = spec.type
 
     const new_render = this._is_unit_component(unit_id)
 
@@ -37757,7 +37757,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
         outputs: new_outputs,
         render: new_render,
         component: new_component,
-        type: new_type,
       })
     )
 
@@ -50791,7 +50790,7 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       (!init_unit_id || !isSystemSpecId(specs, init_unit_spec_id))
 
     if (graph_id === null) {
-      graph_spec = newSpec(emptyGraphSpec({ type: '`U`&`G`' }))
+      graph_spec = newSpec(emptyGraphSpec({}))
 
       const new_name = 'untitled'
 
@@ -50800,7 +50799,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
       graph_spec.metadata.icon = null
 
       if (there_is_selected_sub_component) {
-        graph_spec.type = '`U`&`G`&`C`'
         graph_spec.render = true
         graph_spec.component = graph_spec.component || {
           subComponents: {},
@@ -57619,12 +57617,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
 
     this._set_spec_data(spec)
 
-    if (this._is_component()) {
-      this._spec.type = '`U`&`G`&`C`'
-    } else {
-      this._spec.type = '`U`&`G`'
-    }
-
     return spec
   }
 
@@ -58870,8 +58862,6 @@ export class Editor_ extends Element<HTMLDivElement, Props_> {
             next_parent_spec.component.defaultWidth || defaultWidth
           next_parent_spec.component.defaultHeight =
             next_parent_spec.component.defaultHeight || defaultHeight
-
-          next_parent_spec.type = `\`U\`&\`G\`&\`C\``
         }
       }
 

@@ -37,6 +37,5 @@
     "description": "true if `a` is true, false otherwise",
     "tags": ["core", "control"]
   },
-  "id": "b6694fbe-4fc9-4779-92c6-4ba91c12718f",
-  "type": "`U`&`G`"
+  "id": "b6694fbe-4fc9-4779-92c6-4ba91c12718f"
 }

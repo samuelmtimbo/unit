@@ -35,6 +35,5 @@
     "tags": ["platform", "api", "crypto"]
   },
   "id": "f6400b55-10af-4983-96bc-6b915433f3b6",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

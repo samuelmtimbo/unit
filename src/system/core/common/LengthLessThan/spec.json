@@ -55,6 +55,5 @@
     "description": "check whether the length of `a` lesser than `b`",
     "tags": ["core", "common"]
   },
-  "id": "0e211b43-0d8d-44cb-b63f-79a1a02de614",
-  "type": "`U`&`G`"
+  "id": "0e211b43-0d8d-44cb-b63f-79a1a02de614"
 }

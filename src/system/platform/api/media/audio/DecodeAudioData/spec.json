@@ -24,6 +24,5 @@
     "globals": ["Audio"]
   },
   "id": "59332eaf-ab47-44e5-9417-7179574fb2af",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

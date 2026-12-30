@@ -89,6 +89,5 @@
     "description": "if `c` output `a` as `b`",
     "tags": ["core", "control"]
   },
-  "id": "f55ab180-3fd5-44c4-915f-f40e6bbcc481",
-  "type": "`U`&`G`"
+  "id": "f55ab180-3fd5-44c4-915f-f40e6bbcc481"
 }

@@ -41,6 +41,5 @@
     "description": "convert a number into a decimal",
     "tags": ["core", "number"]
   },
-  "id": "fb8d58cc-f1a0-11ea-b163-9321d9d8dd29",
-  "type": "`U`&`G`"
+  "id": "fb8d58cc-f1a0-11ea-b163-9321d9d8dd29"
 }

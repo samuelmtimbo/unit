@@ -154,6 +154,5 @@
     "description": "POST JSON body",
     "tags": ["platform", "core", "rest"]
   },
-  "id": "6fcb6d82-4d64-438e-8a30-82f8b89c524b",
-  "type": "`U`&`G`"
+  "id": "6fcb6d82-4d64-438e-8a30-82f8b89c524b"
 }

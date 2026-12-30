@@ -41,6 +41,5 @@
     "description": "listen to `element` double click event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "40f9a40a-b4f2-11eb-baf1-933bfa98253e",
-  "type": "`U`&`G`"
+  "id": "40f9a40a-b4f2-11eb-baf1-933bfa98253e"
 }

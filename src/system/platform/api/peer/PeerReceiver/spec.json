@@ -34,6 +34,5 @@
     "tags": ["platform", "api", "peer"]
   },
   "id": "f079a38e-fb4f-496e-8e5f-d5e03a590cda",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

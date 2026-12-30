@@ -78,6 +78,5 @@
     "description": "select one of all available bluetooth devices",
     "tags": ["platform", "core", "api", "bluetooth"]
   },
-  "type": "`U`&`G`",
   "id": "a08ce854-e13b-11ea-b260-e76cc1643e97"
 }

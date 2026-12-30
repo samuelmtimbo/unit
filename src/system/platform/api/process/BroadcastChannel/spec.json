@@ -27,6 +27,5 @@
     "tags": ["platform", "api", "process"]
   },
   "id": "adcd6571-0884-45e8-ac58-8c73f307d98e",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

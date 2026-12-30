@@ -104,6 +104,5 @@
     "description": "output list `a` containing all but the last `n` elements of the given list `ab`",
     "tags": ["core", "array"]
   },
-  "id": "6c2a2d48-fd23-11ea-b8c5-27de11375b8a",
-  "type": "`U`&`G`"
+  "id": "6c2a2d48-fd23-11ea-b8c5-27de11375b8a"
 }

@@ -1,6 +1,5 @@
 {
   "name": "table row",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

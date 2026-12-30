@@ -18,6 +18,5 @@
     "tags": ["platform", "meta", "component"]
   },
   "id": "d4945010-686d-431b-a884-1a4db0bfafc4",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

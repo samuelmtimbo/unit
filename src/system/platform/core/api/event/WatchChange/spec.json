@@ -74,6 +74,5 @@
     "description": "output `element` value and listen \"input\" event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "9a652f1b-f65f-4f3b-888a-2d90ddb43713",
-  "type": "`U`&`G`"
+  "id": "9a652f1b-f65f-4f3b-888a-2d90ddb43713"
 }

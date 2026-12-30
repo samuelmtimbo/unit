@@ -2,8 +2,7 @@
   "name": "remote share graph",
   "inputs": {
     "graph": {
-      "type": "`U`&`G`",
-      "ref": true
+          "ref": true
     },
     "opt": {
       "type": "{}",
@@ -30,6 +29,5 @@
     "tags": ["platform", "f", "meta"]
   },
   "id": "727133c9-3e87-4219-a91e-a257c9b2669b",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

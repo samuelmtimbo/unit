@@ -23,6 +23,5 @@
     "description": "register `ref` on `unit` scope",
     "tags": ["platform", "api", "component"]
   },
-  "id": "fb3fc7b4-3175-41ce-9546-cf3a07053cdc",
-  "type": "`U`"
+  "id": "fb3fc7b4-3175-41ce-9546-cf3a07053cdc"
 }

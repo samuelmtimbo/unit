@@ -20,6 +20,5 @@
     "globals": ["AudioDestinationNode"]
   },
   "id": "009976af-80f1-4144-9be4-4b8126586354",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

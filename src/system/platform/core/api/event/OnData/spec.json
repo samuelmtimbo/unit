@@ -41,6 +41,5 @@
     "description": "listen to `element` message event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "8809ad1e-91bf-11eb-a3ad-dbb373958321",
-  "type": "`U`&`G`"
+  "id": "8809ad1e-91bf-11eb-a3ad-dbb373958321"
 }

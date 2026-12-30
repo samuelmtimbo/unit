@@ -41,6 +41,5 @@
     "description": "listen to `element` pointercancel event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "6151735b-8120-4f42-bad0-8c83dccbcc8c",
-  "type": "`U`&`G`"
+  "id": "6151735b-8120-4f42-bad0-8c83dccbcc8c"
 }

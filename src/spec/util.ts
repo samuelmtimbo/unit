@@ -773,3 +773,19 @@ export function removeSpecMetadata(spec: GraphSpec): void {
   delete metadata.icon
   delete metadata.position
 }
+
+export function getSpecType(spec: Spec): string {
+  const types_ = ['`U`']
+
+  if (!spec.base) {
+    types_.push('`G`')
+  }
+
+  if (spec.render) {
+    types_.push('`C`')
+  }
+
+  const type = types_.join('&')
+
+  return type
+}

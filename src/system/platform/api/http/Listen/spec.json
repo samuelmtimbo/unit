@@ -27,6 +27,5 @@
     "tags": ["platform", "api", "http"]
   },
   "id": "7e5710aa-faf0-41c4-8936-2583ac637c72",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

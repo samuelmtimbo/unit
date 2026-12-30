@@ -5,7 +5,6 @@ import { NodeMetadataSpec } from './NodeMetadataSpec'
 export type BaseSpec = {
   id: string
   base: true
-  type?: string
   method?: boolean
   private?: boolean
   system?: boolean

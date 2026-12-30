@@ -1,6 +1,5 @@
 {
   "name": "write value",
-  "type": "`U`",
   "inputs": {
     "charac": {
       "type": "`BC`",

@@ -71,6 +71,5 @@
     "icon": "hash",
     "description": "all system spec ids",
     "tags": ["core", "meta"]
-  },
-  "type": "`U`&`G`"
+  }
 }

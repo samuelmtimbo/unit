@@ -12,6 +12,5 @@
     "tags": ["platform", "api", "base64"]
   },
   "id": "0b4aa055-010d-4d43-b991-f38a95cdb380",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

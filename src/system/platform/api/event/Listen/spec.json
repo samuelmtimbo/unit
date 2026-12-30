@@ -24,6 +24,5 @@
     "tags": ["platform", "api", "event"]
   },
   "id": "367241d8-ad12-11ea-beed-9777f31699a8",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

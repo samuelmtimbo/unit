@@ -33,6 +33,5 @@
     "description": "download a `text` string",
     "tags": ["platform", "api", "media"]
   },
-  "type": "`U`",
   "base": true
 }

@@ -127,6 +127,5 @@
     "icon": "question",
     "description": "check whether `a` is between `b` and `c`"
   },
-  "id": "f022d16a-7a47-47c8-8d9b-3278df13bcc5",
-  "type": "`U`&`G`"
+  "id": "f022d16a-7a47-47c8-8d9b-3278df13bcc5"
 }

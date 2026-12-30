@@ -1,6 +1,5 @@
 {
   "name": "article",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

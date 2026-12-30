@@ -1,6 +1,5 @@
 {
   "name": "bluetooth characteristic",
-  "type": "`U`",
   "subtype": {
     "V": "string"
   },

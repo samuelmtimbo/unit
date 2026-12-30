@@ -41,6 +41,5 @@
     "description": "listen to `element` input event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "b345c410-b1ee-11ea-b725-0b9ed734d65f",
-  "type": "`U`&`G`"
+  "id": "b345c410-b1ee-11ea-b725-0b9ed734d65f"
 }

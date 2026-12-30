@@ -33,6 +33,7 @@ import {
   isGeneric,
 } from './parser'
 import { stringifyDataValue } from './stringifyDataValue'
+import { getSpecType } from './util'
 import { forEachPinOnMerge } from './util/spec'
 
 export type TypeInterface = IOOf<Dict<string>>
@@ -121,17 +122,20 @@ export const _getBaseTypeInterfaceById = (
   specs: Specs
 ): TypeTreeInterface => {
   const spec = specs[id] as BaseSpec
+
   return _getBaseTypeInterface(spec)
 }
 
 export const _getBaseTypeInterface = (spec: BaseSpec): TypeTreeInterface => {
   const typeInterface: TypeTreeInterface = emptyIO({}, {})
+
   forEachValueKey(spec.inputs, ({ type }, inputId) => {
     typeInterface.input[inputId] = getTree(type)
   })
   forEachValueKey(spec.outputs, ({ type }, outputId) => {
     typeInterface.output[outputId] = getTree(type)
   })
+
   return typeInterface
 }
 
@@ -142,8 +146,8 @@ export const _getGraphTypeInterfaceById = (
   visited: Dict<true>,
   includeData: boolean
 ): TypeTreeInterface => {
-  // console.log('_getGraphTypeInterfaceById', id)
   const spec = specs[id] as GraphSpec
+
   return _getGraphTypeInterface(spec, specs, cache, visited, includeData)
 }
 
@@ -270,8 +274,9 @@ export const _getGraphTypeInterface = (
 
             const unitSpec = specs[unit.id]
 
-            subPinType =
-              (unitSpec.type && getTree(unitSpec.type)) || getTree('any')
+            const unitSpecType = getSpecType(unitSpec)
+
+            subPinType = getTree(unitSpecType)
           } else {
             subPinType = deepGetOrDefault(
               unitTypeMap,

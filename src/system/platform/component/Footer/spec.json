@@ -1,6 +1,5 @@
 {
   "name": "footer",
-  "type": "`U`&`C`&`V`&`J`",
   "inputs": {
     "style": {
       "type": "object",

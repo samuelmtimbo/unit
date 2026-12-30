@@ -18,6 +18,5 @@
     "tags": ["platform", "api", "file"]
   },
   "id": "e4d1c2b3-7a89-4f56-9c01-2b3d4e5f6a7b",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

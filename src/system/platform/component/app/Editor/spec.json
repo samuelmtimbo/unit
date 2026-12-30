@@ -71,7 +71,6 @@
     "defaultWidth": 360,
     "defaultHeight": 360
   },
-  "type": "`U`&`C`&`V`&`J`",
   "render": true,
   "deps": [
     "4df9733c-9e3a-4ec2-9473-54ae2172cbe6",

@@ -20,6 +20,5 @@
     "tags": ["platform", "api", "canvas"]
   },
   "id": "8f7ce559-a046-45bc-8e98-c39934ed0ae6",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

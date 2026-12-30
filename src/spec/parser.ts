@@ -13,6 +13,7 @@ import { BOOLEAN_LITERAL_REGEX } from './regex/BOOLEAN_LITERAL'
 import { IDENTIFIER_REGEX } from './regex/IDENTIFIER'
 import { NUMBER_LITERAL_REGEX } from './regex/NUMBER_LITERAL'
 import { STRING_LITERAL_REGEX } from './regex/STRING_LITERAL'
+import { getSpecType } from './util'
 
 export enum TreeNodeType {
   Invalid = 'invalid',
@@ -426,7 +427,8 @@ export function _isTypeMatch(
 
         const spec = _specs[specId]
 
-        const { type = '`U`&`C`&`G`' } = spec
+        const type = getSpecType(spec)
+
         const typeTree = getTree(type)
 
         return _isTypeMatch(specs, typeTree, target)
@@ -1469,7 +1471,7 @@ export function _getValueType(specs: Specs, tree: TreeNode): TreeNode {
         throw new Error('Spec not found: ' + specId)
       }
 
-      const { type = '`U`&`C`&`G`' } = spec
+      const type = getSpecType(spec)
 
       return getTree(type)
     }

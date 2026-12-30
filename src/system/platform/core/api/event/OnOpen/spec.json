@@ -41,6 +41,5 @@
     "description": "listen to `element` \"open\" event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "08467719-795a-4f08-838b-314ac6f4f814",
-  "type": "`U`&`G`"
+  "id": "08467719-795a-4f08-838b-314ac6f4f814"
 }

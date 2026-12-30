@@ -28,6 +28,5 @@
     "tags": ["platform", "array", "typed"]
   },
   "id": "cd8c1d94-1471-49e2-8b43-d98ae93b70f3",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

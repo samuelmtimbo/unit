@@ -23,6 +23,5 @@
     "tags": ["platform", "api", "component"]
   },
   "id": "d33eba3a-4a78-40b7-8501-77d74a8451ee",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

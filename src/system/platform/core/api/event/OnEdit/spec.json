@@ -41,6 +41,5 @@
     "description": "listen to `graph` edit event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "3bd7d771-05a8-4677-89d3-6077e7595521",
-  "type": "`U`&`G`"
+  "id": "3bd7d771-05a8-4677-89d3-6077e7595521"
 }

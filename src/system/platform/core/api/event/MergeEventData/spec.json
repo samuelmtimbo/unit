@@ -89,6 +89,5 @@
     "description": "create object with values `event` and `data`",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "bbc52982-4a71-45b8-8521-c0c30260c022",
-  "type": "`U`&`G`"
+  "id": "bbc52982-4a71-45b8-8521-c0c30260c022"
 }

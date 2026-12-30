@@ -30,6 +30,5 @@
     "tags": ["platform", "api", "network"]
   },
   "id": "e0cc1342-810e-4d19-a450-08498819fae7",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

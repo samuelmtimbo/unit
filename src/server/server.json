@@ -1,7 +1,6 @@
 {
   "spec": {
-    "type": "`U`&`G`",
-    "name": "untitled",
+      "name": "untitled",
     "units": {
       "websocketremotegraph": {
         "id": "f91983d2-be26-4487-afa7-dc5eb6f22b6c",

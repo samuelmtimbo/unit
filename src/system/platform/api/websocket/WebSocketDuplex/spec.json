@@ -1,5 +1,4 @@
 {
-  "type": "`U`&`G`",
   "name": "web socket duplex",
   "units": {
     "onmessage": {

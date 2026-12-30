@@ -82,6 +82,5 @@
     "description": "set property `value` of `obj`",
     "tags": ["platform", "core", "component"]
   },
-  "id": "ad68ca8e-ff63-467d-a770-3e6a7490f7fb",
-  "type": "`U`&`G`"
+  "id": "ad68ca8e-ff63-467d-a770-3e6a7490f7fb"
 }

@@ -41,6 +41,5 @@
     "description": "listen to `element` dragend event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "d0972c71-45a8-4a01-8bf1-9ed588c13493",
-  "type": "`U`&`G`"
+  "id": "d0972c71-45a8-4a01-8bf1-9ed588c13493"
 }

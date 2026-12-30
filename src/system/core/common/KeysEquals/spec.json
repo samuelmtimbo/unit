@@ -55,6 +55,5 @@
     "description": "check whether `obj` has all `keys`",
     "tags": ["core", "common"]
   },
-  "id": "7a7468e3-c6e4-4c0b-b561-967914250d9b",
-  "type": "`U`&`G`"
+  "id": "7a7468e3-c6e4-4c0b-b561-967914250d9b"
 }

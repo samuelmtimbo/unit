@@ -41,6 +41,5 @@
     "description": "extract `url` from `obj`",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "19f08be0-560a-11eb-a3a2-e7395ef5830a",
-  "type": "`U`&`G`"
+  "id": "19f08be0-560a-11eb-a3a2-e7395ef5830a"
 }

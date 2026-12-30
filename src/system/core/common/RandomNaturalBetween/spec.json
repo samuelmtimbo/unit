@@ -83,6 +83,5 @@
     "description": "output random natural `n` between `a` and `b`, not inclusive",
     "tags": ["core", "common"]
   },
-  "id": "9d2b69b2-c468-4fca-a7d5-d158033c0201",
-  "type": "`U`&`G`"
+  "id": "9d2b69b2-c468-4fca-a7d5-d158033c0201"
 }

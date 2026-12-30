@@ -14,6 +14,5 @@
     "globals": ["LocalStorage"]
   },
   "id": "c8f3faa8-09f4-11eb-a3b1-477aa3ec4193",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

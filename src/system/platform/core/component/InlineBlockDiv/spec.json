@@ -1,6 +1,5 @@
 {
   "name": "inline-block div",
-  "type": "`U`&`G`&`C`",
   "inputs": {
     "style": {
       "plug": {

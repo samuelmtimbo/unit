@@ -25,6 +25,5 @@
     "description": "takes a snapshot of the live video in a media stream track",
     "tags": ["platform", "api", "media"],
     "globals": ["MediaRecorder"]
-  },
-  "type": "`U`"
+  }
 }

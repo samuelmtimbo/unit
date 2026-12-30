@@ -38,6 +38,5 @@
     "description": "append `child` instance to `parent`",
     "tags": ["platform", "api", "component"]
   },
-  "id": "ee4715e6-f479-11ea-b231-bf95a7f38a99",
-  "type": "`U`"
+  "id": "ee4715e6-f479-11ea-b231-bf95a7f38a99"
 }

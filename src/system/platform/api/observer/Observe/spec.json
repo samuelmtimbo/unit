@@ -24,6 +24,5 @@
     "tags": ["platform", "api", "observer"]
   },
   "id": "e8aded15-a1af-42a0-9a9d-f88fcfd03dc3",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

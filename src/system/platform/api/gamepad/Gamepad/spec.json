@@ -1,6 +1,5 @@
 {
   "name": "gamepad",
-  "type": "`U`",
   "inputs": {
     "i": {
       "type": "number",

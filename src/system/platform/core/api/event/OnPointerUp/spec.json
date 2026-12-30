@@ -41,6 +41,5 @@
     "description": "listen to `element` pointerup event",
     "tags": ["platform", "core", "api", "event"]
   },
-  "id": "43a9d452-b1ee-11ea-923f-efb4af36e68e",
-  "type": "`U`&`G`"
+  "id": "43a9d452-b1ee-11ea-923f-efb4af36e68e"
 }

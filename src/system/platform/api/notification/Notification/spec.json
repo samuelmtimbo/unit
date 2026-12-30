@@ -8,6 +8,5 @@
     "tags": ["platform", "api", "notification"]
   },
   "id": "bb029770-080e-11eb-9d38-f314d076f14b",
-  "base": true,
-  "type": "`U`"
+  "base": true
 }

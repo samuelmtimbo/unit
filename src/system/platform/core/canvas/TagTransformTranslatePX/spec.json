@@ -168,7 +168,6 @@
       }
     }
   },
-  "type": "`U`&`G`",
   "metadata": {
     "icon": "tag",
     "description": "{transform: translate(x, y)}",
