@@ -6,6 +6,10 @@ export function webLocation(window: Window, opt: BootOpt): API['location'] {
     async toString(): Promise<string> {
       return window.location.toString()
     },
+
+    replace(url: string) {
+      window.location.replace(url)
+    },
   }
 
   return location

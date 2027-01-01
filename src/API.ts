@@ -280,6 +280,7 @@ export type API = {
     getCurrentPosition: () => Promise<GeolocationCoordinates>
   }
   location: {
+    replace: (url: string) => void
     toString: () => Promise<string>
   }
   history: {

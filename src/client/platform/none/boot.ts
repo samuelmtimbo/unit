@@ -264,6 +264,9 @@ export function noneApi(): API {
       toString: function (): Promise<string> {
         throw new MethodNotImplementedError()
       },
+      replace: (url: string) => {
+        //
+      },
     },
     window: {
       HTMLElement: undefined,

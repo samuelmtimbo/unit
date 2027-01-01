@@ -1,0 +1,16 @@
+{
+  "name": "replace",
+  "inputs": {
+    "url": {
+      "type": "string"
+    }
+  },
+  "outputs": {},
+  "metadata": {
+    "icon": "map-pin",
+    "description": "replaces the current web resource with the one at the provided URL",
+    "tags": ["platform", "api", "location"]
+  },
+  "id": "681d8e5c-b662-489f-b978-5f558622e528",
+  "base": true
+}
