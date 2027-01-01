@@ -18,7 +18,8 @@
   "outputs": {
     "graph": {
       "ref": true,
-      "icon": "graph"
+      "icon": "graph",
+      "type": "`G`"
     },
     "message": {
       "type": "any"
