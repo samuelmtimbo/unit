@@ -1,3 +1,4 @@
+import { uuidNotIn } from '@_unit/unit/util/id'
 import { EventSource } from 'eventsource'
 import * as fs from 'fs/promises'
 import * as http from 'http'
@@ -24,6 +25,7 @@ import { mapObjVK } from '../../../util/object'
 import { stringToReadableStream } from '../../../util/readable'
 import { Waiter } from '../../../Waiter'
 import { SYSTEM_ROOT_ID } from '../../constants/SYSTEM_ROOT_ID'
+import { CUSTOM_HEADER_X_WEBSOCKET_ID } from '../web/api/http'
 import { searchToQuery } from '../web/api/intercept'
 import { webBoot } from '../web/boot'
 import { NoopCanvasRenderingContext2D } from './canvas'
@@ -362,18 +364,6 @@ export function boot(opt?: BootOpt): [System, Unlisten] {
       const socket = request._.socket
 
       wss.handleUpgrade(req, socket, head, (ws) => {
-        wss.emit('connection', ws, req)
-
-        // ws.on('error', (err) => {
-        //   console.error(`WebSocket error: ${err.message}`)
-        // })
-
-        // ws.on('close', (code, reason) => {
-        //   console.log(
-        //     `WebSocket connection closed. Code: ${code}, Reason: ${reason}`
-        //   )
-        // })
-
         const socket: ServerSocket = {
           send: function (
             data: string | ArrayBufferLike | Blob | ArrayBufferView
@@ -400,7 +390,40 @@ export function boot(opt?: BootOpt): [System, Unlisten] {
               handler(code, reason)
             }
           },
+
+          set onopen(handler: (data: any) => void) {
+            ws.onopen = (event) => {
+              handler({})
+            }
+          },
+
+          set onerror(handler: (message: string) => void) {
+            ws.onerror = (event) => {
+              const { message } = event
+
+              handler(message)
+            }
+          },
         }
+
+        const id = uuidNotIn(wss)
+
+        response.set({
+          url: request.url,
+          status: 200,
+          statusText: 'OK',
+          redirected: false,
+          bodyUsed: false,
+          type: 'basic',
+          headers: {
+            Connection: 'Upgrade',
+            Upgrade: 'websocket',
+            'Sec-WebSocket-Accept': '',
+            [CUSTOM_HEADER_X_WEBSOCKET_ID]: id,
+          },
+          body: '',
+          ok: true,
+        })
 
         resolve(socket)
       })

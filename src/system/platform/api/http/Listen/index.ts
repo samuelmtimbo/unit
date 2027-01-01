@@ -25,7 +25,11 @@ export type O = {
 
 export const makeHandler = (
   system: System,
-  push: (url: string) => void
+  push: (
+    url: string,
+    req: ServerRequest,
+    waiter: Waiter<ServerResponse>
+  ) => void
 ): ServerHandler => {
   const {
     cache: { requests, responses },
@@ -43,7 +47,7 @@ export const makeHandler = (
     requests[url] = req
     responses[url] = waiter
 
-    push(url)
+    push(url, req, waiter)
 
     const response = await waiter.once()
 

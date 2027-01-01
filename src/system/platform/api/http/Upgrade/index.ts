@@ -1,20 +1,21 @@
+import { CH } from '@_unit/unit/types/interface/CH'
 import { ServerSocket } from '../../../../../API'
 import { Done } from '../../../../../Class/Functional/Done'
 import { Fail } from '../../../../../Class/Functional/Fail'
 import { Holder } from '../../../../../Class/Holder'
 import { System } from '../../../../../system'
 import { Unlisten } from '../../../../../types/Unlisten'
-import { S } from '../../../../../types/interface/S'
 import { wrapServerSocket } from '../../../../../wrap/ServerSocket'
 import { ID_UPGRADE } from '../../../../_ids'
 
 export type I = {
-  server: S
   url: any
-  accept: boolean
+  close: any
 }
 
-export type O = {}
+export type O = {
+  socket: CH
+}
 
 export default class Upgrade extends Holder<I, O> {
   private _unlisten: Unlisten
@@ -58,17 +59,17 @@ export default class Upgrade extends Holder<I, O> {
       return
     }
 
-    let _socket: ServerSocket
+    let serverSocket: ServerSocket
 
     try {
-      _socket = await handleUpgrade(_request, _response, ws, wss)
+      serverSocket = await handleUpgrade(_request, _response, ws, wss)
     } catch (err) {
       fail(err.message)
 
       return
     }
 
-    const socket = wrapServerSocket(_socket, this.__system)
+    const socket = wrapServerSocket(serverSocket, this.__system)
 
     done({ socket })
   }

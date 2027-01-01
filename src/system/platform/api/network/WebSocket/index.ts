@@ -34,7 +34,7 @@ export interface WebSocketShape {
   close(code?: number, reason?: string): void | Promise<void>
   onopen(evevnt: Event): void
   onmessage(event: MessageEvent): void
-  onerror(event: Event): void
+  onerror(event: ErrorEvent): void
   onclose(event: CloseEvent): void
 }
 
@@ -148,11 +148,15 @@ export default class WebSocket_ extends Holder<I, O, WebSocketEvents> {
 
             channel.emit('message', data)
           },
-          onerror: function (event: Event): void {
-            channel.emit('error', '')
+          onerror: function (event: ErrorEvent): void {
+            const { message } = event
+
+            channel.emit('error', message)
           },
           onclose: function (event: CloseEvent): void {
-            //
+            const { code, reason } = event
+
+            channel.emit('close', { code, reason })
           },
         }
 

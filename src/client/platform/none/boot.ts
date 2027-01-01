@@ -152,7 +152,7 @@ export function noneApi(): API {
         ws: Dict<WebSocketShape>,
         wss: Dict<ServerSocket>
       ): Promise<ServerSocket> {
-        throw new APINotSupportedError('Server')
+        throw new APINotSupportedError('Web Socket')
       },
     },
     speech: {

@@ -6,7 +6,6 @@ import {
   ServerResponse,
   ServerSocket,
 } from '../../../../API'
-import { NOOP } from '../../../../NOOP'
 import { BootOpt, System } from '../../../../system'
 import { CUSTOM_HEADER_X_EVENT_SOURCE_ID } from '../../../../system/platform/api/network/EventSource'
 import { WebSocketShape } from '../../../../system/platform/api/network/WebSocket'
@@ -118,13 +117,55 @@ export function webHTTP(window: Window, opt: BootOpt): API['http'] {
       wss: Dict<ServerSocket>
     ): Promise<ServerSocket> {
       const socket: ServerSocket = {
-        send: function (data: any): void {
+        send: function (
+          data: string | ArrayBufferLike | Blob | ArrayBufferView
+        ): void {
           const client = ws[id]
 
           client.onmessage(new MessageEvent('message', { data }))
         },
-        onmessage: NOOP,
-        onclose: NOOP,
+
+        set onmessage(
+          handler: (
+            data: string | ArrayBufferLike | Blob | ArrayBufferView | Buffer[]
+          ) => void
+        ) {
+          const client = ws[id]
+
+          client.onmessage = (event) => {
+            const { data } = event
+
+            handler(data)
+          }
+        },
+
+        set onclose(handler: (code: number, message: string) => void) {
+          const client = ws[id]
+
+          client.onclose = (event) => {
+            const { code } = event
+
+            handler(code, '')
+          }
+        },
+        set onopen(handler: (data: any) => void) {
+          const client = ws[id]
+
+          client.onopen = (event) => {
+            const {} = event
+
+            handler({})
+          }
+        },
+        set onerror(handler: (data: any) => void) {
+          const client = ws[id]
+
+          client.onerror = (event) => {
+            const { message } = event
+
+            handler(message)
+          }
+        },
       }
 
       const id = uuidNotIn(wss)
