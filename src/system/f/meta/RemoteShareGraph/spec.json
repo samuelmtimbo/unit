@@ -2,7 +2,7 @@
   "name": "remote share graph",
   "inputs": {
     "graph": {
-          "ref": true
+      "ref": true
     },
     "opt": {
       "type": "{}",

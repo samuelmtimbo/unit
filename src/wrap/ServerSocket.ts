@@ -30,7 +30,7 @@ export function wrapServerSocket(
       _socket.onmessage = (data: string) => {
         this.emit('message', data)
       }
-      
+
       _socket.onclose = (code: number, message: string) => {
         this.emit('close', { code, message })
       }
